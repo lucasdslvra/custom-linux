@@ -41,6 +41,10 @@ export class Apparence {
             const menus = flou.get_child('popup');
             if (remplacer(menus, 'pipeline', 'pipeline_tahoe_', `pipeline_tahoe_${n}`))
                 menus.set_int('style-popup', sombre ? 2 : 1);
+            // Ici Blur my Shell compte autrement : 0 clair, 1 sombre.
+            const dossiers = flou.get_child('appfolder');
+            if (remplacer(dossiers, 'pipeline', 'pipeline_tahoe_', `pipeline_tahoe_${n}`))
+                dossiers.set_int('style-dialogs', sombre ? 1 : 0);
             remplacer(flou.get_child('dash-to-dock'), 'pipeline', 'pipeline_tahoe_', `pipeline_tahoe_dock_${n}`);
             remplacer(flou.get_child('overview'), 'pipeline', 'pipeline_default',
                 sombre ? 'pipeline_default' : 'pipeline_default_light');

@@ -698,6 +698,19 @@ StEntry StLabel.hint-text {
   border-radius: 36px;
 }
 
+.app-folder-dialog .folder-name-container .icon-button, .app-folder-dialog .folder-name-container .edit-folder-button {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.app-folder-dialog .folder-name-container .icon-button:focus, .app-folder-dialog .folder-name-container .icon-button:hover, .app-folder-dialog .folder-name-container .icon-button:selected, .app-folder-dialog .folder-name-container .edit-folder-button:focus, .app-folder-dialog .folder-name-container .edit-folder-button:hover, .app-folder-dialog .folder-name-container .edit-folder-button:selected {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.app-folder-dialog .folder-name-container .icon-button:active, .app-folder-dialog .folder-name-container .edit-folder-button:active {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
 .workspace-background {
   border-radius: 20px;
 }
@@ -817,6 +830,10 @@ StEntry StLabel.hint-text {
 
 .cupertino-opaque #dash .dash-background, .cupertino-opaque #dashtodockContainer #dash .dash-background {
   background-color: rgba(232, 232, 237, 0.96);
+}
+
+.cupertino-opaque #dash .show-apps, .cupertino-opaque #dash .show-apps .overview-icon {
+  color: #1d1d1f;
 }
 
 .cupertino-opaque #panel {

@@ -23,8 +23,8 @@ if [ "${1:-}" = annuler ]; then
 fi
 
 case "${1:-sombre}" in
-  sombre|dark) N=sombre; STYLE=2; SUITE= ;;
-  clair|light) N=clair;  STYLE=1; SUITE=_light ;;
+  sombre|dark) N=sombre; STYLE=2; DOSSIER=1; SUITE= ;;
+  clair|light) N=clair;  STYLE=1; DOSSIER=0; SUITE=_light ;;
   *) echo "Usage : ./flou.sh [sombre|clair|annuler]"; exit 1 ;;
 esac
 
@@ -73,6 +73,13 @@ static-blur=true
 pipeline-auto-mode=false
 pipeline='pipeline_tahoe_barre'
 override-background=false
+
+[appfolder]
+blur=true
+override-background=true
+pipeline-auto-mode=false
+pipeline='pipeline_tahoe_$N'
+style-dialogs=$DOSSIER
 
 [overview]
 blur=true

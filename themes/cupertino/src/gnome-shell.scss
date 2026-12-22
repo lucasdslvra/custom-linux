@@ -362,7 +362,14 @@ StEntry {
   &:active { background-color: darken($accent, 6%); }
 }
 .overview-tile { border-radius: 20px; }
-.app-folder-dialog { background-color: rgba(58,58,64,.96); border-radius: 36px; }
+// Toujours sombre sans flou, même en mode clair : le texte de GNOME y est blanc.
+.app-folder-dialog {
+  background-color: rgba(58,58,64,.96); border-radius: 36px;
+  .folder-name-container .icon-button, .folder-name-container .edit-folder-button {
+    color: #ffffff;
+    @include states(rgba(255,255,255,.14), rgba(255,255,255,.20), rgba(255,255,255,.10));
+  }
+}
 .workspace-background { border-radius: 20px; }
 .workspace-thumbnail-indicator { border: 2px solid rgba(255,255,255,.85); }
 .page-indicator .page-indicator-icon { width: 7px; height: 7px; }
@@ -421,6 +428,7 @@ StEntry {
   .dash-label, .window-caption { background-color: $solid; }
   .notification-banner:hover, .notification-banner:focus { background-color: $message-hover; }
   #dash .dash-background, #dashtodockContainer #dash .dash-background { background-color: $solid-dock; }
+  #dash .show-apps, #dash .show-apps .overview-icon { color: $text; }
   #panel {
     background-color: $solid-bar;
     &:overview, &.unlock-screen, &.login-screen { background-color: transparent; }
