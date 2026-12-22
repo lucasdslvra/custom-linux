@@ -21,6 +21,17 @@ Une extension par dossier. Chaque dossier contient son propre `README.md`.
 | [spotify](spotify/README.md) | Affiche le titre en cours à côté de l'heure, et un panneau avec pochette, boutons et barre de lecture | 49 à 51 |
 | [thinkpad-morse](thinkpad-morse/README.md) | Fait clignoter le logo ThinkPad en morse avec ton message, avec vitesse, répétitions et messages enregistrés | 47 à 51 |
 
+## Place dans la barre du haut
+
+| Côté | Extensions |
+| --- | --- |
+| À gauche, les outils | `projets-recents`, `espaces`, `panneau-dev`, `github`, `presse-papiers`, `capture` |
+| À droite, les états du PC | `rendez-vous`, `ecrans-son`, `moniteur`, `thinkpad-morse` |
+
+Pour changer une extension de côté, modifie la ligne `Main.panel.addToStatusArea(...)` de son `extension.js`
+(`barre.js` pour `rendez-vous`) : finis-la par `, -1, 'left')` pour la gauche ou `, 0, 'right')` pour la droite.
+À gauche, l'ordre suit celui où les extensions ont été activées.
+
 ## Créer une extension
 
 Depuis la racine du dépôt :
