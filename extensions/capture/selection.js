@@ -9,6 +9,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {decouper, figerEcran} from './image.js';
 
 const ZONE_MIN = 4;   // en dessous, c'est un clic et non une zone
+const VISEE = 34;     // taille de la croix qui remplace la souris
 const COTE = 17;      // pixels montrés dans la loupe, en largeur et en hauteur
 const GROSSI = 10;    // taille d'un pixel dans la loupe
 
@@ -88,7 +89,7 @@ class Outil extends St.Widget {
 const ChoixZone = GObject.registerClass(
 class ChoixZone extends Outil {
     _init(fige, consigne) {
-        super._init(fige, 'CROSSHAIR');
+        super._init(fige, 'NONE');
         this._voiles = Array.from({length: 4}, () => {
             const voile = new St.Widget({style_class: 'capture-voile'});
             this.add_child(voile);
@@ -98,6 +99,13 @@ class ChoixZone extends Outil {
         this._bulle = new St.Label({style_class: 'capture-bulle', text: consigne});
         this.add_child(this._cadre);
         this.add_child(this._bulle);
+
+        // La croix de certains thèmes de curseurs, dont MacTahoe, est presque invisible sur l'écran assombri.
+        this._facteur = St.ThemeContext.get_for_stage(global.stage).scaleFactor;
+        this._visee = new St.DrawingArea({width: VISEE * this._facteur, height: VISEE * this._facteur});
+        this._visee.connect('repaint', () => this._dessinerVisee());
+        this.add_child(this._visee);
+        this._viser(...global.get_pointer());
         this._montrer(0, 0, 0, 0);
 
         const [, largeur] = this._bulle.get_preferred_width(-1);
@@ -120,10 +128,39 @@ class ChoixZone extends Outil {
         this.add_action(geste);
     }
 
+    vfunc_motion_event(evenement) {
+        this._viser(...evenement.get_coords());
+        return Clutter.EVENT_PROPAGATE;
+    }
+
+    _viser(x, y) {
+        const moitie = VISEE * this._facteur / 2;
+        this._visee.set_position(Math.round(x - moitie), Math.round(y - moitie));
+    }
+
+    // Blanche avec un contour noir, pour se voir sur toutes les couleurs. Le centre reste vide.
+    _dessinerVisee() {
+        const cr = this._visee.get_context();
+        const [milieu, vide, bout] = [VISEE / 2, 4, 3];
+        cr.scale(this._facteur, this._facteur);
+        cr.setLineCap(1);
+        for (const [gris, epaisseur] of [[0, 4.5], [1, 2]]) {
+            cr.setSourceRGB(gris, gris, gris);
+            cr.setLineWidth(epaisseur);
+            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                cr.moveTo(milieu + dx * vide, milieu + dy * vide);
+                cr.lineTo(milieu + dx * (milieu - bout), milieu + dy * (milieu - bout));
+            }
+            cr.stroke();
+        }
+        cr.$dispose();
+    }
+
     _suivre(geste) {
+        const {x, y} = geste.get_centroid_abs();
+        this._viser(x, y);
         if (!this._depart)
             return;
-        const {x, y} = geste.get_centroid_abs();
         const borner = (v, max) => Math.min(Math.max(v, 0), max);
         const [x1, x2] = [this._depart[0], borner(x, global.stage.width)].sort((a, b) => a - b);
         const [y1, y2] = [this._depart[1], borner(y, global.stage.height)].sort((a, b) => a - b);
