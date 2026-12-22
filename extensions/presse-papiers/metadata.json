@@ -1,0 +1,8 @@
+{
+  "uuid": "presse-papiers@lucasdslvra.github.io",
+  "name": "Presse-papiers",
+  "description": "Garde l'historique de ce que tu copies : textes, images et fichiers, avec recherche et éléments épinglés.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.presse-papiers",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

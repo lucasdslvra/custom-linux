@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.presse-papiers" path="/org/gnome/shell/extensions/presse-papiers/">
+    <key name="raccourci" type="as">
+      <default><![CDATA[['<Super><Shift>v']]]></default>
+      <summary>Raccourci qui ouvre l'historique</summary>
+    </key>
+    <key name="pause" type="b">
+      <default>false</default>
+      <summary>Ne plus rien enregistrer</summary>
+    </key>
+    <key name="applis-exclues" type="as">
+      <default>['keepass', 'bitwarden', '1password', 'enpass', 'protonpass', 'proton-pass', 'proton pass', 'nordpass', 'lastpass', 'dashlane', 'buttercup', 'padloc', 'world.secrets', 'seahorse', 'authenticator']</default>
+      <summary>Applis dont les copies ne sont jamais enregistrées</summary>
+      <description>Une partie du nom de l'appli suffit, en minuscules.</description>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,28 @@
+/* Gris transparents et texte hérité du thème : le panneau suit le mode clair ou sombre. */
+
+.presse-menu { padding: 0; }
+.presse-panneau { width: 400px; padding: 12px 0 8px 0; }
+.presse-recherche { margin: 0 12px 6px 12px; padding: 8px 10px; }
+.presse-icone { icon-size: 16px; }
+
+.presse-vue { max-height: 480px; }
+.presse-liste { padding: 0 8px 4px 8px; spacing: 2px; }
+.presse-titre { font-size: 0.85em; font-weight: 700; padding: 8px 10px 3px 10px; }
+.presse-vide { padding: 36px 10px; }
+
+.presse-ligne { border-radius: 11px; padding: 8px 6px 8px 10px; }
+.presse-ligne:hover, .presse-ligne:focus { background-color: rgba(127, 127, 127, 0.20); }
+.presse-ligne:active { background-color: rgba(127, 127, 127, 0.32); }
+.presse-ligne-contenu { spacing: 2px; }
+.presse-textes { spacing: 3px; }
+/* Trois lignes de texte au plus. */
+.presse-apercu { max-height: 4.2em; }
+.presse-detail { font-size: 0.85em; }
+
+.presse-bouton-icone { padding: 7px; border-radius: 99px; }
+.presse-bouton-icone:hover, .presse-bouton-icone:focus { background-color: rgba(127, 127, 127, 0.30); }
+.presse-epingle { color: #0a84ff; }
+
+.presse-pied { margin: 6px 12px 0 12px; }
+.presse-bouton { padding: 6px 10px; border-radius: 9px; font-size: 0.9em; }
+.presse-bouton:hover, .presse-bouton:focus { background-color: rgba(127, 127, 127, 0.20); }
