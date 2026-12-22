@@ -1,0 +1,41 @@
+/* Gris transparents et texte hérité du thème : le panneau suit le mode clair ou sombre. */
+
+/* Barre du haut */
+.gh-barre { spacing: 5px; }
+.gh-icone-barre { icon-size: 16px; }
+.gh-point { width: 7px; height: 7px; border-radius: 4px; background-color: #ff453a; }
+
+/* Panneau */
+.gh-menu { padding: 0; }
+.gh-panneau { width: 460px; }
+.gh-tete { padding: 14px 20px 12px 20px; spacing: 11px; }
+.gh-logo { icon-size: 26px; }
+.gh-defilement { max-height: 560px; }
+.gh-contenu { padding: 2px 14px 14px 14px; spacing: 14px; }
+.gh-section { spacing: 6px; }
+.gh-entete { padding: 0 6px; spacing: 7px; }
+.gh-titre { font-weight: 700; }
+.gh-carte { background-color: rgba(127, 127, 127, 0.14); border-radius: 14px; padding: 4px; }
+.gh-message { padding: 10px; font-size: 0.95em; }
+
+.gh-aide { margin: 0 14px 14px 14px; padding: 6px 6px 12px 6px; spacing: 4px; }
+.gh-commande { margin: 0 10px 8px 10px; padding: 9px 11px; border-radius: 9px; font-family: monospace; font-size: 0.9em; background-color: rgba(127, 127, 127, 0.18); }
+.gh-aide > .gh-bouton-texte { margin-left: 10px; }
+
+.gh-ligne { spacing: 4px; }
+.gh-ouvrir { border-radius: 10px; padding: 7px 10px; }
+.gh-ouvrir:hover, .gh-ouvrir:focus { background-color: rgba(127, 127, 127, 0.20); }
+.gh-ouvrir:active { background-color: rgba(127, 127, 127, 0.32); }
+.gh-ligne-contenu { spacing: 11px; }
+.gh-marque { icon-size: 16px; }
+.gh-nom { font-weight: 600; }
+.gh-detail { font-size: 0.9em; }
+.gh-ok { color: #30d158; }
+.gh-cours { color: #ff9f0a; }
+.gh-echec { color: #ff453a; }
+
+.gh-bouton { padding: 7px; border-radius: 99px; background-color: rgba(127, 127, 127, 0.20); }
+.gh-bouton:hover, .gh-bouton:focus { background-color: rgba(127, 127, 127, 0.36); }
+.gh-bouton:active { background-color: rgba(127, 127, 127, 0.50); }
+.gh-bouton-texte { padding: 5px 11px; font-size: 0.9em; font-weight: 600; }
+.gh-icone { icon-size: 14px; }
