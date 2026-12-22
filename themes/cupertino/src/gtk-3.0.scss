@@ -25,7 +25,8 @@ headerbar, .titlebar:not(headerbar) {
 decoration { border-radius: 16px 16px 0 0; }
 
 /* Boutons rouge, jaune et vert */
-headerbar button.titlebutton, .titlebar button.titlebutton {
+headerbar button.titlebutton, .titlebar button.titlebutton,
+headerbar.default-decoration.titlebar button.titlebutton {
   min-width: 14px; min-height: 14px;
   margin: 14px 4px; padding: 0;
   border: none; border-radius: 99px;

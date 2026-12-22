@@ -13,6 +13,8 @@ gsettings set org.gnome.desktop.interface color-scheme "$(old color-scheme)"
 gsettings set org.gnome.desktop.wm.preferences button-layout "$(old button-layout)"
 shell_theme set "$(old shell-theme)" 2>/dev/null || true
 
+../../outils/extension.sh retirer cupertino
+./barre.sh annuler
 ./flou.sh annuler
 ./icones.sh annuler
 ./polices.sh annuler

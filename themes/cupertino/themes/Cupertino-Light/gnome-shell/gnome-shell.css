@@ -808,3 +808,26 @@ StEntry StLabel.hint-text {
 .dialog-list .dialog-list-item-description {
   color: rgba(0, 0, 0, 0.5);
 }
+
+/* ---------- Sans flou (économie d'énergie) ---------- */
+.cupertino-opaque .popup-menu-content, .cupertino-opaque .notification-banner, .cupertino-opaque .switcher-list, .cupertino-opaque .osd-window,
+.cupertino-opaque .dash-label, .cupertino-opaque .window-caption {
+  background-color: rgba(230, 230, 235, 0.98);
+}
+
+.cupertino-opaque .notification-banner:hover, .cupertino-opaque .notification-banner:focus {
+  background-color: #f0f0f3;
+}
+
+.cupertino-opaque #dash .dash-background, .cupertino-opaque #dashtodockContainer #dash .dash-background {
+  background-color: rgba(232, 232, 237, 0.96);
+}
+
+.cupertino-opaque #panel {
+  background-color: rgba(22, 22, 25, 0.88);
+  background-gradient-direction: none;
+}
+
+.cupertino-opaque #panel:overview, .cupertino-opaque #panel.unlock-screen, .cupertino-opaque #panel.login-screen {
+  background-color: transparent;
+}

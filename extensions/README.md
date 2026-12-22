@@ -4,7 +4,7 @@ Une extension par dossier. Chaque dossier contient son propre `README.md`.
 
 | Extension | À quoi ça sert | Versions de GNOME |
 | --- | --- | --- |
-| *Aucune pour l'instant* | | |
+| [cupertino](cupertino/README.md) | Complète le thème : bouton clair / sombre, opacité en économie d'énergie, boutons rouge, jaune et vert | 49 à 51 |
 
 ## Créer une extension
 

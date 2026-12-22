@@ -14,6 +14,10 @@ $text-dim:      if($dark, rgba(255,255,255,.55), rgba(0,0,0,.50));
 // Fond des menus sans l'extension de flou. Avec elle, c'est flou.sh qui règle le verre.
 $glass:         if($dark, rgba(38,38,42,.88), rgba(246,246,248,.90));
 $dock:          if($dark, rgba(60,60,66,.45), rgba(255,255,255,.32));
+// Mêmes fonds quand le flou est coupé (économie d'énergie) : presque opaques.
+$solid:         if($dark, rgba(38,38,42,.98), rgba(230,230,235,.98));
+$solid-dock:    if($dark, rgba(52,52,57,.96), rgba(232,232,237,.96));
+$solid-bar:     rgba(22,22,25,.88);
 $edge:          if($dark, rgba(255,255,255,.18), rgba(255,255,255,.70)); // bord lumineux du verre
 $line:          if($dark, rgba(255,255,255,.12), rgba(0,0,0,.10));       // séparateurs
 $rim:           inset 0 1px 0 0 if($dark, rgba(255,255,255,.16), rgba(255,255,255,.85)); // reflet en haut
@@ -412,3 +416,16 @@ StEntry {
 }
 .run-dialog .run-dialog-description,
 .dialog-list .dialog-list-item-description { color: $text-dim; }
+
+/* ---------- Sans flou (économie d'énergie) ---------- */
+// L'extension Cupertino ajoute cette classe quand Blur my Shell est coupée.
+.cupertino-opaque {
+  .popup-menu-content, .notification-banner, .switcher-list, .osd-window,
+  .dash-label, .window-caption { background-color: $solid; }
+  .notification-banner:hover, .notification-banner:focus { background-color: $message-hover; }
+  #dash .dash-background, #dashtodockContainer #dash .dash-background { background-color: $solid-dock; }
+  #panel {
+    background-color: $solid-bar; background-gradient-direction: none;
+    &:overview, &.unlock-screen, &.login-screen { background-color: transparent; }
+  }
+}

@@ -13,8 +13,8 @@ DEST="$HOME/.local/share/icons"
 VERSION=839848b9a8a38a92a6936e30c4abe35cc6f2546d
 
 case "${1:-sombre}" in
-  sombre|dark) V=Dark;  BASE=MacTahoe-dark ;;
-  clair|light) V=Light; BASE=MacTahoe-light ;;
+  sombre|dark) V=Dark ;;
+  clair|light) V=Light ;;
   annuler)
     remettre "$SAVE/icones"
     ranger "$DEST/Cupertino-Dark" "$DEST/Cupertino-Light"
@@ -37,7 +37,9 @@ if [ ! -e "$DEST/MacTahoe-dark/index.theme" ] || [ ! -e "$DEST/MacTahoe-light/in
     || { tail -5 "$CACHE/icones.log"; echo "L'installation du pack a échoué."; exit 1; }
 fi
 
-python3 icones_mac.py --base "$BASE" --nom "Cupertino-$V" --dest "$DEST"
+# Les deux variantes : le bouton clair / sombre de GNOME passe de l'une à l'autre.
+python3 icones_mac.py --base MacTahoe-dark --nom Cupertino-Dark --dest "$DEST"
+python3 icones_mac.py --base MacTahoe-light --nom Cupertino-Light --dest "$DEST"
 
 gsettings set $I icon-theme "Cupertino-$V"
 gsettings set $I cursor-theme MacTahoe

@@ -14,13 +14,15 @@ Il lance trois scripts, que tu peux aussi lancer séparément :
 
 | Script | Ce qu'il installe |
 | --- | --- |
-| `./install.sh sombre` | Thème, bordures et flou |
+| `./install.sh sombre` | Thème, bordures, flou, icônes de la barre et [extension Cupertino](../../extensions/cupertino/README.md) |
 | `./icones.sh sombre` | Icônes et curseurs (pack libre MacTahoe, GPL 3) |
 | `./polices.sh` | SF Pro, SF Mono, New York et les autres, depuis le site d'Apple |
 
 `polices.sh` demande 7-Zip (`sudo dnf install 7zip`) et télécharge plusieurs centaines de Mo.
 La licence d'Apple limite ces polices à la création de maquettes pour ses systèmes :
 https://developer.apple.com/fonts/
+
+Ensuite, le bouton « Style sombre » de GNOME fait passer tout le thème du clair au sombre.
 
 Après avoir installé une nouvelle appli, relance `./icones.sh` pour lui donner une icône au format Mac.
 
@@ -32,6 +34,12 @@ Pour la barre du haut et les menus, il faut l'extension User Themes :
 
 et, pour le verre flouté des menus et du dock, l'extension
 [Blur my Shell](https://extensions.gnome.org/extension/3193/blur-my-shell/), version 80 ou plus.
+
+Pour voir les applis en arrière-plan à côté de la pomme, il faut l'extension AppIndicator :
+
+    sudo dnf install gnome-shell-extension-appindicator
+
+`./barre.sh` la règle : icônes à gauche, à leur taille normale.
 
 Ferme ensuite ta session, reconnecte-toi et relance `./install.sh`.
 
@@ -58,6 +66,7 @@ Ensuite : `./build.sh && ./install.sh` (`build.sh` demande `sudo dnf install sas
 ## Aller plus loin
 
 - **Régler le verre** : change les valeurs en haut de `flou.sh`, puis `./flou.sh sombre` (ou `clair`).
+- **Économie d'énergie** : les fonds opaques sont `$solid`, `$solid-dock` et `$solid-bar`, en haut de `src/gnome-shell.scss`.
 - **Dock toujours visible** : extension Dash to Dock. Le thème prévoit son style.
 - **Applis Flatpak** : elles ne voient pas le thème par défaut. Pour les autoriser :
   `flatpak override --user --filesystem=xdg-config/gtk-4.0:ro --filesystem=~/.themes:ro`

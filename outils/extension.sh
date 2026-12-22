@@ -62,7 +62,13 @@ PY
     if gnome-extensions enable "$uuid" 2>/dev/null; then
       echo "$2 est activée."
     else
-      echo "$2 est installée. Ferme ta session, reconnecte-toi, puis relance cette commande pour l'activer."
+      # GNOME ne connaît pas encore l'extension : on la note pour la prochaine session.
+      liste=$(gsettings get org.gnome.shell enabled-extensions)
+      gsettings set org.gnome.shell enabled-extensions "$(python3 -c '
+import ast, sys
+liste = ast.literal_eval(sys.argv[1].removeprefix("@as "))
+print(liste if sys.argv[2] in liste else liste + [sys.argv[2]])' "$liste" "$uuid")"
+      echo "$2 est installée. Elle démarrera quand tu auras fermé ta session et que tu te seras reconnecté."
     fi ;;
   retirer)
     [ $# -eq 2 ] || aide

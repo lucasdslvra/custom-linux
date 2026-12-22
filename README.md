@@ -9,7 +9,7 @@ Mon Fedora personnalisé : mon thème GNOME et mes extensions, rangés au même 
 | Élément | À quoi ça sert | Guide |
 | --- | --- | --- |
 | **Cupertino** (thème) | Donne à GNOME le style de macOS Tahoe : verre flouté, fenêtres arrondies, icônes, curseurs et polices | [themes/cupertino](themes/cupertino/README.md) |
-| **Extensions** | Mes extensions GNOME Shell. Aucune pour l'instant | [extensions](extensions/README.md) |
+| **Extensions** | Mes extensions GNOME Shell. La première, `cupertino`, complète le thème | [extensions](extensions/README.md) |
 | **Outils** | Créer, installer et retirer une extension | [voir plus bas](#outils) |
 
 ```
@@ -36,7 +36,7 @@ Garde ce dossier : les extensions installées pointent vers lui.
 1. Installe ce dont il a besoin :
 
    ```bash
-   sudo dnf install gnome-shell-extension-user-theme 7zip
+   sudo dnf install gnome-shell-extension-user-theme gnome-shell-extension-appindicator 7zip
    ```
 
 2. Ajoute l'extension [Blur my Shell](https://extensions.gnome.org/extension/3193/blur-my-shell/), version 80 ou plus.
@@ -46,6 +46,8 @@ Garde ce dossier : les extensions installées pointent vers lui.
    ```bash
    ./themes/cupertino/tout-installer.sh sombre    # ou : clair
    ```
+
+5. Ferme ta session et reconnecte-toi une dernière fois, pour démarrer l'extension Cupertino.
 
 Pour revenir en arrière : `./themes/cupertino/uninstall.sh`.
 
@@ -57,8 +59,8 @@ Le [guide du thème](themes/cupertino/README.md) explique chaque script, les ré
 ./outils/extension.sh installer NOM
 ```
 
-`NOM` est le nom du dossier dans `extensions/`. La première fois, ferme ta session et reconnecte-toi,
-puis relance la commande pour l'activer.
+`NOM` est le nom du dossier dans `extensions/`. La première fois, ferme ta session et reconnecte-toi :
+l'extension démarre toute seule.
 
 ## Outils
 
