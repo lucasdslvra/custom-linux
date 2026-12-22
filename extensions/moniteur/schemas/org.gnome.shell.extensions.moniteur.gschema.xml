@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.moniteur" path="/org/gnome/shell/extensions/moniteur/">
+    <key name="barre" type="as">
+      <default>['processeur/charge', 'processeur/temperature']</default>
+      <summary>Mesures affichées dans la barre du haut</summary>
+      <description>Chaque entrée s'écrit composant/mesure.</description>
+    </key>
+  </schema>
+</schemalist>

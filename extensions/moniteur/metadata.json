@@ -1,0 +1,8 @@
+{
+  "uuid": "moniteur@lucasdslvra.github.io",
+  "name": "Moniteur",
+  "description": "Surveille les composants du PC : charge, température, mémoire, disques, réseau et batterie.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.moniteur",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

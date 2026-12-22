@@ -1,0 +1,46 @@
+/* Gris transparents et texte hérité du thème : le panneau suit le mode clair ou sombre. */
+
+/* Barre du haut */
+.moniteur-barre { spacing: 10px; }
+.moniteur-groupe { spacing: 5px; }
+.moniteur-icone-barre { icon-size: 15px; }
+.moniteur-valeur-barre { font-feature-settings: "tnum"; text-align: right; }
+/* Largeurs fixes, pour que les icônes voisines ne bougent pas à chaque lecture. */
+.moniteur-pourcent { min-width: 2.6em; }
+.moniteur-degres { min-width: 1.9em; }
+.moniteur-debit { min-width: 4.6em; text-align: left; }
+
+/* Panneau */
+.moniteur-menu { padding: 0; }
+.moniteur-panneau { height: 500px; }
+.moniteur-vue-liste { width: 240px; }
+.moniteur-liste { padding: 12px 10px; spacing: 2px; }
+.moniteur-ligne { border-radius: 10px; padding: 8px 10px; }
+.moniteur-ligne:hover, .moniteur-ligne:focus { background-color: rgba(127, 127, 127, 0.18); }
+.moniteur-ligne:checked { background-color: #0a84ff; color: #ffffff; }
+.moniteur-ligne-contenu { spacing: 9px; }
+.moniteur-ligne-icone { icon-size: 16px; }
+.moniteur-ligne-valeur { font-size: 0.9em; font-feature-settings: "tnum"; }
+.moniteur-separateur { width: 1px; background-color: rgba(127, 127, 127, 0.25); }
+
+.moniteur-vue-infos { width: 420px; }
+.moniteur-infos { padding: 16px; spacing: 10px; }
+.moniteur-titre { font-size: 1.35em; font-weight: 700; }
+.moniteur-sous-titre { font-weight: 600; padding: 4px 4px 0 4px; }
+.moniteur-discret { font-size: 0.9em; }
+.moniteur-rangee { spacing: 10px; }
+.moniteur-carte { background-color: rgba(127, 127, 127, 0.14); border-radius: 14px; padding: 10px 12px; spacing: 4px; }
+.moniteur-valeur { font-size: 1.35em; font-weight: 600; font-feature-settings: "tnum"; }
+.moniteur-alerte { color: #ff453a; }
+
+.moniteur-legende { spacing: 6px; }
+.moniteur-pastille { width: 8px; height: 8px; border-radius: 4px; }
+.moniteur-couleur-1 { background-color: #0a84ff; }
+.moniteur-couleur-2 { background-color: #d9680a; }
+.moniteur-courbe { height: 84px; }
+.moniteur-coeurs { height: 44px; }
+
+.moniteur-groupe-lignes { padding: 4px 6px; spacing: 0; }
+.moniteur-detail { padding: 7px 6px; spacing: 12px; }
+.moniteur-interrupteur { padding: 5px 6px; border-radius: 9px; }
+.moniteur-interrupteur:hover, .moniteur-interrupteur:focus { background-color: rgba(127, 127, 127, 0.16); }

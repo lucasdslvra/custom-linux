@@ -5,6 +5,7 @@ Une extension par dossier. Chaque dossier contient son propre `README.md`.
 | Extension | À quoi ça sert | Versions de GNOME |
 | --- | --- | --- |
 | [cupertino](cupertino/README.md) | Complète le thème : bouton clair / sombre, opacité en économie d'énergie, boutons rouge, jaune et vert | 49 à 51 |
+| [moniteur](moniteur/README.md) | Affiche la charge et la température des composants dans la barre, et un panneau avec les infos de chacun | 49 à 51 |
 | [spotify](spotify/README.md) | Affiche le titre en cours à côté de l'heure, et un panneau avec pochette, boutons et barre de lecture | 49 à 51 |
 | [thinkpad-morse](thinkpad-morse/README.md) | Fait clignoter le logo ThinkPad en morse avec ton message | 47 à 49 |
 
