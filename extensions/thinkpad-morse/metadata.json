@@ -1,0 +1,6 @@
+{
+  "uuid": "thinkpad-morse@lucas.local",
+  "name": "ThinkPad Morse",
+  "description": "Fait clignoter la LED du logo ThinkPad en morse avec le message de ton choix.",
+  "shell-version": ["47", "48", "49"]
+}

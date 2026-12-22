@@ -55,8 +55,13 @@ PY
     uuid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["uuid"])' "$source/metadata.json")
     if [ -d "$source/schemas" ]; then glib-compile-schemas "$source/schemas"; fi
     mkdir -p "$DEST"
+    if [ -f "$source/systeme.sh" ]; then bash "$source/systeme.sh" installer; fi
     if [ -e "$DEST/$uuid" ] && [ ! -L "$DEST/$uuid" ]; then
-      echo "$DEST/$uuid existe déjà et ne vient pas de ce dépôt. Je n'y touche pas."; exit 1
+      # Copie installée avant d'utiliser ce dépôt : on la garde de côté.
+      ancienne="$HOME/.local/share/custom-linux/anciennes/$uuid-$(date +%Y%m%d-%H%M%S)"
+      mkdir -p "$(dirname "$ancienne")"
+      mv "$DEST/$uuid" "$ancienne"
+      echo "L'ancienne copie est gardée dans $ancienne"
     fi
     ln -sfn "$source" "$DEST/$uuid"
     if gnome-extensions enable "$uuid" 2>/dev/null; then
@@ -76,6 +81,7 @@ print(liste if sys.argv[2] in liste else liste + [sys.argv[2]])' "$liste" "$uuid
     uuid=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["uuid"])' "$RACINE/extensions/$2/metadata.json")
     gnome-extensions disable "$uuid" 2>/dev/null || true
     if [ -L "$DEST/$uuid" ]; then unlink "$DEST/$uuid"; fi
+    if [ -f "$RACINE/extensions/$2/systeme.sh" ]; then bash "$RACINE/extensions/$2/systeme.sh" retirer; fi
     echo "$2 est retirée. Son code reste dans extensions/$2." ;;
   *) aide ;;
 esac

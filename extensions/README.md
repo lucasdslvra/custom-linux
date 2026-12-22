@@ -5,6 +5,7 @@ Une extension par dossier. Chaque dossier contient son propre `README.md`.
 | Extension | À quoi ça sert | Versions de GNOME |
 | --- | --- | --- |
 | [cupertino](cupertino/README.md) | Complète le thème : bouton clair / sombre, opacité en économie d'énergie, boutons rouge, jaune et vert | 49 à 51 |
+| [thinkpad-morse](thinkpad-morse/README.md) | Fait clignoter le logo ThinkPad en morse avec ton message | 47 à 49 |
 
 ## Créer une extension
 
@@ -23,6 +24,9 @@ Le nom ne contient que des minuscules, des chiffres et des tirets. Le dossier cr
 | `extension.js` | Le code : `enable()` au démarrage, `disable()` à l'arrêt |
 | `stylesheet.css` | Le style, facultatif |
 | `README.md` | Ce que fait l'extension et comment la régler |
+
+Si l'extension a besoin de fichiers dans le système, ajoute un `systeme.sh` qui accepte `installer` et `retirer` :
+`outils/extension.sh` le lance tout seul. [thinkpad-morse](thinkpad-morse/systeme.sh) sert d'exemple.
 
 ## Tester une modification
 

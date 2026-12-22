@@ -9,7 +9,7 @@ Mon Fedora personnalisé : mon thème GNOME et mes extensions, rangés au même 
 | Élément | À quoi ça sert | Guide |
 | --- | --- | --- |
 | **Cupertino** (thème) | Donne à GNOME le style de macOS Tahoe : verre flouté, fenêtres arrondies, icônes, curseurs et polices | [themes/cupertino](themes/cupertino/README.md) |
-| **Extensions** | Mes extensions GNOME Shell. La première, `cupertino`, complète le thème | [extensions](extensions/README.md) |
+| **Extensions** | Mes extensions GNOME Shell : `cupertino` complète le thème, `thinkpad-morse` fait clignoter le logo ThinkPad en morse | [extensions](extensions/README.md) |
 | **Outils** | Créer, installer et retirer une extension | [voir plus bas](#outils) |
 
 ```
@@ -29,7 +29,8 @@ git clone https://github.com/lucasdslvra/custom-linux.git
 cd custom-linux
 ```
 
-Garde ce dossier : les extensions installées pointent vers lui.
+Garde ce dossier : les extensions installées pointent vers lui. Si tu le déplaces, relance
+`./outils/extension.sh installer NOM` pour chacune, puis ferme ta session et reconnecte-toi.
 
 ## Installer le thème
 

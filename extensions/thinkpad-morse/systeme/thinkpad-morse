@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Helper root pour l'extension GNOME « ThinkPad Morse » (appelé via pkexec).
+# Usage : thinkpad-morse "MESSAGE" [UNIT_MS]   |   thinkpad-morse --stop
+set -euo pipefail
+set -f  # pas d'expansion de * ou ? dans le message
+
+LED=/sys/class/leds/tpacpi::lid_logo_dot
+[[ -d $LED ]] || { echo "LED introuvable : $LED" >&2; exit 1; }
+max=$(<"$LED/max_brightness")
+
+if [[ ${1:-} == --stop ]]; then
+  echo none   > "$LED/trigger"
+  echo "$max" > "$LED/brightness"
+  exit 0
+fi
+
+msg=${1:-}
+UNIT=${2:-200}
+[[ -n $msg ]] || { echo "Message vide." >&2; exit 1; }
+(( ${#msg} <= 200 )) || { echo "Message trop long (200 caractères max)." >&2; exit 1; }
+[[ $UNIT =~ ^[0-9]+$ ]] && (( UNIT >= 50 && UNIT <= 2000 )) \
+  || { echo "Vitesse invalide (50 à 2000 ms)." >&2; exit 1; }
+
+declare -A M=(
+  [A]=.- [B]=-... [C]=-.-. [D]=-.. [E]=. [F]=..-. [G]=--. [H]=.... [I]=..
+  [J]=.--- [K]=-.- [L]=.-.. [M]=-- [N]=-. [O]=--- [P]=.--. [Q]=--.- [R]=.-.
+  [S]=... [T]=- [U]=..- [V]=...- [W]=.-- [X]=-..- [Y]=-.-- [Z]=--..
+  [0]=----- [1]=.---- [2]=..--- [3]=...-- [4]=....- [5]=..... [6]=-....
+  [7]=--... [8]=---.. [9]=----.
+)
+
+pat=""
+add() { pat+="$1 $2 $1 0 "; }   # niveau durée -> transition franche
+
+for word in ${msg^^}; do
+  first_letter=1
+  for (( i = 0; i < ${#word}; i++ )); do
+    code=${M[${word:i:1}]:-}
+    [[ -n $code ]] || continue
+    if (( first_letter )); then
+      [[ -z $pat ]] || add 0 $((7 * UNIT))         # entre deux mots
+      first_letter=0
+    else
+      add 0 $((3 * UNIT))                          # entre deux lettres
+    fi
+    for (( j = 0; j < ${#code}; j++ )); do
+      (( j == 0 )) || add 0 "$UNIT"                # entre deux symboles
+      if [[ ${code:j:1} == . ]]; then add "$max" "$UNIT"; else add "$max" $((3 * UNIT)); fi
+    done
+  done
+done
+
+[[ -n $pat ]] || { echo "Aucun caractère encodable (lettres et chiffres uniquement)." >&2; exit 1; }
+add 0 $((14 * UNIT))                               # pause avant de boucler
+(( ${#pat} < 4000 )) || { echo "Message trop long pour la LED." >&2; exit 1; }
+
+modprobe ledtrig-pattern 2>/dev/null || true
+echo pattern > "$LED/trigger"
+echo "$pat"  > "$LED/pattern"
+echo -1      > "$LED/repeat"
