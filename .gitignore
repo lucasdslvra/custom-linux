@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+gschemas.compiled
+*.shell-extension.zip
+*.tar.gz
+# Polices et images disque d'Apple : leur licence interdit de les redistribuer.
+*.otf
+*.ttf
+*.dmg

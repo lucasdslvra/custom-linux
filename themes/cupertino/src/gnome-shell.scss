@@ -1,0 +1,414 @@
+// Cupertino : style de GNOME Shell (barre du haut, menus, dock, notifications).
+// Ce fichier s'ajoute au style par défaut de GNOME : on n'écrit que les différences.
+// $variant vaut 'dark' ou 'light' (défini par build.sh).
+// Attention : une règle d'ici gagne toujours sur celle de GNOME, même sur ses
+// états :hover et :active. Il faut donc redéfinir ces états quand on change un fond.
+
+$dark: $variant == 'dark';
+
+// ---------- Réglages faciles à changer ----------
+$accent:        if($dark, #0a84ff, #007aff);
+$red:           if($dark, #ff453a, #ff3b30);
+$text:          if($dark, #ffffff, #1d1d1f);
+$text-dim:      if($dark, rgba(255,255,255,.55), rgba(0,0,0,.50));
+// Fond des menus sans l'extension de flou. Avec elle, c'est flou.sh qui règle le verre.
+$glass:         if($dark, rgba(38,38,42,.88), rgba(246,246,248,.90));
+$dock:          if($dark, rgba(60,60,66,.45), rgba(255,255,255,.32));
+$edge:          if($dark, rgba(255,255,255,.18), rgba(255,255,255,.70)); // bord lumineux du verre
+$line:          if($dark, rgba(255,255,255,.12), rgba(0,0,0,.10));       // séparateurs
+$rim:           inset 0 1px 0 0 if($dark, rgba(255,255,255,.16), rgba(255,255,255,.85)); // reflet en haut
+$tile:          if($dark, rgba(255,255,255,.10), rgba(0,0,0,.06));
+$tile-hover:    if($dark, rgba(255,255,255,.16), rgba(0,0,0,.10));
+$tile-active:   if($dark, rgba(255,255,255,.22), rgba(0,0,0,.15));
+// Tuiles du centre de contrôle : blanches sur le verre clair, comme sur Mac.
+$qs:            if($dark, $tile, rgba(255,255,255,.55));
+$qs-hover:      if($dark, $tile-hover, rgba(255,255,255,.70));
+$qs-active:     if($dark, $tile-active, rgba(255,255,255,.85));
+$card:          if($dark, rgba(255,255,255,.07), rgba(255,255,255,.75));
+// Les notifications s'empilent : leur fond doit être opaque.
+$message:       if($dark, #434348, #ffffff);
+$message-hover: if($dark, #4e4e54, #f0f0f3);
+$shadow:        0 8px 24px 0 rgba(0,0,0,if($dark, .45, .22));
+// Sans guillemets : GNOME Shell n'accepte pas une liste de noms entre guillemets.
+$font:          SF Pro Text, Inter, Adwaita Sans, Cantarell, sans-serif;
+$r-menu: 18px;
+$r-item: 11px;
+$r-panel: 32px;
+$pill: 999px;
+
+@mixin states($normal, $hover, $active) {
+  background-color: $normal;
+  &:focus, &:hover, &:selected { background-color: $hover; }
+  &:active { background-color: $active; }
+}
+
+stage { font-family: $font; }
+
+/* ---------- Barre du haut ---------- */
+#panel {
+  // Tahoe : pas de barre, juste un léger dégradé qui assombrit le fond d'écran.
+  background-color: transparent;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0,0,0,.30);
+  background-gradient-end: rgba(0,0,0,0);
+  box-shadow: none;
+  height: 2.05em;
+  font-weight: 500;
+
+  .panel-button {
+    color: #ffffff;
+    font-weight: 500;
+    border: none;
+    border-radius: $pill;
+    box-shadow: none;
+    background-color: transparent;
+    -natural-hpadding: 9px;
+    -minimum-hpadding: 5px;
+    &:hover, &:focus { background-color: rgba(255,255,255,.16); color: #ffffff; box-shadow: none; }
+    &:active, &:checked { background-color: rgba(255,255,255,.26); color: #ffffff; box-shadow: none; }
+
+    &.clock-display {
+      &, &:hover, &:focus, &:active, &:checked { background-color: transparent; }
+      .clock { color: #ffffff; border-radius: $pill; box-shadow: none; background-color: transparent; }
+      &:hover .clock, &:focus .clock { background-color: rgba(255,255,255,.16); box-shadow: none; }
+      &:active .clock, &:checked .clock { background-color: rgba(255,255,255,.26); box-shadow: none; }
+    }
+
+    // La pomme remplace les points d'espaces de travail.
+    &#panelActivities {
+      background-image: url("assets/apple-white.svg");
+      background-size: 16px 16px;
+      background-repeat: no-repeat;
+      min-width: 34px;
+      StBoxLayout { padding: 0; spacing: 0; min-width: 22px; }
+      .workspace-dot { background-color: transparent; min-width: 0; min-height: 0; }
+    }
+  }
+
+  // Vue d'ensemble et écran de verrouillage : toujours blanc sur transparent.
+  &:overview, &.unlock-screen, &.login-screen {
+    background-color: transparent;
+    background-gradient-direction: none;
+    .panel-button, .panel-button .clock { color: #ffffff; }
+    .panel-button#panelActivities {
+      background-image: url("assets/apple-white.svg");
+      .workspace-dot { background-color: transparent; }
+    }
+  }
+}
+
+/* ---------- Boutons et champs de texte ---------- */
+// GNOME Shell part d'un style sombre : sans ces règles, le thème clair
+// garderait des boutons foncés et du texte blanc.
+.button, .icon-button {
+  color: $text; border: none; box-shadow: none;
+  @include states($tile, $tile-hover, $tile-active);
+  &:insensitive { color: $text-dim; background-color: $tile; }
+  &:checked, &.default { background-color: $accent; color: #ffffff; }
+  &.flat { @include states(transparent, $tile-hover, $tile-active); }
+}
+StEntry {
+  color: $text;
+  background-color: $tile;
+  border-radius: 10px;
+  selected-color: $text;
+  &:hover { background-color: $tile-hover; }
+  &:focus { background-color: $tile; }
+  StLabel.hint-text { color: $text-dim; }
+}
+
+/* ---------- Menus ---------- */
+.popup-menu { color: $text; }
+.popup-menu-boxpointer { -arrow-rise: 5px; }
+
+.popup-menu-content {
+  background-color: $glass;
+  border: 1px solid $edge;
+  border-radius: $r-menu;
+  padding: 6px;
+  box-shadow: $shadow;
+}
+
+.popup-menu-item {
+  color: $text;
+  border: none;
+  border-radius: $r-item;
+  padding: 6px 12px;
+  background-color: transparent;
+  box-shadow: none;
+  // Comme sur Mac : la ligne survolée devient bleue, texte blanc.
+  &:hover, &:focus, &:selected { background-color: $accent; color: #ffffff; box-shadow: none; }
+  &:active { background-color: darken($accent, 6%); color: #ffffff; }
+  &:checked { background-color: $tile; color: $text; border-radius: $r-item; }
+  &:insensitive { color: $text-dim; background-color: transparent; }
+}
+.popup-inactive-menu-item {
+  &, &:hover, &:focus { background-color: transparent; color: $text; }
+  &:insensitive { color: $text-dim; }
+}
+.popup-sub-menu {
+  background-color: transparent;
+  border: none;
+  margin: 0;
+  .popup-menu-item {
+    background-color: transparent;
+    border-radius: $r-item;
+    &:hover, &:focus, &:selected { background-color: $accent; color: #ffffff; }
+    &:active { background-color: darken($accent, 6%); }
+    &:last-child { border-radius: $r-item; }
+  }
+}
+.popup-separator-menu-item {
+  padding: 4px 10px;
+  &, &:hover, &:focus { background-color: transparent; }
+  .popup-separator-menu-item-separator { background-color: $line; height: 1px; }
+}
+
+/* ---------- Centre de contrôle ---------- */
+.quick-settings { padding: 14px; border-radius: $r-panel; }
+.quick-settings-grid { spacing-rows: 10px; spacing-columns: 10px; }
+
+.quick-settings .icon-button {
+  color: $text; border: none; box-shadow: $rim;
+  @include states($qs, $qs-hover, $qs-active);
+  &:checked { background-color: $accent; color: #ffffff; }
+}
+
+.quick-toggle, .quick-toggle-has-menu { border-radius: $pill; min-height: 56px; }
+.quick-toggle {
+  color: $text; border: none; box-shadow: $rim;
+  @include states($qs, $qs-hover, $qs-active);
+  &:checked {
+    background-color: $accent; color: #ffffff;
+    &:hover, &:focus { background-color: lighten($accent, 5%); color: #ffffff; }
+    &:active { background-color: darken($accent, 6%); color: #ffffff; }
+  }
+  .quick-toggle-title { font-weight: 600; font-size: 10.5pt; }
+}
+.quick-toggle-has-menu {
+  .quick-toggle:ltr { border-radius: $pill 0 0 $pill; }
+  .quick-toggle:rtl { border-radius: 0 $pill $pill 0; }
+  .quick-toggle:ltr:last-child, .quick-toggle:rtl:last-child { border-radius: $pill; }
+  .quick-toggle-menu-button {
+    color: $text; border: none; box-shadow: none;
+    @include states($qs, $qs-hover, $qs-active);
+    &:ltr { border-radius: 0 $pill $pill 0; }
+    &:rtl { border-radius: $pill 0 0 $pill; }
+    &:checked {
+      background-color: $accent; color: #ffffff;
+      &:hover, &:focus { background-color: lighten($accent, 5%); color: #ffffff; }
+      &:active { background-color: darken($accent, 6%); color: #ffffff; }
+    }
+  }
+  .quick-toggle-separator { background-color: $line; }
+}
+.quick-toggle-menu {
+  background-color: if($dark, #37373c, #ffffff);
+  border: 1px solid $edge;
+  border-radius: 26px;
+  color: $text;
+  .header .icon {
+    background-color: $tile;
+    &.active { background-color: $accent; color: #ffffff; }
+  }
+}
+
+.slider {
+  color: #ffffff;
+  -barlevel-height: 6px;
+  -barlevel-background-color: $tile-active;
+  -barlevel-active-background-color: $accent;
+  -slider-handle-radius: 10px;
+  &:hover { color: #ffffff; }
+}
+
+.toggle-switch {
+  background: $tile-active;
+  &:hover { background: $tile-active; }
+  .handle { background: #ffffff; }
+  &:checked { background: $accent; &:hover { background: lighten($accent, 5%); } }
+}
+
+/* ---------- Horloge, calendrier et notifications ---------- */
+.datemenu-popover { border-radius: $r-panel; padding: 10px; }
+.message-list { border-color: transparent; }
+
+.datemenu-today-button, .calendar, .events-button, .world-clocks-button, .weather-button {
+  color: $text;
+  background-color: $card;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  box-shadow: none;
+}
+.datemenu-today-button, .events-button, .world-clocks-button, .weather-button {
+  &:hover, &:focus { background-color: $tile-hover; }
+  &:active { background-color: $tile-active; }
+}
+.datemenu-today-button .day-label { color: $red; font-weight: 600; }
+
+.calendar {
+  padding: 6px;
+  .calendar-month-header .pager-button, .calendar-month-header .calendar-month-label {
+    background-color: transparent; box-shadow: none; color: $text !important;
+    &:hover, &:focus { background-color: $tile-hover; }
+    &:active { background-color: $tile-active; }
+  }
+  .calendar-day {
+    color: $text;
+    background-color: transparent;
+    box-shadow: none;
+    &:hover, &:focus { background-color: $tile-hover; }
+    &:active, &:selected { background-color: $tile-active; }
+    font-weight: 500;
+    &.calendar-weekend { color: $text-dim; }
+    &.calendar-other-month { color: if($dark, rgba(255,255,255,.28), rgba(0,0,0,.28)); }
+    // Le jour courant est rouge, comme dans Calendrier sur Mac.
+    &.calendar-today {
+      background-color: $red; color: #ffffff !important; font-weight: 700; box-shadow: none;
+      &:hover, &:focus, &:active, &:selected { background-color: lighten($red, 4%); }
+    }
+  }
+  .calendar-day-heading { background-color: transparent; color: $text-dim; font-weight: 600; }
+}
+
+.message {
+  color: $text;
+  background-color: $message;
+  border: 1px solid if($dark, rgba(255,255,255,.06), rgba(0,0,0,.05));
+  border-radius: 22px;
+  box-shadow: none;
+  &:hover, &:focus { background-color: $message-hover; }
+  &:active { background-color: $message-hover; }
+  &:second-in-stack { background-color: if($dark, #3c3c41, #f2f2f4); }
+  &:lower-in-stack  { background-color: if($dark, #35353a, #e8e8eb); }
+}
+.message .message-header {
+  color: $text-dim;
+  .message-header-content .event-time { color: $text-dim; }
+  .message-expand-button, .message-close-button {
+    color: $text; border: none; box-shadow: none;
+    @include states($tile, $tile-hover, $tile-active);
+  }
+}
+.message-list .message-list-placeholder { color: $text-dim; }
+.message-list-controls, .message-notification-group .message-group-header { color: $text; }
+.message-notification-group .message-collapse-button {
+  color: $text;
+  @include states($tile, $tile-hover, $tile-active);
+}
+.world-clocks-header, .weather-header, .events-title, .event-time, .event-placeholder { color: $text-dim; }
+
+.message-view .message { border-radius: 22px; }
+
+.notification-banner {
+  background-color: $glass;
+  border: 1px solid $edge;
+  border-radius: 24px;
+  box-shadow: $shadow;
+  &:hover, &:focus { background-color: if($dark, rgba(50,50,55,.94), rgba(255,255,255,.96)); }
+}
+.notification-button {
+  color: $text; border: none; border-radius: 10px; box-shadow: none; font-weight: 600;
+  @include states($tile, $tile-hover, $tile-active);
+}
+
+/* ---------- Dock (vue d'ensemble, Dash to Dock) ---------- */
+#dash .dash-background, #dashtodockContainer #dash .dash-background {
+  background-color: $dock;
+  border: 1px solid $edge;
+  border-radius: 28px;
+  box-shadow: none;
+}
+#dash {
+  .show-apps, .overview-tile {
+    .overview-icon { background-color: transparent; border-radius: 16px; box-shadow: none; }
+    &:hover .overview-icon, &:focus .overview-icon { background-color: rgba(255,255,255,.14); }
+    &:active .overview-icon { background-color: rgba(0,0,0,.22); }
+  }
+  .dash-separator { background-color: rgba(255,255,255,.28); }
+}
+.app-grid-running-dot { width: 4px; height: 4px; border-radius: 4px; background-color: rgba(255,255,255,.9); }
+
+.dash-label, .window-caption {
+  color: $text;
+  background-color: $glass;
+  border: 1px solid $edge;
+  border-radius: 10px;
+  padding: 5px 12px;
+  font-weight: 500;
+}
+
+/* ---------- Vue d'ensemble (Mission Control, Launchpad, Spotlight) ---------- */
+.search-entry {
+  color: #ffffff;
+  selected-color: #ffffff;
+  StLabel.hint-text { color: rgba(255,255,255,.65); }
+  background-color: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: $pill;
+  box-shadow: none;
+  padding: 9px 14px;
+  &:hover { background-color: rgba(255,255,255,.18); }
+  &:focus { background-color: rgba(255,255,255,.20); border-color: rgba(255,255,255,.35); box-shadow: none; }
+}
+.search-section-content {
+  background-color: rgba(48,48,53,.92);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+}
+.list-search-result, .search-provider-icon {
+  &:hover, &:focus, &:selected { background-color: $accent; color: #ffffff; }
+  &:active { background-color: darken($accent, 6%); }
+}
+.overview-tile { border-radius: 20px; }
+.app-folder-dialog { background-color: rgba(58,58,64,.96); border-radius: 36px; }
+.workspace-background { border-radius: 20px; }
+.workspace-thumbnail-indicator { border: 2px solid rgba(255,255,255,.85); }
+.page-indicator .page-indicator-icon { width: 7px; height: 7px; }
+
+.window-close {
+  background-color: rgba(70,70,75,.95); color: #ffffff; box-shadow: none;
+  &:hover { background-color: #ff5f57; }
+  &:active { background-color: #e0443e; }
+}
+
+/* ---------- Alt+Tab, volume et dialogues ---------- */
+.switcher-list, .osd-window {
+  color: $text;
+  background-color: $glass;
+  border: 1px solid $edge;
+  box-shadow: $shadow;
+}
+.switcher-list {
+  border-radius: $r-panel;
+  .item-box {
+    color: $text; border-radius: 16px;
+    &:selected { background-color: $tile-active; color: $text; }
+  }
+}
+.osd-window .level {
+  -barlevel-background-color: $tile-active;
+  -barlevel-active-background-color: $text;
+}
+
+.modal-dialog {
+  color: $text;
+  background-color: if($dark, rgba(44,44,48,.97), rgba(246,246,248,.98));
+  border: 1px solid $edge;
+  border-radius: $r-panel;
+  padding: 22px;
+  box-shadow: $shadow;
+  .modal-dialog-button-box .modal-dialog-button {
+    color: $text; border: none; border-radius: $pill; box-shadow: none; font-weight: 600; padding: 9px 18px;
+    @include states($tile, $tile-hover, $tile-active);
+    &:default, &.default {
+      background-color: $accent; color: #ffffff;
+      &:hover, &:focus { background-color: lighten($accent, 5%); }
+      &:active { background-color: darken($accent, 6%); }
+    }
+    &:insensitive { color: $text-dim; }
+  }
+  StEntry { border-radius: 10px; }
+}
+.run-dialog .run-dialog-description,
+.dialog-list .dialog-list-item-description { color: $text-dim; }

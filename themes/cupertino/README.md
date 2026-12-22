@@ -1,0 +1,69 @@
+# Cupertino : thème GNOME façon macOS Tahoe
+
+![Aperçu](apercu.jpg)
+
+Écrit de zéro, par-dessus le style par défaut de GNOME. Usage personnel.
+
+Les commandes de ce guide se lancent depuis ce dossier : `cd themes/cupertino`.
+
+## Tout installer
+
+    ./tout-installer.sh sombre      # ou : clair
+
+Il lance trois scripts, que tu peux aussi lancer séparément :
+
+| Script | Ce qu'il installe |
+| --- | --- |
+| `./install.sh sombre` | Thème, bordures et flou |
+| `./icones.sh sombre` | Icônes et curseurs (pack libre MacTahoe, GPL 3) |
+| `./polices.sh` | SF Pro, SF Mono, New York et les autres, depuis le site d'Apple |
+
+`polices.sh` demande 7-Zip (`sudo dnf install 7zip`) et télécharge plusieurs centaines de Mo.
+La licence d'Apple limite ces polices à la création de maquettes pour ses systèmes :
+https://developer.apple.com/fonts/
+
+Après avoir installé une nouvelle appli, relance `./icones.sh` pour lui donner une icône au format Mac.
+
+## Extensions
+
+Pour la barre du haut et les menus, il faut l'extension User Themes :
+
+    sudo dnf install gnome-shell-extension-user-theme
+
+et, pour le verre flouté des menus et du dock, l'extension
+[Blur my Shell](https://extensions.gnome.org/extension/3193/blur-my-shell/), version 80 ou plus.
+
+Ferme ensuite ta session, reconnecte-toi et relance `./install.sh`.
+
+## Revenir en arrière
+
+    ./uninstall.sh
+
+Le script remet le thème, le mode clair ou sombre, la place des boutons et le
+fichier `~/.config/gtk-4.0/gtk.css` que tu avais avant, ainsi que les réglages de Blur my Shell, les icônes, les curseurs et les polices.
+Il range ce qu'il retire dans `~/.local/state/cupertino-theme/retire` au lieu de l'effacer. Tes autres thèmes ne sont pas touchés.
+
+## Modifier
+
+| Pour changer | Fichier |
+| --- | --- |
+| Barre du haut, menus, dock, notifications | `src/gnome-shell.scss` (réglages en haut du fichier) |
+| Applis récentes | `src/gtk-4.0.css` |
+| Flou des fenêtres (GNOME 51) | `src/gtk-4.0-flou.css` |
+| Applis plus anciennes | `src/gtk-3.0.scss` |
+| Pomme de la barre | `src/assets/` |
+
+Ensuite : `./build.sh && ./install.sh` (`build.sh` demande `sudo dnf install sassc`).
+
+## Aller plus loin
+
+- **Régler le verre** : change les valeurs en haut de `flou.sh`, puis `./flou.sh sombre` (ou `clair`).
+- **Dock toujours visible** : extension Dash to Dock. Le thème prévoit son style.
+- **Applis Flatpak** : elles ne voient pas le thème par défaut. Pour les autoriser :
+  `flatpak override --user --filesystem=xdg-config/gtk-4.0:ro --filesystem=~/.themes:ro`
+
+## Limites connues
+
+- Le flou des fenêtres demande GNOME 51. Avant, elles restent opaques.
+- Les couleurs GTK4 sombres demandent GNOME 49 ou plus récent.
+- Une appli dont le raccourci donne le chemin complet de son icône (souvent une AppImage) garde son icône.

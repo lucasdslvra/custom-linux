@@ -1,0 +1,13 @@
+
+/* ---------- Vrai flou (GNOME 51 ou plus récent seulement) ---------- */
+/* install.sh ajoute cette partie quand GTK sait flouter ce qu'il y a derrière. */
+popover > contents {
+  background-color: color-mix(in srgb, var(--popover-bg-color) 68%, transparent);
+  backdrop-filter: blur(24px) saturate(1.6);
+}
+/* Le fond d'écran transparaît, flouté, autour et à travers la barre latérale. */
+window.background:not(.solid-csd) {
+  background-color: color-mix(in srgb, var(--window-bg-color) 74%, transparent);
+  backdrop-filter: blur(36px) saturate(1.6);
+}
+.content-pane { background-color: var(--window-bg-color); }

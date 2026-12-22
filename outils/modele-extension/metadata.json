@@ -1,0 +1,7 @@
+{
+  "uuid": "@UUID@",
+  "name": "@TITRE@",
+  "description": "@DESCRIPTION@",
+  "shell-version": ["@GNOME@"],
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}
