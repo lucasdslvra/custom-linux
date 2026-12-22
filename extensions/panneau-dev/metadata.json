@@ -1,0 +1,7 @@
+{
+  "uuid": "panneau-dev@lucasdslvra.github.io",
+  "name": "Panneau dev",
+  "description": "Montre les serveurs locaux, les ports ouverts et les conteneurs Podman ou Docker, avec un bouton pour les arrêter.",
+  "shell-version": ["49", "50", "51"],
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

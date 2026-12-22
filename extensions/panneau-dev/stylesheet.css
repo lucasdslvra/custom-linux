@@ -1,0 +1,34 @@
+/* Gris transparents et texte hérité du thème : le panneau suit le mode clair ou sombre. */
+
+/* Barre du haut */
+.dev-barre { spacing: 5px; }
+.dev-icone-barre { icon-size: 16px; }
+
+/* Panneau */
+.dev-menu { padding: 0; }
+.dev-panneau { width: 460px; max-height: 600px; }
+.dev-contenu { padding: 14px; spacing: 14px; }
+.dev-section { spacing: 6px; }
+.dev-entete { padding: 0 6px; spacing: 6px; }
+.dev-titre { font-weight: 700; }
+.dev-repli { border-radius: 9px; padding: 4px 0; }
+.dev-repli:hover, .dev-repli:focus { background-color: rgba(127, 127, 127, 0.16); }
+.dev-carte { background-color: rgba(127, 127, 127, 0.14); border-radius: 14px; padding: 4px; }
+.dev-message { padding: 10px; font-size: 0.95em; }
+
+.dev-ligne { padding: 7px 6px 7px 10px; spacing: 8px; border-radius: 10px; }
+.dev-pastille { width: 8px; height: 8px; border-radius: 4px; margin-right: 3px; background-color: rgba(127, 127, 127, 0.55); }
+.dev-actif { background-color: #30d158; }
+.dev-nom { font-weight: 600; }
+.dev-detail { font-size: 0.9em; }
+.dev-alerte { color: #ff453a; }
+.dev-ports { font-weight: 600; font-feature-settings: "tnum"; }
+
+.dev-bouton { padding: 7px; border-radius: 99px; background-color: rgba(127, 127, 127, 0.20); }
+.dev-bouton:hover, .dev-bouton:focus { background-color: rgba(127, 127, 127, 0.36); }
+.dev-bouton:active { background-color: rgba(127, 127, 127, 0.50); }
+.dev-bouton-texte { padding: 5px 11px; font-size: 0.9em; font-weight: 600; }
+.dev-icone { icon-size: 14px; }
+.dev-rouge { color: #ff453a; }
+.dev-rouge:hover, .dev-rouge:focus { background-color: #ff453a; color: #ffffff; }
+.dev-rouge:active { background-color: #d7342a; color: #ffffff; }
