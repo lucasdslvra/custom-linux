@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ecrans-son" path="/org/gnome/shell/extensions/ecrans-son/">
+    <key name="dispositions" type="s">
+      <default>'[]'</default>
+      <summary>Dispositions enregistrées, en JSON</summary>
+    </key>
+    <key name="memoire" type="s">
+      <default>'{}'</default>
+      <summary>Derniers réglages vus de chaque écran, en JSON</summary>
+    </key>
+    <key name="essayees" type="as">
+      <default>[]</default>
+      <summary>Dispositions déjà validées, appliquées sans redemander</summary>
+    </key>
+  </schema>
+</schemalist>

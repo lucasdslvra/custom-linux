@@ -1,0 +1,39 @@
+/* Gris transparents et texte hérité du thème : le panneau suit le mode clair ou sombre. */
+
+.ecrans-menu { padding: 0; }
+.ecrans-panneau { width: 400px; max-height: 640px; }
+.ecrans-contenu { padding: 14px; spacing: 14px; }
+.ecrans-section { spacing: 6px; }
+.ecrans-titre { font-weight: 700; padding: 0 6px; }
+.ecrans-carte { background-color: rgba(127, 127, 127, 0.14); border-radius: 14px; padding: 4px; }
+.ecrans-message { padding: 10px; font-size: 0.95em; }
+.ecrans-nom { font-weight: 600; }
+.ecrans-detail { font-size: 0.9em; }
+.ecrans-icone { icon-size: 14px; }
+
+/* Dispositions */
+.ecrans-tuiles { spacing: 4px; }
+.ecrans-tuile { padding: 10px 2px 8px 2px; border-radius: 11px; }
+.ecrans-tuile-contenu { spacing: 5px; }
+.ecrans-tuile-icone { icon-size: 32px; }
+.ecrans-tuile-nom { font-size: 0.85em; font-weight: 600; }
+.ecrans-choix { padding: 8px 6px 4px 6px; spacing: 4px; }
+.ecrans-options { spacing: 4px; }
+.ecrans-option { padding: 6px 8px; border-radius: 9px; background-color: rgba(127, 127, 127, 0.16); }
+.ecrans-option-nom { font-size: 0.9em; }
+
+/* Lignes */
+.ecrans-ligne { padding: 8px 10px; border-radius: 10px; }
+.ecrans-ligne-contenu { spacing: 10px; }
+.ecrans-ligne-icone { icon-size: 18px; }
+.ecrans-ajout { padding: 9px 10px; border-radius: 10px; }
+.ecrans-champ { margin: 4px; padding: 7px 10px; }
+.ecrans-supprimer { padding: 7px; margin: 0 4px; border-radius: 99px; }
+
+.ecrans-tuile:hover, .ecrans-tuile:focus, .ecrans-option:hover, .ecrans-option:focus,
+.ecrans-ligne:hover, .ecrans-ligne:focus, .ecrans-ajout:hover, .ecrans-ajout:focus,
+.ecrans-supprimer:hover, .ecrans-supprimer:focus { background-color: rgba(127, 127, 127, 0.24); }
+.ecrans-tuile:active, .ecrans-option:active, .ecrans-ligne:active, .ecrans-ajout:active,
+.ecrans-supprimer:active { background-color: rgba(127, 127, 127, 0.38); }
+.ecrans-tuile:checked, .ecrans-option:checked { background-color: #0a84ff; color: #ffffff; }
+.ecrans-coche { color: #0a84ff; }

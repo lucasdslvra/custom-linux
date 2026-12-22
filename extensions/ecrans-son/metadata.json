@@ -1,0 +1,8 @@
+{
+  "uuid": "ecrans-son@lucasdslvra.github.io",
+  "name": "Écrans et son",
+  "description": "Change la disposition des écrans et la sortie audio depuis la barre, avec retour automatique si l'image disparaît.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.ecrans-son",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

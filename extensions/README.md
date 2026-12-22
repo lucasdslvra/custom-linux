@@ -7,6 +7,7 @@ Une extension par dossier. Chaque dossier contient son propre `README.md`.
 | [batterie-thinkpad](batterie-thinkpad/README.md) | Limite la charge de la batterie, la charge à fond une seule fois, et montre son usure et sa puissance en watts | 49 à 51 |
 | [cupertino](cupertino/README.md) | Complète le thème : bouton clair / sombre, opacité en économie d'énergie, boutons rouge, jaune et vert | 49 à 51 |
 | [dynamic-island](dynamic-island/README.md) | Une pastille autour de l'heure pour la musique, le volume, la charge et les minuteurs, qui s'ouvre en grand d'un clic | 49 à 51 |
+| [ecrans-son](ecrans-son/README.md) | Change la disposition des écrans et la sortie audio depuis la barre, avec retour automatique si l'image disparaît | 49 à 51 |
 | [fenetres-en-grille](fenetres-en-grille/README.md) | Place une fenêtre en moitié, tiers ou quart d'écran depuis le bouton vert, ou avec `Super` + `G` | 49 à 51 |
 | [github](github/README.md) | Montre tes pull requests, les tests qui échouent et tes notifications GitHub dans la barre | 49 à 51 |
 | [moniteur](moniteur/README.md) | Affiche la charge et la température des composants dans la barre, et un panneau avec les infos de chacun | 49 à 51 |
