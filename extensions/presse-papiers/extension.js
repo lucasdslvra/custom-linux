@@ -28,7 +28,8 @@ export default class extends Extension {
         });
         this._bouton.menu.box.add_style_class_name('presse-menu');
         this._bouton.menu.box.add_child(this._panneau);
-        Main.panel.addToStatusArea(this.uuid, this._bouton);
+        // À gauche, après les icônes déjà là : la droite reste aux états du PC.
+        Main.panel.addToStatusArea(this.uuid, this._bouton, -1, 'left');
         this._bouton.menu.connect('open-state-changed', (_m, ouvert) => {
             if (ouvert)
                 this._panneau.ouvrir();

@@ -62,7 +62,8 @@ export default class extends Extension {
             fermerEpingles: () => this._epingles.toutFermer(),
         });
         this._menu.montrerEpingles(this._epingles.nombre);
-        Main.panel.addToStatusArea(this.uuid, this._menu);
+        // À gauche, après les icônes déjà là : la droite reste aux états du PC.
+        Main.panel.addToStatusArea(this.uuid, this._menu, -1, 'left');
 
         this._raccourcis = outils.map(o => o.raccourci);
         for (const {raccourci, ouvrir} of outils) {
