@@ -106,6 +106,9 @@ windowcontrols:backdrop:not(:hover) > button > image { background: rgb(142 142 1
 
 /* ---------- Barre d'outils : capsules de verre ---------- */
 headerbar { min-height: 46px; }
+/* Barre de titre simple : fine, comme sur Mac. */
+headerbar.default-decoration { min-height: 28px; }
+headerbar.default-decoration > windowhandle > box { padding-top: 0; padding-bottom: 0; }
 headerbar button:not(.suggested-action):not(.destructive-action):not(.close):not(.minimize):not(.maximize) {
   border-radius: 99px;
   background-color: var(--glass-control);

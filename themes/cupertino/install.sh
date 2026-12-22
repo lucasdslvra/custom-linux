@@ -68,8 +68,11 @@ fi
 # 6. Extension Cupertino : bouton clair / sombre, économie d'énergie, boutons des applis Electron.
 ../../outils/extension.sh installer cupertino
 
-# 7. Barre de titre native dans VS Code, Cursor et Antigravity.
+# 7. Barre de titre native dans VS Code et ses dérivés.
 python3 ./editeurs.py
+
+# Les applis Flatpak sont isolées : on leur permet de lire le thème, sans pouvoir le modifier.
+./flatpak.sh
 
 # 8. Thème de GNOME Shell.
 if shell_theme set "$THEME" 2>/dev/null; then

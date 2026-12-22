@@ -1,7 +1,7 @@
 {
   "uuid": "cupertino@lucasdslvra.github.io",
   "name": "Cupertino",
-  "description": "Complète le thème Cupertino : suit le bouton clair / sombre, devient opaque sans flou et met les boutons rouge, jaune et vert sur les applis Electron.",
+  "description": "Complète le thème Cupertino : suit le bouton clair / sombre, devient opaque sans flou et met les boutons rouge, jaune et vert sur toutes les applis.",
   "shell-version": ["49", "50", "51"],
   "url": "https://github.com/lucasdslvra/custom-linux"
 }

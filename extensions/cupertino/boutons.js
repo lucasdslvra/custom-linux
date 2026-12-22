@@ -1,6 +1,5 @@
-// Met les boutons rouge, jaune et vert sur les fenêtres qui dessinent leurs propres boutons
-// gris à la façon de GNOME (applis Electron récentes, applis isolées qui ignorent le thème).
-// Un thème ne peut pas les atteindre : on les repère à l'image, puis on peint par-dessus.
+// Met les boutons rouge, jaune et vert sur toutes les fenêtres qui dessinent leurs propres
+// boutons, à gauche comme à droite. Un thème ne peut pas les atteindre : on les repère à l'image, puis on peint par-dessus.
 // Les clics traversent la peinture et arrivent sur les vrais boutons de l'appli.
 import Clutter from 'gi://Clutter';
 import GdkPixbuf from 'gi://GdkPixbuf';
@@ -10,15 +9,15 @@ import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
-import {chercher, LARGEUR, HAUTEUR, PAS} from './detection.js';
+import {chercher, LARGEUR, HAUTEUR} from './detection.js';
 
 Gio._promisify(Shell.Screenshot, 'composite_to_stream');
 
-const COULEURS = ['#ff5f57', '#febc2e', '#28c840'];
+const COULEURS = {fermer: '#ff5f57', reduire: '#febc2e', agrandir: '#28c840'};
 const GRIS = '#6e6e73';
 const DISQUE = 14;
-const CACHE = 26; // un peu plus que le rond gris de 24 px à recouvrir
-const DELAIS = [400, 1500, 4000]; // une appli peut mettre du temps à dessiner sa fenêtre
+const CACHE = 26; // un peu plus que le plus grand bouton à recouvrir (24 px)
+const DELAIS = [400, 1500, 4000, 10000]; // une appli peut mettre du temps à dessiner sa fenêtre
 
 export class Boutons {
     constructor() {
@@ -42,7 +41,7 @@ export class Boutons {
         if (this._fenetres.has(fenetre) ||
             ![Meta.WindowType.NORMAL, Meta.WindowType.DIALOG, Meta.WindowType.MODAL_DIALOG].includes(fenetre.window_type))
             return;
-        this._fenetres.set(fenetre, {minuteries: new Set(), calque: null});
+        this._fenetres.set(fenetre, {minuteries: new Set(), calque: null, cle: null, absences: 0});
         fenetre.connectObject(
             'unmanaging', () => this._oublier(fenetre),
             'size-changed', () => this._placer(fenetre),
@@ -85,34 +84,28 @@ export class Boutons {
         if (!texture)
             return;
 
-        const cadre = fenetre.get_frame_rect();
-        const tampon = fenetre.get_buffer_rect();
-        const echelle = texture.get_width() / tampon.width;
-        const [x, y] = [cadre.x - tampon.x, cadre.y - tampon.y].map(v => Math.round(v * echelle));
-        const l = Math.min(Math.ceil(LARGEUR * echelle), texture.get_width() - x);
-        const h = Math.min(Math.ceil(HAUTEUR * echelle), texture.get_height() - y);
-        if (l <= 0 || h <= 0)
-            return;
-
-        const flux = Gio.MemoryOutputStream.new_resizable();
-        await Shell.Screenshot.composite_to_stream(texture, x, y, l, h, 1, null, 0, 0, 1, flux);
-        flux.close(null);
-        const image = GdkPixbuf.Pixbuf.new_from_stream(
-            Gio.MemoryInputStream.new_from_bytes(flux.steal_as_bytes()), null);
+        // Les boutons sont dans le coin gauche ou dans le coin droit.
+        let trouve = null;
+        for (const cote of ['gauche', 'droite']) {
+            const image = await this._photographier(fenetre, texture, cote);
+            trouve = image && chercher(image);
+            if (trouve) {
+                trouve.cote = cote;
+                break;
+            }
+        }
 
         const suivi = this._fenetres.get(fenetre);
         if (!suivi)
             return; // fermée pendant l'analyse
+        // Un bouton survolé change d'aspect : on vérifie une deuxième fois avant de tout enlever.
+        if (!trouve && suivi.calque && suivi.absences++ === 0) {
+            this._programmer(fenetre, [2000]);
+            return;
+        }
+        suivi.absences = 0;
 
-        const trouve = chercher({
-            pixels: image.get_pixels(),
-            canaux: image.get_n_channels(),
-            ligne: image.get_rowstride(),
-            largeur: image.get_width(),
-            hauteur: image.get_height(),
-            echelle,
-        });
-        const cle = trouve ? `${trouve.x},${trouve.y},${trouve.nombre}` : null;
+        const cle = JSON.stringify(trouve);
         if (suivi.cle === cle)
             return;
         suivi.cle = cle;
@@ -122,24 +115,54 @@ export class Boutons {
         this._colorer(fenetre);
     }
 
-    _peindre(acteur, {x, y, nombre}) {
+    async _photographier(fenetre, texture, cote) {
+        const cadre = fenetre.get_frame_rect();
+        const tampon = fenetre.get_buffer_rect();
+        const echelle = texture.get_width() / tampon.width;
+        const l = Math.round(LARGEUR * echelle);
+        const h = Math.round(HAUTEUR * echelle);
+        const gauche = cadre.x - tampon.x + (cote === 'droite' ? cadre.width - LARGEUR : 0);
+        const x = Math.round(gauche * echelle);
+        const y = Math.round((cadre.y - tampon.y) * echelle);
+        if (x < 0 || y < 0 || x + l > texture.get_width() || y + h > texture.get_height())
+            return null; // fenêtre trop petite
+
+        const flux = Gio.MemoryOutputStream.new_resizable();
+        await Shell.Screenshot.composite_to_stream(texture, x, y, l, h, 1, null, 0, 0, 1, flux);
+        flux.close(null);
+        const image = GdkPixbuf.Pixbuf.new_from_stream(
+            Gio.MemoryInputStream.new_from_bytes(flux.steal_as_bytes()), null);
+        return {
+            pixels: image.get_pixels(),
+            canaux: image.get_n_channels(),
+            ligne: image.get_rowstride(),
+            largeur: image.get_width(),
+            hauteur: image.get_height(),
+            echelle,
+        };
+    }
+
+    _peindre(acteur, {pas, boutons, cote}) {
         const surface = acteur.get_first_child();
         const calque = new Clutter.Actor({reactive: false});
+        calque.cote = cote;
         calque.disques = [];
         calque.caches = [];
-        for (let i = 0; i < nombre; i++) {
-            const cx = x + i * PAS;
-            // Le fond recopie en direct une fine bande de la barre de titre, juste à droite
-            // du bouton : il suit donc tout seul les changements de couleur de l'appli.
+        for (const {x, y, role} of boutons) {
+            // Le fond recopie en direct une fine bande de la barre de titre, juste à côté du
+            // bouton : il suit donc tout seul les changements de couleur de l'appli.
             const cache = new Clutter.Clone({source: surface});
-            cache.centre = [cx, y];
+            cache.centre = [x, y];
+            cache.bande = cote === 'droite' ? -pas / 2 : pas / 2;
+            cache.taille = [Math.min(CACHE, pas - 2), Math.min(CACHE, 2 * y - 1)];
             calque.add_child(cache);
             calque.caches.push(cache);
 
             const disque = new St.Widget({
                 width: DISQUE, height: DISQUE,
-                x: cx - DISQUE / 2, y: y - DISQUE / 2,
+                x: x - DISQUE / 2, y: y - DISQUE / 2,
             });
+            disque.role = role;
             calque.add_child(disque);
             calque.disques.push(disque);
         }
@@ -153,22 +176,24 @@ export class Boutons {
             return;
         const cadre = fenetre.get_frame_rect();
         const tampon = fenetre.get_buffer_rect();
-        const [dx, dy] = [cadre.x - tampon.x, cadre.y - tampon.y];
+        const dx = cadre.x - tampon.x + (calque.cote === 'droite' ? cadre.width - LARGEUR : 0);
+        const dy = cadre.y - tampon.y;
         calque.visible = !fenetre.fullscreen;
         calque.set_position(dx, dy);
         for (const cache of calque.caches) {
             const [cx, cy] = cache.centre;
-            const [sx, sy] = [dx + cx + PAS / 2 - .5, dy + cy - CACHE / 2];
-            cache.set_clip(sx, sy, 1, CACHE);
-            cache.set_scale(CACHE, 1);
-            cache.set_position(cx - CACHE / 2 - sx * CACHE, cy - CACHE / 2 - sy);
+            const [l, h] = cache.taille;
+            const [sx, sy] = [dx + cx + cache.bande - .5, dy + cy - h / 2];
+            cache.set_clip(sx, sy, 1, h);
+            cache.set_scale(l, 1);
+            cache.set_position(cx - l / 2 - sx * l, cy - h / 2 - sy);
         }
     }
 
     _colorer(fenetre) {
         const actif = fenetre.appears_focused;
-        this._fenetres.get(fenetre)?.calque?.disques.forEach((disque, i) => {
-            disque.style = `background-color: ${actif ? COULEURS[i] : GRIS}; ` +
+        this._fenetres.get(fenetre)?.calque?.disques.forEach(disque => {
+            disque.style = `background-color: ${actif ? COULEURS[disque.role] : GRIS}; ` +
                 `border-radius: ${DISQUE}px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12);`;
         });
     }

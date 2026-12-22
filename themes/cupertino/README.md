@@ -14,7 +14,7 @@ Il lance trois scripts, que tu peux aussi lancer séparément :
 
 | Script | Ce qu'il installe |
 | --- | --- |
-| `./install.sh sombre` | Thème, bordures, flou, icônes de la barre, [extension Cupertino](../../extensions/cupertino/README.md) et barre de titre de VS Code, Cursor et Antigravity |
+| `./install.sh sombre` | Thème, bordures, flou, icônes de la barre, [extension Cupertino](../../extensions/cupertino/README.md) barre de titre de VS Code et accès des applis Flatpak au thème |
 | `./icones.sh sombre` | Icônes et curseurs (pack libre MacTahoe, GPL 3) |
 | `./polices.sh` | SF Pro, SF Mono, New York et les autres, depuis le site d'Apple |
 
@@ -67,11 +67,11 @@ Ensuite : `./build.sh && ./install.sh` (`build.sh` demande `sudo dnf install sas
 
 - **Régler le verre** : change les valeurs en haut de `flou.sh`, puis `./flou.sh sombre` (ou `clair`).
 - **Barre du haut** : plus sombre ou plus claire avec `BARRE`, en haut de `flou.sh`.
-- **VS Code, Cursor, Antigravity** : `./editeurs.py` active leur barre de titre native, pour avoir les boutons de Mac. `./editeurs.py annuler` remet leur barre d'origine.
+- **VS Code et ses dérivés** : `./editeurs.py` active leur barre de titre native. `./editeurs.py annuler` remet leur barre d'origine.
+- **Barre de titre** : son épaisseur est `min-height`, sous `default-decoration` dans `src/gtk-3.0.scss` et `src/gtk-4.0.css`.
 - **Économie d'énergie** : les fonds opaques sont `$solid`, `$solid-dock` et `$solid-bar`, en haut de `src/gnome-shell.scss`.
 - **Dock toujours visible** : extension Dash to Dock. Le thème prévoit son style.
-- **Applis Flatpak** : elles ne voient pas le thème par défaut. Pour les autoriser :
-  `flatpak override --user --filesystem=xdg-config/gtk-4.0:ro --filesystem=~/.themes:ro`
+- **Applis Flatpak** : `./flatpak.sh` leur permet de lire le thème. `./flatpak.sh annuler` retire cette autorisation.
 
 ## Limites connues
 

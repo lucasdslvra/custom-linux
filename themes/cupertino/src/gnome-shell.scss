@@ -54,7 +54,7 @@ stage { font-family: $font; }
   // Voile sombre sur le flou (réglé par flou.sh), pour que les icônes blanches restent lisibles.
   background-color: $bar;
   box-shadow: none;
-  height: 2.05em;
+  height: 1.8em;
   font-weight: 500;
 
   .panel-button {

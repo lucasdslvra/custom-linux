@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Force la barre de titre native dans VS Code, Cursor et Antigravity.
+"""Force la barre de titre native dans VS Code et tous ses dérivés (Cursor, Antigravity...).
 
     ./editeurs.py            applique le réglage dans chaque éditeur installé
     ./editeurs.py annuler    remet les valeurs d'avant
@@ -16,7 +16,6 @@ from pathlib import Path
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
 ETAT = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state")
 SAUVEGARDE = ETAT / "cupertino-theme/editeurs.json"
-EDITEURS = ["Code", "Code - Insiders", "VSCodium", "Cursor", "Antigravity", "Antigravity IDE"]
 # Sans le deuxième réglage, l'éditeur garde sa propre barre sous la barre native.
 REGLAGES = {"window.titleBarStyle": '"native"', "window.customTitleBarVisibility": '"never"'}
 
@@ -68,8 +67,10 @@ def main():
         sys.exit(__doc__)
     anciens = json.loads(SAUVEGARDE.read_text()) if SAUVEGARDE.exists() else {}
 
-    for nom in EDITEURS:
-        if not (CONFIG / nom / "User").is_dir() or (annuler and nom not in anciens):
+    # Tous les dérivés de VS Code rangent leurs réglages de la même façon.
+    editeurs = {d.parent.parent.name for d in CONFIG.glob("*/User/globalStorage")}
+    for nom in sorted(anciens if annuler else editeurs):
+        if not (CONFIG / nom / "User").is_dir():
             continue
         fichier = CONFIG / nom / "User/settings.json"
         texte = fichier.read_text(encoding="utf-8") if fichier.exists() else ""
