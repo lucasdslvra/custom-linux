@@ -1,0 +1,37 @@
+/* Gris transparents et texte hérité du thème : le panneau suit le mode clair ou sombre. */
+
+.espaces-menu { padding: 0; }
+.espaces-panneau { width: 400px; padding: 12px 0; }
+.espaces-titre { font-weight: 700; padding: 0 18px 6px 18px; }
+.espaces-entete { padding: 0 12px 8px 8px; spacing: 4px; }
+.espaces-titre-fiche { font-weight: 700; }
+.espaces-vide { padding: 14px 18px 18px 18px; }
+.espaces-note { padding: 6px 18px 0 18px; font-size: 0.9em; }
+.espaces-erreur { padding: 6px 18px 0 18px; font-size: 0.9em; color: #ff453a; }
+.espaces-champ { margin: 0 12px 6px 12px; padding: 8px 10px; }
+
+.espaces-vue { max-height: 400px; }
+.espaces-liste { padding: 0 8px; spacing: 2px; }
+.espaces-ligne { border-radius: 11px; padding: 8px 6px 8px 10px; }
+.espaces-ligne:hover, .espaces-ligne:focus { background-color: rgba(127, 127, 127, 0.20); }
+.espaces-ligne:active { background-color: rgba(127, 127, 127, 0.32); }
+.espaces-ligne-contenu { spacing: 10px; }
+.espaces-textes { spacing: 3px; }
+.espaces-nom { font-weight: 600; }
+.espaces-icones { spacing: 5px; }
+.espaces-detail { font-size: 0.85em; }
+.espaces-coche { icon-size: 16px; color: #0a84ff; margin-right: 6px; }
+
+.espaces-icone { icon-size: 16px; }
+.espaces-bouton-icone { padding: 7px; border-radius: 99px; }
+.espaces-bouton-icone:hover, .espaces-bouton-icone:focus { background-color: rgba(127, 127, 127, 0.30); }
+
+.espaces-bouton { padding: 6px 10px; border-radius: 9px; font-size: 0.9em; }
+.espaces-bouton:hover, .espaces-bouton:focus { background-color: rgba(127, 127, 127, 0.20); }
+.espaces-principal { margin: 8px 12px 0 12px; padding: 9px; font-size: 1em; font-weight: 600; background-color: #0a84ff; color: #ffffff; }
+.espaces-principal:hover, .espaces-principal:focus { background-color: #2f97ff; color: #ffffff; }
+.espaces-principal:active { background-color: #0774e4; color: #ffffff; }
+.espaces-rouge { color: #ff453a; }
+.espaces-pied { margin: 6px 12px 0 12px; }
+.espaces-option { margin: 6px 8px 0 8px; padding: 6px 10px; border-radius: 9px; }
+.espaces-option:hover, .espaces-option:focus { background-color: rgba(127, 127, 127, 0.20); }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.espaces" path="/org/gnome/shell/extensions/espaces/">
+    <key name="reduire-autres" type="b">
+      <default>false</default>
+      <summary>Réduire les fenêtres qui ne font pas partie de l'espace ouvert</summary>
+    </key>
+  </schema>
+</schemalist>

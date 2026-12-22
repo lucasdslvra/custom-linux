@@ -1,0 +1,8 @@
+{
+  "uuid": "espaces@lucasdslvra.github.io",
+  "name": "Espaces de travail",
+  "description": "Enregistre un groupe de fenêtres et le rouvre d'un clic, chacune sur son écran, à sa place et à sa taille.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.espaces",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}
