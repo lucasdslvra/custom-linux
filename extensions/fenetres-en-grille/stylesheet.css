@@ -1,0 +1,11 @@
+/* Les couleurs du texte viennent du thème : le menu suit le mode clair ou sombre. */
+
+.grille-menu { padding: 8px 6px 6px 6px; }
+.grille-rangee { padding: 0 6px 6px 6px; spacing: 2px; }
+.grille-titre { font-size: 0.85em; font-weight: 700; padding: 2px 6px; }
+.grille-boutons { spacing: 2px; }
+
+.grille-bouton { padding: 7px 6px; border-radius: 9px; }
+.grille-bouton:hover, .grille-bouton:focus { background-color: #0a84ff; color: #ffffff; }
+.grille-bouton:active { background-color: #0068d6; color: #ffffff; }
+.grille-dessin { width: 30px; height: 21px; }

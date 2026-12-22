@@ -6,6 +6,7 @@ Une extension par dossier. Chaque dossier contient son propre `README.md`.
 | --- | --- | --- |
 | [batterie-thinkpad](batterie-thinkpad/README.md) | Limite la charge de la batterie, la charge à fond une seule fois, et montre son usure et sa puissance en watts | 49 à 51 |
 | [cupertino](cupertino/README.md) | Complète le thème : bouton clair / sombre, opacité en économie d'énergie, boutons rouge, jaune et vert | 49 à 51 |
+| [fenetres-en-grille](fenetres-en-grille/README.md) | Place une fenêtre en moitié, tiers ou quart d'écran depuis le bouton vert, ou avec `Super` + `G` | 49 à 51 |
 | [github](github/README.md) | Montre tes pull requests, les tests qui échouent et tes notifications GitHub dans la barre | 49 à 51 |
 | [moniteur](moniteur/README.md) | Affiche la charge et la température des composants dans la barre, et un panneau avec les infos de chacun | 49 à 51 |
 | [panneau-dev](panneau-dev/README.md) | Montre les serveurs locaux, les ports ouverts et les conteneurs Podman ou Docker, avec un bouton pour les arrêter | 49 à 51 |

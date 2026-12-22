@@ -1,0 +1,8 @@
+{
+  "uuid": "fenetres-en-grille@lucasdslvra.github.io",
+  "name": "Fenêtres en grille",
+  "description": "Place une fenêtre en moitié, tiers ou quart d'écran depuis le bouton vert, comme sur Mac.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.fenetres-en-grille",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

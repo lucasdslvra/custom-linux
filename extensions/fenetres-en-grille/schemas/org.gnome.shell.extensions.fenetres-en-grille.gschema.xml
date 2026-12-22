@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.fenetres-en-grille" path="/org/gnome/shell/extensions/fenetres-en-grille/">
+    <key name="raccourci" type="as">
+      <default><![CDATA[['<Super>g']]]></default>
+      <summary>Raccourci qui ouvre le menu pour la fenêtre active</summary>
+    </key>
+    <key name="marge" type="i">
+      <range min="0" max="60"/>
+      <default>8</default>
+      <summary>Espace autour des fenêtres placées, en pixels</summary>
+    </key>
+    <key name="delai" type="i">
+      <range min="100" max="3000"/>
+      <default>400</default>
+      <summary>Temps de survol du bouton vert avant l'ouverture du menu, en millisecondes</summary>
+    </key>
+  </schema>
+</schemalist>
