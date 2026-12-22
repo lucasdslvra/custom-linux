@@ -1,0 +1,8 @@
+{
+  "uuid": "recherche@lucasdslvra.github.io",
+  "name": "Recherche",
+  "description": "Une barre de recherche au centre de l'écran, façon Spotlight : applis, projets, fichiers et calculs.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.recherche",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

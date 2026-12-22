@@ -1,0 +1,19 @@
+/* Gris transparents et texte hérité du thème : la barre suit le mode clair ou sombre. */
+
+.recherche-boite { padding: 0; border-radius: 22px; }
+.recherche-champ, .recherche-champ:hover, .recherche-champ:focus {
+  background-color: transparent; border: none; box-shadow: none;
+  font-size: 1.6em; padding: 14px 18px; margin: 0;
+}
+.recherche-loupe { icon-size: 22px; padding-right: 8px; }
+
+.recherche-liste { padding: 0 10px 10px 10px; }
+.recherche-titre { font-size: 0.85em; font-weight: 700; padding: 8px 10px 3px 10px; }
+.recherche-note { padding: 18px 10px; }
+
+.recherche-ligne { border-radius: 12px; padding: 6px 12px 6px 10px; }
+.recherche-ligne:selected { background-color: rgba(127, 127, 127, 0.28); }
+.recherche-ligne:active { background-color: rgba(127, 127, 127, 0.40); }
+.recherche-ligne-contenu { spacing: 12px; }
+.recherche-detail { font-size: 0.85em; }
+.recherche-calcul { font-size: 1.5em; font-weight: 600; }

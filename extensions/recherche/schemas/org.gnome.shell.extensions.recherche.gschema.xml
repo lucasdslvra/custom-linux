@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.recherche" path="/org/gnome/shell/extensions/recherche/">
+    <key name="raccourci" type="as">
+      <default><![CDATA[['<Super>space']]]></default>
+      <summary>Raccourci qui ouvre la recherche</summary>
+    </key>
+    <key name="editeur" type="s">
+      <default>''</default>
+      <summary>Éditeur qui ouvre les projets</summary>
+      <description>Nom du fichier .desktop, par exemple code.desktop. Vide : l'éditeur le plus utilisé.</description>
+    </key>
+    <key name="dossiers-ignores" type="as">
+      <default>[]</default>
+      <summary>Dossiers où ne pas chercher</summary>
+      <description>Un nom ignore tous les dossiers de ce nom, un chemin ignore seulement celui-là.</description>
+    </key>
+  </schema>
+</schemalist>
