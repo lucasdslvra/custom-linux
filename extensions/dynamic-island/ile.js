@@ -24,6 +24,11 @@ const ANNONCE_MS = 5000;
 const PAUSE_VISIBLE_MS = 5 * 60_000;
 const SURVOL_MS = 180;
 const DEPART_MS = 350;
+// Vide gardé entre la pastille et les icônes voisines, et largeur sous laquelle un titre est illisible.
+const ECART = 10;
+const TEXTE_MIN = 80;
+// La pastille ne regrandit que si la place augmente d'autant : un chiffre qui change à côté ne la fait pas bouger.
+const PALIER = 24;
 // GNOME 51 a renommé les boutons de la souris.
 const CLICS = St.ButtonMask.PRIMARY
     ? St.ButtonMask.PRIMARY | St.ButtonMask.SECONDARY
@@ -71,6 +76,11 @@ export class Ile {
             'notify::visible', () => this._afficher(), this._calque);
         Main.layoutManager.connectObject('monitors-changed', () => this._placer(), this._calque);
         Main.layoutManager.panelBox.connectObject('notify::height', () => this._placer(), this._calque);
+        // Des icônes arrivent, partent ou s'élargissent : la place libre change.
+        for (const boite of [Main.panel._leftBox, Main.panel._rightBox]) {
+            boite.connectObject('notify::allocation',
+                () => this._plusTard('voisins', 50, () => this._afficher()), this._calque);
+        }
         Main.sessionMode.connectObject('updated', () => this._suivreSession(), this._calque);
         St.ThemeContext.get_for_stage(global.stage).connectObject(
             'changed', () => this._plusTard('place', 50, () => this._placer()), this._calque);
@@ -456,14 +466,54 @@ export class Ile {
     }
 
     // Donne la même largeur aux deux côtés, pour que l'heure reste au milieu de l'écran.
+    // Si la place manque, le titre et l'artiste se raccourcissent, puis disparaissent.
     _equilibrer() {
-        this._gauche.min_width_set = this._droite.min_width_set = false;
-        this._gauche.natural_width_set = this._droite.natural_width_set = false;
-        const cote = Math.max(
-            this._gauche.get_preferred_width(-1)[1],
-            this._droite.get_preferred_width(-1)[1]);
+        this._barre.set_width(-1);
+        const limite = this._placeParCote();
+        let cote = this._mesurerCotes();
+        if (cote > limite) {
+            const facultatifs = [this._texteGauche];
+            if (this._ondes.visible)
+                facultatifs.push(this._texteDroite);
+            const visibles = facultatifs.filter(texte => texte.visible);
+            visibles.forEach(texte => texte.hide());
+            const minimum = this._mesurerCotes();
+            if (visibles.length && limite - minimum >= TEXTE_MIN * this._echelle) {
+                visibles.forEach(texte => texte.show());
+                cote = limite;
+            } else {
+                cote = minimum;
+            }
+            if (cote > limite && this._barre.visible)
+                this._barre.width = Math.max(50 * this._echelle, this._barre.width - 2 * (cote - limite));
+        }
         this._gauche.width = cote;
         this._droite.width = cote;
+    }
+
+    _mesurerCotes() {
+        this._gauche.set_width(-1);
+        this._droite.set_width(-1);
+        return Math.max(
+            this._gauche.get_preferred_width(-1)[1],
+            this._droite.get_preferred_width(-1)[1]);
+    }
+
+    // Largeur que chaque côté peut prendre sans toucher les icônes du panneau.
+    _placeParCote() {
+        const {x, width} = Main.layoutManager.primaryMonitor;
+        const {_leftBox: gauche, _rightBox: droite} = Main.panel;
+        const milieu = x + width / 2;
+        const libre = Math.min(
+            milieu - gauche.get_transformed_position()[0] - gauche.width,
+            droite.get_transformed_position()[0] - milieu) - ECART * this._echelle;
+
+        if (!(libre >= this._libre && libre < this._libre + PALIER * this._echelle))
+            this._libre = libre;
+
+        this._gauche.width = 0;
+        this._droite.width = 0;
+        return Math.floor(this._libre - this._compact.get_preferred_width(-1)[1] / 2);
     }
 
     _placer() {

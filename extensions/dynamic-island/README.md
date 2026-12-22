@@ -24,6 +24,9 @@ Quand il n'y a rien à montrer, la pastille disparaît et l'heure reste comme av
 En pause, la musique s'estompe, puis la pastille se retire au bout de 5 minutes. Si plusieurs lecteurs jouent,
 Spotify passe en premier.
 
+Quand les icônes de la barre s'approchent, le titre et l'artiste se raccourcissent, puis disparaissent : il reste la
+pochette et les ondes. Ils reviennent dès qu'il y a de la place.
+
 ## Minuteurs
 
 Ouvre la pastille et clique sur une durée, ou tape la tienne puis `Entrée` :
