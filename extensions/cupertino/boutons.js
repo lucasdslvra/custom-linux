@@ -76,6 +76,11 @@ export class Boutons {
         const acteur = fenetre.get_compositor_private();
         if (!acteur?.mapped || fenetre.fullscreen)
             return;
+        // Pendant une animation qui déforme la fenêtre, les boutons ne sont pas à leur place.
+        if (acteur.get_effects().some(e => e instanceof Clutter.DeformEffect)) {
+            this._programmer(fenetre, [500]);
+            return;
+        }
         // L'image ne doit pas contenir ce qu'on a déjà peint.
         const calque = this._fenetres.get(fenetre)?.calque;
         calque?.set_opacity(0);
@@ -151,7 +156,11 @@ export class Boutons {
         for (const {x, y, role} of boutons) {
             // Le fond recopie en direct une fine bande de la barre de titre, juste à côté du
             // bouton : il suit donc tout seul les changements de couleur de l'appli.
-            const cache = new Clutter.Clone({source: surface});
+            // Le cadre coupe la bande étirée : sans lui, la fenêtre paraît 26 fois plus large
+            // aux effets d'animation (Magic Lamp), et la carte graphique refuse l'image.
+            const cache = new Clutter.Actor({clip_to_allocation: true});
+            cache.bandeEtiree = new Clutter.Clone({source: surface});
+            cache.add_child(cache.bandeEtiree);
             cache.centre = [x, y];
             cache.bande = cote === 'droite' ? -pas / 2 : pas / 2;
             cache.taille = [Math.min(CACHE, pas - 2), Math.min(CACHE, 2 * y - 1)];
@@ -184,9 +193,11 @@ export class Boutons {
             const [cx, cy] = cache.centre;
             const [l, h] = cache.taille;
             const [sx, sy] = [dx + cx + cache.bande - .5, dy + cy - h / 2];
-            cache.set_clip(sx, sy, 1, h);
-            cache.set_scale(l, 1);
-            cache.set_position(cx - l / 2 - sx * l, cy - h / 2 - sy);
+            cache.set_position(cx - l / 2, cy - h / 2);
+            cache.set_size(l, h);
+            cache.bandeEtiree.set_clip(sx, sy, 1, h);
+            cache.bandeEtiree.set_scale(l, 1);
+            cache.bandeEtiree.set_position(-sx * l, -sy);
         }
     }
 
