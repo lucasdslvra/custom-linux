@@ -1,0 +1,7 @@
+{
+  "uuid": "spotify@lucasdslvra.github.io",
+  "name": "Spotify",
+  "description": "Affiche le titre en cours à côté de l'heure, et un panneau avec la pochette, les boutons et la barre de lecture dans les notifications.",
+  "shell-version": ["49", "50", "51"],
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}
