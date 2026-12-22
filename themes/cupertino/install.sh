@@ -73,6 +73,8 @@ python3 ./editeurs.py
 
 # Les applis Flatpak sont isolées : on leur permet de lire le thème, sans pouvoir le modifier.
 ./flatpak.sh
+# Spotify : barre du thème à la place de sa barre bleue.
+./spotify.sh
 
 # 8. Thème de GNOME Shell.
 if shell_theme set "$THEME" 2>/dev/null; then

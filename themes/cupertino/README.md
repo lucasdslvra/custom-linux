@@ -14,7 +14,7 @@ Il lance trois scripts, que tu peux aussi lancer séparément :
 
 | Script | Ce qu'il installe |
 | --- | --- |
-| `./install.sh sombre` | Thème, bordures, flou, icônes de la barre, [extension Cupertino](../../extensions/cupertino/README.md) barre de titre de VS Code et accès des applis Flatpak au thème |
+| `./install.sh sombre` | Thème, bordures, flou, icônes de la barre, [extension Cupertino](../../extensions/cupertino/README.md), barre de titre de VS Code et de Spotify, accès des applis Flatpak au thème |
 | `./icones.sh sombre` | Icônes et curseurs (pack libre MacTahoe, GPL 3) |
 | `./polices.sh` | SF Pro, SF Mono, New York et les autres, depuis le site d'Apple |
 
@@ -68,6 +68,7 @@ Ensuite : `./build.sh && ./install.sh` (`build.sh` demande `sudo dnf install sas
 - **Régler le verre** : change les valeurs en haut de `flou.sh`, puis `./flou.sh sombre` (ou `clair`).
 - **Barre du haut** : plus sombre ou plus claire avec `BARRE`, en haut de `flou.sh`.
 - **VS Code et ses dérivés** : `./editeurs.py` active leur barre de titre native. `./editeurs.py annuler` remet leur barre d'origine.
+- **Spotify (Flatpak)** : `./spotify.sh` remplace sa barre bleue par celle du thème, en le lançant avec X11. `./spotify.sh annuler` revient en arrière.
 - **Barre de titre** : son épaisseur est `min-height`, sous `default-decoration` dans `src/gtk-3.0.scss` et `src/gtk-4.0.css`.
 - **Économie d'énergie** : les fonds opaques sont `$solid`, `$solid-dock` et `$solid-bar`, en haut de `src/gnome-shell.scss`.
 - **Dock toujours visible** : extension Dash to Dock. Le thème prévoit son style.
@@ -75,6 +76,7 @@ Ensuite : `./build.sh && ./install.sh` (`build.sh` demande `sudo dnf install sas
 
 ## Limites connues
 
+- Avec un affichage agrandi (125 %, 150 %...), Spotify peut être un peu moins net, car il passe par X11.
 - Le flou des fenêtres demande GNOME 51. Avant, elles restent opaques.
 - Les couleurs GTK4 sombres demandent GNOME 49 ou plus récent.
 - Une appli dont le raccourci donne le chemin complet de son icône (souvent une AppImage) garde son icône.

@@ -16,6 +16,7 @@ shell_theme set "$(old shell-theme)" 2>/dev/null || true
 ../../outils/extension.sh retirer cupertino
 ./barre.sh annuler
 python3 ./editeurs.py annuler
+./spotify.sh annuler
 ./flatpak.sh annuler
 ./flou.sh annuler
 ./icones.sh annuler
