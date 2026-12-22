@@ -1,0 +1,8 @@
+{
+  "uuid": "batterie-thinkpad@lucasdslvra.github.io",
+  "name": "Batterie ThinkPad",
+  "description": "Limite la charge de la batterie, la charge à fond une seule fois, et montre son usure et sa puissance en watts.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.batterie-thinkpad",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

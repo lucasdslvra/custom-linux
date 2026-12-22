@@ -1,0 +1,20 @@
+/* Gris transparents et texte hérité du thème : le menu suit le mode clair ou sombre. */
+.batterie-contenu { padding: 6px 4px 4px 4px; }
+.batterie-colonne { spacing: 10px; }
+.batterie-rangee { spacing: 8px; }
+.batterie-carte { background-color: rgba(127, 127, 127, 0.14); border-radius: 14px; padding: 10px 12px; spacing: 10px; }
+.batterie-mesure { padding: 10px 4px; }
+.batterie-valeur { font-size: 1.25em; font-weight: 600; font-feature-settings: "tnum"; }
+.batterie-discret { font-size: 0.9em; }
+.batterie-titre { font-weight: 700; padding: 4px 4px 0 4px; }
+.batterie-curseur { spacing: 6px; }
+.batterie-pourcent { font-weight: 600; font-feature-settings: "tnum"; }
+
+.batterie-choix, .batterie-bouton { background-color: rgba(127, 127, 127, 0.20); border-radius: 14px; padding: 8px 4px; }
+.batterie-choix:hover, .batterie-choix:focus, .batterie-bouton:hover, .batterie-bouton:focus { background-color: rgba(127, 127, 127, 0.36); }
+.batterie-choix:active, .batterie-bouton:active { background-color: rgba(127, 127, 127, 0.50); }
+.batterie-choix:checked { background-color: #0a84ff; color: #ffffff; }
+.batterie-choix:checked:hover, .batterie-choix:checked:focus { background-color: #3398ff; }
+.batterie-niveau { font-weight: 700; }
+.batterie-petit { font-size: 0.8em; }
+.batterie-bouton { font-weight: 600; padding: 10px; }

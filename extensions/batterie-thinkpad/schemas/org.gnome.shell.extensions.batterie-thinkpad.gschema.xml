@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.batterie-thinkpad" path="/org/gnome/shell/extensions/batterie-thinkpad/">
+    <key name="limiter" type="b">
+      <default>false</default>
+      <summary>Limiter la charge</summary>
+    </key>
+    <key name="debut" type="i">
+      <default>75</default>
+      <summary>Niveau sous lequel la charge reprend, en pourcent</summary>
+    </key>
+    <key name="fin" type="i">
+      <default>80</default>
+      <summary>Niveau où la charge s'arrête, en pourcent</summary>
+    </key>
+    <key name="charge-complete" type="b">
+      <default>false</default>
+      <summary>Une charge complète est demandée, la limite reviendra ensuite</summary>
+    </key>
+    <key name="demarrage" type="s">
+      <default>''</default>
+      <summary>Dernier démarrage du PC où la limite a été vérifiée</summary>
+    </key>
+  </schema>
+</schemalist>
