@@ -11,6 +11,9 @@ Affiche ce que tu écoutes à côté de la date et de l'heure, et un panneau com
 - **Barre de lecture :** clique, fais glisser ou utilise la molette pour avancer dans le morceau.
 - **Clic sur la pochette :** ouvre Spotify.
 
+Avec l'extension [dynamic-island](../dynamic-island/README.md), le titre passe dans la pastille et disparaît d'ici.
+Le panneau, lui, reste.
+
 Le panneau remplace la petite carte que GNOME affiche pour Spotify. Les autres lecteurs gardent la leur.
 
 ## Installer

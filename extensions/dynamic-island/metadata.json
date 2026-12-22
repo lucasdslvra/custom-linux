@@ -1,0 +1,9 @@
+{
+  "uuid": "dynamic-island@lucasdslvra.github.io",
+  "name": "Dynamic Island",
+  "description": "Une pastille noire autour de l'heure pour la musique, le volume, la charge et les minuteurs. Un clic l'ouvre en grand.",
+  "shell-version": ["49", "50", "51"],
+  "session-modes": ["user", "unlock-dialog"],
+  "settings-schema": "org.gnome.shell.extensions.dynamic-island",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

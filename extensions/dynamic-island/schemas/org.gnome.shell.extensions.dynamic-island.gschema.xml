@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.dynamic-island" path="/org/gnome/shell/extensions/dynamic-island/">
+    <key name="raccourci" type="as">
+      <default><![CDATA[['<Super><Shift>i']]]></default>
+      <summary>Raccourci qui ouvre la pastille</summary>
+    </key>
+    <key name="titre-permanent" type="b">
+      <default>true</default>
+      <summary>Laisser le titre et l'artiste affichés</summary>
+      <description>Sinon, ils n'apparaissent que quelques secondes au changement de morceau.</description>
+    </key>
+    <key name="niveaux" type="b">
+      <default>true</default>
+      <summary>Montrer le volume et la luminosité dans la pastille</summary>
+    </key>
+    <key name="charge" type="b">
+      <default>true</default>
+      <summary>Signaler le branchement et la batterie faible</summary>
+    </key>
+    <key name="durees" type="ai">
+      <default>[1, 5, 10, 25]</default>
+      <summary>Minuteurs proposés, en minutes</summary>
+    </key>
+    <key name="minuteurs" type="s">
+      <default>'[]'</default>
+      <summary>Minuteurs en cours, gardés entre deux sessions</summary>
+    </key>
+  </schema>
+</schemalist>

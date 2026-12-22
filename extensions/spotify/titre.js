@@ -6,6 +6,10 @@ import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+import {ExtensionState} from 'resource:///org/gnome/shell/misc/extensionUtils.js';
+
+// Cette extension montre déjà le titre autour de l'heure.
+const ILE = 'dynamic-island@lucasdslvra.github.io';
 
 export class Titre {
     constructor(lecteur, pochette, uuid) {
@@ -57,6 +61,10 @@ export class Titre {
         // Rattachés au bouton : si GNOME le détruit à la fermeture de session, tout s'arrête.
         lecteur.connectObject('change', () => this._afficher(), this._bouton);
         pochette.connectObject('change', () => this._afficher(), this._bouton);
+        Main.extensionManager.connectObject('extension-state-changed', (_m, extension) => {
+            if (extension.uuid === ILE)
+                this._afficher();
+        }, this._bouton);
         this._afficher();
     }
 
@@ -87,9 +95,10 @@ export class Titre {
 
     _afficher() {
         const {actif, titre, artiste, enLecture} = this._lecteur;
-        this._bouton.container.visible = actif;
-        this._contrepoids.visible = actif;
-        if (!actif)
+        const visible = actif && Main.extensionManager.lookup(ILE)?.state !== ExtensionState.ACTIVE;
+        this._bouton.container.visible = visible;
+        this._contrepoids.visible = visible;
+        if (!visible)
             return;
 
         this._texte.text = artiste ? `${titre} · ${artiste}` : titre;
