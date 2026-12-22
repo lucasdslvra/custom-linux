@@ -18,6 +18,7 @@ $dock:          if($dark, rgba(60,60,66,.45), rgba(255,255,255,.32));
 $solid:         if($dark, rgba(38,38,42,.98), rgba(230,230,235,.98));
 $solid-dock:    if($dark, rgba(52,52,57,.96), rgba(232,232,237,.96));
 $solid-bar:     rgba(22,22,25,.88);
+$bar:           rgba(0,0,0,.18);
 $edge:          if($dark, rgba(255,255,255,.18), rgba(255,255,255,.70)); // bord lumineux du verre
 $line:          if($dark, rgba(255,255,255,.12), rgba(0,0,0,.10));       // séparateurs
 $rim:           inset 0 1px 0 0 if($dark, rgba(255,255,255,.16), rgba(255,255,255,.85)); // reflet en haut
@@ -50,11 +51,8 @@ stage { font-family: $font; }
 
 /* ---------- Barre du haut ---------- */
 #panel {
-  // Tahoe : pas de barre, juste un léger dégradé qui assombrit le fond d'écran.
-  background-color: transparent;
-  background-gradient-direction: vertical;
-  background-gradient-start: rgba(0,0,0,.30);
-  background-gradient-end: rgba(0,0,0,0);
+  // Voile sombre sur le flou (réglé par flou.sh), pour que les icônes blanches restent lisibles.
+  background-color: $bar;
   box-shadow: none;
   height: 2.05em;
   font-weight: 500;
@@ -92,7 +90,6 @@ stage { font-family: $font; }
   // Vue d'ensemble et écran de verrouillage : toujours blanc sur transparent.
   &:overview, &.unlock-screen, &.login-screen {
     background-color: transparent;
-    background-gradient-direction: none;
     .panel-button, .panel-button .clock { color: #ffffff; }
     .panel-button#panelActivities {
       background-image: url("assets/apple-white.svg");
@@ -425,7 +422,7 @@ StEntry {
   .notification-banner:hover, .notification-banner:focus { background-color: $message-hover; }
   #dash .dash-background, #dashtodockContainer #dash .dash-background { background-color: $solid-dock; }
   #panel {
-    background-color: $solid-bar; background-gradient-direction: none;
+    background-color: $solid-bar;
     &:overview, &.unlock-screen, &.login-screen { background-color: transparent; }
   }
 }

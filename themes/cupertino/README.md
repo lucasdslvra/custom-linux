@@ -14,7 +14,7 @@ Il lance trois scripts, que tu peux aussi lancer séparément :
 
 | Script | Ce qu'il installe |
 | --- | --- |
-| `./install.sh sombre` | Thème, bordures, flou, icônes de la barre et [extension Cupertino](../../extensions/cupertino/README.md) |
+| `./install.sh sombre` | Thème, bordures, flou, icônes de la barre, [extension Cupertino](../../extensions/cupertino/README.md) et barre de titre de VS Code, Cursor et Antigravity |
 | `./icones.sh sombre` | Icônes et curseurs (pack libre MacTahoe, GPL 3) |
 | `./polices.sh` | SF Pro, SF Mono, New York et les autres, depuis le site d'Apple |
 
@@ -66,6 +66,8 @@ Ensuite : `./build.sh && ./install.sh` (`build.sh` demande `sudo dnf install sas
 ## Aller plus loin
 
 - **Régler le verre** : change les valeurs en haut de `flou.sh`, puis `./flou.sh sombre` (ou `clair`).
+- **Barre du haut** : plus sombre ou plus claire avec `BARRE`, en haut de `flou.sh`.
+- **VS Code, Cursor, Antigravity** : `./editeurs.py` active leur barre de titre native, pour avoir les boutons de Mac. `./editeurs.py annuler` remet leur barre d'origine.
 - **Économie d'énergie** : les fonds opaques sont `$solid`, `$solid-dock` et `$solid-bar`, en haut de `src/gnome-shell.scss`.
 - **Dock toujours visible** : extension Dash to Dock. Le thème prévoit son style.
 - **Applis Flatpak** : elles ne voient pas le thème par défaut. Pour les autoriser :

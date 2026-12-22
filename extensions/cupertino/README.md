@@ -21,8 +21,8 @@ Complète le [thème Cupertino](../../themes/cupertino/README.md) là où un th�
 
 - Seuls les boutons ronds gris placés à gauche, à la façon de GNOME, sont repérés.
 - Une appli qui dessine d'autres boutons dans sa propre page n'est pas modifiée. Si elle propose une barre
-  de titre native, active-la : le thème colore alors ses boutons. Dans VS Code et ses dérivés, c'est le
-  réglage `"window.titleBarStyle": "native"`.
+  de titre native, active-la : le thème colore alors ses boutons. Pour VS Code, Cursor et
+  Antigravity, `themes/cupertino/editeurs.py` le fait tout seul.
 - Les symboles n'apparaissent pas au survol sur ces applis.
 
 ## Retirer

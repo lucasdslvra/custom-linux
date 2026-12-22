@@ -7,7 +7,9 @@
 # Pour ajuster le verre, change les valeurs ci-dessous et relance le script :
 #   blur_radius  force du flou                 tint      opacité de la teinte
 #   strength     déformation près des bords    gloss     brillance du bord
+#   BARRE        luminosité du flou de la barre du haut : 0 noir, 1 aucune baisse
 set -euo pipefail
+BARRE=0.55
 BMS=/org/gnome/shell/extensions/blur-my-shell/
 SAVE="${XDG_STATE_HOME:-$HOME/.local/state}/cupertino-theme"
 
@@ -41,8 +43,9 @@ $(verre 'Tahoe menus sombre' pipeline_tahoe_sombre      26.0 0.55 0.62 "$S" 0.55
 $(verre 'Tahoe menus clair'  pipeline_tahoe_clair       26.0 0.55 0.66 "$C" 0.75 0.30 1.6),
 $(verre 'Tahoe dock sombre'  pipeline_tahoe_dock_sombre 12.0 0.85 0.28 "$S" 0.65 0.22 1.4),
 $(verre 'Tahoe dock clair'   pipeline_tahoe_dock_clair  12.0 0.85 0.30 "$C" 0.85 0.32 1.4),
+'pipeline_tahoe_barre': {'name': <'Tahoe barre'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_tahoe_barre'>, 'params': <{'unscaled_radius': <40>, 'brightness': <$BARRE>}>}>]>},
 'pipeline_default': {'name': <'Default'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_000000000000'>, 'params': <{'unscaled_radius': <40>, 'brightness': <0.75>}>}>]>},
-'pipeline_default_light': {'name': <'Default (Light mode)'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_default_light_blur'>, 'params': <{'unscaled_radius': <40>, 'brightness': <0.95>}>}>]>}
+'pipeline_default_light': {'name': <'Default (Light mode)'>, 'effects': <[<{'type': <'dual_kawase_blur'>, 'id': <'effect_default_light_blur'>, 'params': <{'unscaled_radius': <40>, 'brightness': <0.6>}>}>]>}
 }"
 
 dconf load "$BMS" <<D
@@ -65,7 +68,11 @@ pipeline-auto-mode=false
 pipeline='pipeline_tahoe_dock_$N'
 
 [panel]
-blur=false
+blur=true
+static-blur=true
+pipeline-auto-mode=false
+pipeline='pipeline_tahoe_barre'
+override-background=false
 
 [overview]
 blur=true

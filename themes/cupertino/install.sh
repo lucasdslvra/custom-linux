@@ -68,7 +68,10 @@ fi
 # 6. Extension Cupertino : bouton clair / sombre, économie d'énergie, boutons des applis Electron.
 ../../outils/extension.sh installer cupertino
 
-# 7. Thème de GNOME Shell.
+# 7. Barre de titre native dans VS Code, Cursor et Antigravity.
+python3 ./editeurs.py
+
+# 8. Thème de GNOME Shell.
 if shell_theme set "$THEME" 2>/dev/null; then
   gnome-extensions enable "$UUID" 2>/dev/null || true
   echo "Thème $THEME activé."

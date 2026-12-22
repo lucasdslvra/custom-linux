@@ -5,10 +5,7 @@ stage {
 
 /* ---------- Barre du haut ---------- */
 #panel {
-  background-color: transparent;
-  background-gradient-direction: vertical;
-  background-gradient-start: rgba(0, 0, 0, 0.3);
-  background-gradient-end: rgba(0, 0, 0, 0);
+  background-color: rgba(0, 0, 0, 0.18);
   box-shadow: none;
   height: 2.05em;
   font-weight: 500;
@@ -79,7 +76,6 @@ stage {
 
 #panel:overview, #panel.unlock-screen, #panel.login-screen {
   background-color: transparent;
-  background-gradient-direction: none;
 }
 
 #panel:overview .panel-button, #panel:overview .panel-button .clock, #panel.unlock-screen .panel-button, #panel.unlock-screen .panel-button .clock, #panel.login-screen .panel-button, #panel.login-screen .panel-button .clock {
@@ -825,7 +821,6 @@ StEntry StLabel.hint-text {
 
 .cupertino-opaque #panel {
   background-color: rgba(22, 22, 25, 0.88);
-  background-gradient-direction: none;
 }
 
 .cupertino-opaque #panel:overview, .cupertino-opaque #panel.unlock-screen, .cupertino-opaque #panel.login-screen {
