@@ -37,7 +37,8 @@ export default class extends Extension {
             this._panneau.ouvrir();
             this._suivi.ouvrir();
         });
-        Main.panel.addToStatusArea(this.uuid, this._bouton);
+        // À gauche, après les icônes déjà là : la droite reste aux états du PC.
+        Main.panel.addToStatusArea(this.uuid, this._bouton, -1, 'left');
     }
 
     disable() {
