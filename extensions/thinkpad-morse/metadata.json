@@ -2,5 +2,7 @@
   "uuid": "thinkpad-morse@lucas.local",
   "name": "ThinkPad Morse",
   "description": "Fait clignoter la LED du logo ThinkPad en morse avec le message de ton choix.",
-  "shell-version": ["47", "48", "49"]
+  "shell-version": ["47", "48", "49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.thinkpad-morse",
+  "url": "https://github.com/lucasdslvra/custom-linux"
 }

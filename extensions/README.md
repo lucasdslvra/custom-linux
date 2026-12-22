@@ -9,7 +9,7 @@ Une extension par dossier. Chaque dossier contient son propre `README.md`.
 | [panneau-dev](panneau-dev/README.md) | Montre les serveurs locaux, les ports ouverts et les conteneurs Podman ou Docker, avec un bouton pour les arrêter | 49 à 51 |
 | [presse-papiers](presse-papiers/README.md) | Garde l'historique des textes, images et fichiers copiés, avec recherche et épingles, sans les mots de passe | 49 à 51 |
 | [spotify](spotify/README.md) | Affiche le titre en cours à côté de l'heure, et un panneau avec pochette, boutons et barre de lecture | 49 à 51 |
-| [thinkpad-morse](thinkpad-morse/README.md) | Fait clignoter le logo ThinkPad en morse avec ton message | 47 à 49 |
+| [thinkpad-morse](thinkpad-morse/README.md) | Fait clignoter le logo ThinkPad en morse avec ton message, avec vitesse, répétitions et messages enregistrés | 47 à 51 |
 
 ## Créer une extension
 

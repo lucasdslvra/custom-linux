@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Helper root pour l'extension GNOME « ThinkPad Morse » (appelé via pkexec).
-# Usage : thinkpad-morse "MESSAGE" [UNIT_MS]   |   thinkpad-morse --stop
+# Usage : thinkpad-morse "MESSAGE" [UNIT_MS] [ENVOIS]   |   thinkpad-morse --stop
+# Sans ENVOIS, le message tourne en boucle. Avec, la durée totale en ms est affichée.
 set -euo pipefail
 set -f  # pas d'expansion de * ou ? dans le message
 
@@ -16,10 +17,13 @@ fi
 
 msg=${1:-}
 UNIT=${2:-200}
+ENVOIS=${3:-0}
 [[ -n $msg ]] || { echo "Message vide." >&2; exit 1; }
 (( ${#msg} <= 200 )) || { echo "Message trop long (200 caractères max)." >&2; exit 1; }
 [[ $UNIT =~ ^[0-9]+$ ]] && (( UNIT >= 50 && UNIT <= 2000 )) \
   || { echo "Vitesse invalide (50 à 2000 ms)." >&2; exit 1; }
+[[ $ENVOIS =~ ^[0-9]{1,3}$ ]] && (( 10#$ENVOIS <= 100 )) \
+  || { echo "Nombre d'envois invalide (0 à 100)." >&2; exit 1; }
 
 declare -A M=(
   [A]=.- [B]=-... [C]=-.-. [D]=-.. [E]=. [F]=..-. [G]=--. [H]=.... [I]=..
@@ -30,7 +34,8 @@ declare -A M=(
 )
 
 pat=""
-add() { pat+="$1 $2 $1 0 "; }   # niveau durée -> transition franche
+duree=0
+add() { pat+="$1 $2 $1 0 "; duree=$((duree + $2)); }   # niveau durée -> transition franche
 
 for word in ${msg^^}; do
   first_letter=1
@@ -57,4 +62,9 @@ add 0 $((14 * UNIT))                               # pause avant de boucler
 modprobe ledtrig-pattern 2>/dev/null || true
 echo pattern > "$LED/trigger"
 echo "$pat"  > "$LED/pattern"
-echo -1      > "$LED/repeat"
+if (( 10#$ENVOIS > 0 )); then
+  echo "$((10#$ENVOIS))" > "$LED/repeat"
+  echo "$((10#$ENVOIS * duree))"
+else
+  echo -1 > "$LED/repeat"
+fi

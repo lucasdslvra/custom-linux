@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.thinkpad-morse" path="/org/gnome/shell/extensions/thinkpad-morse/">
+    <key name="vitesse" type="i">
+      <range min="50" max="2000"/>
+      <default>200</default>
+      <summary>Durée d'un point, en millisecondes</summary>
+    </key>
+    <key name="repetitions" type="i">
+      <range min="0" max="100"/>
+      <default>0</default>
+      <summary>Nombre d'envois du message, 0 pour une boucle sans fin</summary>
+    </key>
+    <key name="reprendre" type="b">
+      <default>false</default>
+      <summary>Relancer le message en boucle à l'ouverture de session</summary>
+    </key>
+    <key name="messages" type="as">
+      <default>['SOS']</default>
+      <summary>Messages enregistrés, proposés dans le menu</summary>
+    </key>
+    <key name="raccourci" type="as">
+      <default>[]</default>
+      <summary>Raccourci qui envoie le dernier message, ou l'arrête</summary>
+    </key>
+    <key name="dernier-message" type="s">
+      <default>''</default>
+      <summary>Dernier message envoyé</summary>
+    </key>
+    <key name="en-cours" type="s">
+      <default>''</default>
+      <summary>Message que la LED envoie en ce moment</summary>
+    </key>
+  </schema>
+</schemalist>
