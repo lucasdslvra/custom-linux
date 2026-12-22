@@ -1,0 +1,29 @@
+/* Gris transparents et texte hérité du thème dans le menu : il suit le mode clair ou sombre.
+   Ce qui se pose sur une image reste sombre dans les deux modes. */
+
+.capture-touches { font-size: 0.85em; padding-left: 28px; }
+.capture-titre { font-size: 0.85em; font-weight: 700; }
+.capture-format { padding: 3px 7px; border-radius: 7px; font-size: 0.8em; }
+.capture-format:hover, .capture-format:focus { background-color: rgba(127, 127, 127, 0.20); }
+.capture-format:checked { background-color: rgba(127, 127, 127, 0.35); }
+.capture-pastilles { spacing: 7px; }
+.capture-pastille { width: 22px; height: 22px; border-radius: 99px; border: 1px solid rgba(127, 127, 127, 0.55); }
+.capture-pastille:hover, .capture-pastille:focus { border: 2px solid #0a84ff; width: 20px; height: 20px; }
+
+.capture-voile { background-color: rgba(0, 0, 0, 0.35); }
+.capture-cadre { border: 1px solid white; }
+.capture-bulle {
+  background-color: rgba(30, 30, 32, 0.88); color: white;
+  padding: 8px 14px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.capture-code { font-family: monospace; padding: 5px 12px; }
+
+.capture-ombre { background-color: #808080; box-shadow: 0 6px 24px 2px rgba(0, 0, 0, 0.45); }
+.capture-outils { background-color: rgba(30, 30, 32, 0.88); border-radius: 99px; padding: 3px; spacing: 1px; }
+.capture-outil { color: white; padding: 6px; border-radius: 99px; }
+.capture-outil:hover { background-color: rgba(255, 255, 255, 0.22); }
+
+.capture-rangee { spacing: 8px; }
+.capture-rangee-bouton { color: white; padding: 7px 14px; border-radius: 99px; background-color: rgba(255, 255, 255, 0.10); }
+.capture-rangee-bouton:hover, .capture-rangee-bouton:focus { background-color: rgba(255, 255, 255, 0.20); }
+.capture-rangee-contenu { spacing: 7px; }

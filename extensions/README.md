@@ -5,6 +5,7 @@ Une extension par dossier. Chaque dossier contient son propre `README.md`.
 | Extension | À quoi ça sert | Versions de GNOME |
 | --- | --- | --- |
 | [batterie-thinkpad](batterie-thinkpad/README.md) | Limite la charge de la batterie, la charge à fond une seule fois, et montre son usure et sa puissance en watts | 49 à 51 |
+| [capture](capture/README.md) | Copie le texte d'une image, relève une couleur avec une loupe et épingle une capture au-dessus des fenêtres | 49 à 51 |
 | [cupertino](cupertino/README.md) | Complète le thème : bouton clair / sombre, opacité en économie d'énergie, boutons rouge, jaune et vert | 49 à 51 |
 | [dynamic-island](dynamic-island/README.md) | Une pastille autour de l'heure pour la musique, le volume, la charge et les minuteurs, qui s'ouvre en grand d'un clic | 49 à 51 |
 | [ecrans-son](ecrans-son/README.md) | Change la disposition des écrans et la sortie audio depuis la barre, avec retour automatique si l'image disparaît | 49 à 51 |

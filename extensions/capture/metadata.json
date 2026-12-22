@@ -1,0 +1,8 @@
+{
+  "uuid": "capture@lucasdslvra.github.io",
+  "name": "Capture",
+  "description": "Copie le texte d'une image, relève une couleur à l'écran et épingle une capture au-dessus des fenêtres.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.capture",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

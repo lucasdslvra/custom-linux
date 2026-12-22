@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.capture" path="/org/gnome/shell/extensions/capture/">
+    <key name="raccourci-texte" type="as">
+      <default><![CDATA[['<Super><Shift>t']]]></default>
+      <summary>Raccourci qui copie le texte d'une zone</summary>
+    </key>
+    <key name="raccourci-couleur" type="as">
+      <default><![CDATA[['<Super><Shift>c']]]></default>
+      <summary>Raccourci qui relève une couleur</summary>
+    </key>
+    <key name="raccourci-epingle" type="as">
+      <default><![CDATA[['<Super><Shift>e']]]></default>
+      <summary>Raccourci qui épingle une zone</summary>
+    </key>
+    <key name="langues" type="as">
+      <default>['fra', 'eng']</default>
+      <summary>Langues du texte à reconnaître, la plus courante en premier</summary>
+      <description>Codes de Tesseract. Une langue qui n'est pas installée est ignorée.</description>
+    </key>
+    <key name="format" type="s">
+      <choices>
+        <choice value="hex"/>
+        <choice value="rgb"/>
+        <choice value="hsl"/>
+      </choices>
+      <default>'hex'</default>
+      <summary>Écriture des couleurs copiées</summary>
+    </key>
+    <key name="couleurs" type="as">
+      <default>[]</default>
+      <summary>Dernières couleurs relevées</summary>
+    </key>
+  </schema>
+</schemalist>
