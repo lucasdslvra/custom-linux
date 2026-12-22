@@ -1,0 +1,8 @@
+{
+  "uuid": "projets-recents@lucasdslvra.github.io",
+  "name": "Projets récents",
+  "description": "Ouvre un projet récent dans son éditeur, avec un terminal dans son dossier, en un clic.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.projets-recents",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

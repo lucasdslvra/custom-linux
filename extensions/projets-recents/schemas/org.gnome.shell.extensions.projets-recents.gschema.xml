@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.projets-recents" path="/org/gnome/shell/extensions/projets-recents/">
+    <key name="raccourci" type="as">
+      <default><![CDATA[['<Super><Shift>p']]]></default>
+      <summary>Raccourci qui ouvre la liste des projets</summary>
+    </key>
+    <key name="editeur" type="s">
+      <default>''</default>
+      <summary>Éditeur utilisé pour tous les projets</summary>
+      <description>Nom du fichier .desktop. Vide : le dernier éditeur utilisé pour chaque projet.</description>
+    </key>
+    <key name="terminal" type="s">
+      <default>''</default>
+      <summary>Terminal à ouvrir</summary>
+      <description>Nom du fichier .desktop. Vide : celui des favoris, sinon le premier trouvé.</description>
+    </key>
+    <key name="avec-terminal" type="b">
+      <default>true</default>
+      <summary>Ouvrir un terminal avec l'éditeur</summary>
+    </key>
+    <key name="epingles" type="as">
+      <default>[]</default>
+      <summary>Chemins des projets épinglés</summary>
+    </key>
+    <key name="ouvertures" type="a{sx}">
+      <default>{}</default>
+      <summary>Date de la dernière ouverture depuis l'extension, par projet</summary>
+    </key>
+  </schema>
+</schemalist>

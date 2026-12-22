@@ -1,0 +1,25 @@
+/* Gris transparents et texte hérité du thème : le panneau suit le mode clair ou sombre. */
+
+.projets-menu { padding: 0; }
+.projets-panneau { width: 440px; padding: 12px 0 8px 0; }
+.projets-haut { margin: 0 12px 6px 12px; spacing: 6px; }
+.projets-recherche { padding: 8px 10px; }
+.projets-icone { icon-size: 16px; }
+
+.projets-vue { max-height: 500px; }
+.projets-liste { padding: 0 8px 4px 8px; spacing: 2px; }
+.projets-titre { font-size: 0.85em; font-weight: 700; padding: 8px 10px 3px 10px; }
+.projets-vide { padding: 36px 10px; }
+
+.projets-ligne { border-radius: 11px; padding: 7px 6px 7px 10px; }
+.projets-ligne:hover, .projets-ligne:focus { background-color: rgba(127, 127, 127, 0.20); }
+.projets-ligne:active { background-color: rgba(127, 127, 127, 0.32); }
+.projets-ligne-contenu { spacing: 2px; }
+.projets-editeur { icon-size: 30px; margin-right: 8px; }
+.projets-textes { spacing: 2px; }
+.projets-nom { font-weight: 600; }
+.projets-detail { font-size: 0.85em; }
+
+.projets-bouton { padding: 7px; border-radius: 99px; }
+.projets-bouton:hover, .projets-bouton:focus { background-color: rgba(127, 127, 127, 0.30); }
+.projets-epingle { color: #0a84ff; }
