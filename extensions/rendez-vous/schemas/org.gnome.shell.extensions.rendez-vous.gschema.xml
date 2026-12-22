@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.rendez-vous" path="/org/gnome/shell/extensions/rendez-vous/">
+    <key name="titre" type="b">
+      <default>true</default>
+      <summary>Afficher le nom du rendez-vous dans la barre</summary>
+    </key>
+    <key name="avance" type="i">
+      <range min="1" max="60"/>
+      <default>10</default>
+      <summary>Minutes avant le début où le bouton Rejoindre apparaît dans la barre</summary>
+    </key>
+    <key name="seulement-visio" type="b">
+      <default>false</default>
+      <summary>Ne montrer dans la barre que les rendez-vous avec un lien</summary>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,48 @@
+/* Gris transparents et texte hérité du thème : le panneau suit le mode clair ou sombre. */
+
+/* ---------- Dans la barre ---------- */
+.rdv-barre { spacing: 7px; }
+.rdv-barre-heure, .rdv-barre-reste { font-feature-settings: "tnum"; }
+/* Largeur maximale : au-delà, le nom se termine par « … ». */
+.rdv-barre-titre { max-width: 180px; }
+.rdv-pastille {
+  padding: 1px 10px;
+  border-radius: 99px;
+  font-size: 0.9em;
+  background-color: #248a3d;
+  color: #ffffff;
+}
+.rdv-action:hover .rdv-pastille, .rdv-action:focus .rdv-pastille { background-color: #2ea04a; }
+
+/* ---------- Panneau ---------- */
+.rdv-menu { padding: 0; }
+.rdv-panneau { width: 340px; padding: 12px 0 8px 0; }
+.rdv-vue { max-height: 480px; }
+.rdv-contenu { padding: 0 12px 4px 12px; spacing: 2px; }
+
+.rdv-carte { padding: 12px 14px; spacing: 5px; border-radius: 14px; background-color: rgba(127, 127, 127, 0.16); }
+.rdv-ligne-titre { spacing: 8px; }
+.rdv-carte-titre { font-size: 1.15em; font-weight: 700; }
+.rdv-carte-heure { font-feature-settings: "tnum"; }
+.rdv-boutons { spacing: 6px; padding-top: 6px; }
+.rdv-rejoindre, .rdv-relier { padding: 7px 12px; border-radius: 10px; font-weight: 600; color: #ffffff; }
+.rdv-rejoindre { background-color: #248a3d; }
+.rdv-rejoindre:hover, .rdv-rejoindre:focus { background-color: #2ea04a; }
+.rdv-relier { margin-top: 8px; background-color: #0a6cd6; }
+.rdv-relier:hover, .rdv-relier:focus { background-color: #0a84ff; }
+
+.rdv-jour { font-size: 0.85em; font-weight: 700; padding: 12px 4px 3px 4px; }
+.rdv-ligne { spacing: 8px; padding: 5px 4px; min-height: 30px; }
+.rdv-point { width: 8px; height: 8px; border-radius: 4px; background-color: rgba(127, 127, 127, 0.8); }
+.rdv-heure { width: 44px; font-feature-settings: "tnum"; }
+.rdv-detail { font-size: 0.85em; }
+
+.rdv-message { padding: 20px 10px; spacing: 6px; text-align: center; }
+.rdv-message-titre { font-weight: 700; }
+
+.rdv-pied { margin: 6px 12px 0 12px; }
+.rdv-bouton { padding: 6px 10px; border-radius: 9px; font-size: 0.9em; }
+.rdv-bouton-icone { padding: 8px; border-radius: 99px; }
+.rdv-bouton-icone StIcon { icon-size: 16px; }
+.rdv-bouton:hover, .rdv-bouton:focus,
+.rdv-bouton-icone:hover, .rdv-bouton-icone:focus { background-color: rgba(127, 127, 127, 0.25); }

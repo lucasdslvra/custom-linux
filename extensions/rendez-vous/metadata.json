@@ -1,0 +1,8 @@
+{
+  "uuid": "rendez-vous@lucasdslvra.github.io",
+  "name": "Prochain rendez-vous",
+  "description": "Affiche l'heure de la prochaine réunion dans la barre, avec un bouton pour la rejoindre.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.rendez-vous",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

@@ -13,6 +13,7 @@ Une extension par dossier. Chaque dossier contient son propre `README.md`.
 | [presse-papiers](presse-papiers/README.md) | Garde l'historique des textes, images et fichiers copiés, avec recherche et épingles, sans les mots de passe | 49 à 51 |
 | [projets-recents](projets-recents/README.md) | Ouvre un projet récent dans son éditeur, avec un terminal dans son dossier, en un clic | 49 à 51 |
 | [recherche](recherche/README.md) | Une barre façon Spotlight, avec `Super` + `Espace`, pour ouvrir une appli, un projet ou un fichier, et calculer | 49 à 51 |
+| [rendez-vous](rendez-vous/README.md) | Affiche la prochaine réunion dans la barre, avec un bouton pour la rejoindre sur Meet, Teams ou Zoom | 49 à 51 |
 | [spotify](spotify/README.md) | Affiche le titre en cours à côté de l'heure, et un panneau avec pochette, boutons et barre de lecture | 49 à 51 |
 | [thinkpad-morse](thinkpad-morse/README.md) | Fait clignoter le logo ThinkPad en morse avec ton message, avec vitesse, répétitions et messages enregistrés | 47 à 51 |
 
