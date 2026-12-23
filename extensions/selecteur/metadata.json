@@ -1,0 +1,8 @@
+{
+  "uuid": "selecteur@lucasdslvra.github.io",
+  "name": "Sélecteur d'applis",
+  "description": "Remplace Alt + Tab par une rangée de grandes icônes, comme sur Mac, avec fermeture d'une appli au clavier.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.selecteur",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}

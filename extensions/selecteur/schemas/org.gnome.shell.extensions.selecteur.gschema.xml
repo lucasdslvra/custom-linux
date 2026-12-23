@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.selecteur" path="/org/gnome/shell/extensions/selecteur/">
+    <key name="taille" type="i">
+      <range min="48" max="256"/>
+      <default>128</default>
+      <summary>Taille des icônes, en pixels, quand il y a assez de place</summary>
+    </key>
+  </schema>
+</schemalist>
