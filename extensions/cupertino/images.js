@@ -32,7 +32,7 @@ export function oublierPipeline() {
 // Image floutée de ce qui est affiché dans ce rectangle, par exemple un écran.
 export function photographier({x, y, width, height}) {
     const arguments_ = [new Mtk.Rectangle({x, y, width, height}), REDUCTION];
-    // GNOME 50 a ajouté les couleurs de l'écran avant le dernier argument.
+    // Les versions récentes de GNOME (51 au moins) prennent aussi les couleurs de l'écran, avant le dernier argument.
     if (global.stage.paint_to_content.length > 3)
         arguments_.push(null);
     const photo = global.stage.paint_to_content(...arguments_, Clutter.PaintFlag.NO_CURSORS).get_texture();
