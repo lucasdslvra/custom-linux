@@ -37,6 +37,9 @@ if [ ! -e "$DEST/MacTahoe-dark/index.theme" ] || [ ! -e "$DEST/MacTahoe-light/in
     || { tail -5 "$CACHE/icones.log"; echo "L'installation du pack a échoué."; exit 1; }
 fi
 
+# Sans taille, GNOME 51 rend certains curseurs invisibles (loupe, croix...).
+python3 curseurs.py "$DEST/MacTahoe" "$DEST/MacTahoe-dark" "$DEST/MacTahoe-light"
+
 # Les deux variantes : le bouton clair / sombre de GNOME passe de l'une à l'autre.
 python3 icones_mac.py --base MacTahoe-dark --nom Cupertino-Dark --dest "$DEST"
 python3 icones_mac.py --base MacTahoe-light --nom Cupertino-Light --dest "$DEST"
