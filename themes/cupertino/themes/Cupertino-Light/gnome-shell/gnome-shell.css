@@ -832,6 +832,14 @@ StEntry StLabel.hint-text {
   box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.22);
 }
 
+.switcher-list.cupertino-verre {
+  background-color: transparent;
+  box-shadow: none;
+  -verre-teinte: rgba(247, 247, 252, 0.66);
+  -verre-saturation: 1.6;
+  -verre-deformation: 14;
+}
+
 #dash .dash-background.cupertino-verre, #dashtodockContainer #dash .dash-background.cupertino-verre {
   background-color: transparent;
   -verre-teinte: rgba(247, 247, 252, 0.3);

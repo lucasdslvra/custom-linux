@@ -1,14 +1,16 @@
 // Le flou de la barre, du dock, des menus et de la vue d'ensemble, sans travail en continu :
 //  - barre, dock et vue d'ensemble montrent le fond d'écran, flouté une fois et gardé en mémoire ;
-//  - un menu montre ce qu'il y avait derrière lui quand il s'est ouvert.
+//  - un menu ou le sélecteur Alt + Tab montre ce qu'il y avait derrière lui quand il s'est ouvert.
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
 import St from 'gi://St';
 
 import {InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 import {BackgroundManager} from 'resource:///org/gnome/shell/ui/background.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {PopupMenu} from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import {SwitcherPopup} from 'resource:///org/gnome/shell/ui/switcherPopup.js';
 
 import {oublierPipeline, photographier} from './images.js';
 import {oublierModele, Verre} from './verre.js';
@@ -39,6 +41,12 @@ export class Flou {
             if (!this.isOpen && !this.isEmpty())
                 flou._vitrerMenu(this);
             return ouvrir.call(this, ...parametres);
+        });
+        this._injections.overrideMethod(SwitcherPopup.prototype, '_showImmediately', montrer => function () {
+            // Encore invisible : il n'est pas sur la photo. Un Alt + Tab rapide ne passe jamais ici.
+            if (this._initialDelayTimeoutId)
+                flou._vitrerSelecteur(this, this._switcherList);
+            return montrer.call(this);
         });
         this._suivreFonds();
     }
@@ -185,6 +193,26 @@ export class Flou {
         acteur.connectObject(
             'hide', () => this._rangerMenu(menu),
             'destroy', () => this._menus.delete(boite), this);
+    }
+
+    // Le sélecteur est détruit à la fermeture : son image part avec lui.
+    _vitrerSelecteur(selecteur, liste) {
+        // Certains sélecteurs de GNOME n'ont pas de panneau.
+        if (!liste?.has_style_class_name('switcher-list'))
+            return;
+        try {
+            this._vitrer(liste, [photographier(Main.layoutManager.primaryMonitor)]);
+        } catch (e) {
+            console.warn(`Cupertino, flou : ${e}`);
+            return;
+        }
+        // Le sélecteur couvre tout l'écran : l'ombre du panneau est un élément à part, juste dessous.
+        const rayon = liste.get_theme_node().get_border_radius(St.Corner.TOPLEFT) / echelle();
+        const ombre = new St.Widget({style_class: OMBRE, style: `border-radius: ${rayon}px;`});
+        ombre.add_constraint(new Clutter.BindConstraint({source: liste, coordinate: Clutter.BindCoordinate.ALL}));
+        selecteur.get_parent().insert_child_below(ombre, selecteur);
+        selecteur.bind_property('opacity', ombre, 'opacity', GObject.BindingFlags.SYNC_CREATE);
+        selecteur.connect('destroy', () => ombre.destroy());
     }
 
     // Menu fermé : on libère son image.

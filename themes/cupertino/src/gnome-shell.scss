@@ -436,6 +436,11 @@ StEntry {
 }
 // L'ombre est posée sur le parent du menu, donc sous le verre : sinon elle l'assombrirait.
 .cupertino-ombre { background-color: rgba(0,0,0,.01); box-shadow: $shadow; }
+.switcher-list.cupertino-verre {
+  background-color: transparent;
+  box-shadow: none;
+  -verre-teinte: $verre-menu; -verre-saturation: 1.6; -verre-deformation: 14;
+}
 #dash .dash-background.cupertino-verre, #dashtodockContainer #dash .dash-background.cupertino-verre {
   background-color: transparent;
   -verre-teinte: $verre-dock; -verre-saturation: 1.4; -verre-deformation: 18;

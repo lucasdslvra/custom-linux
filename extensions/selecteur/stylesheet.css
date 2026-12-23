@@ -1,0 +1,8 @@
+/* Les couleurs du panneau et du texte viennent du thème : le sélecteur suit le mode clair ou sombre. */
+
+.selecteur-mac .switcher-list.selecteur-panneau { padding: 20px 20px 40px 20px; border-radius: 38px; }
+.selecteur-mac .selecteur-panneau .switcher-list-item-container { spacing: 2px; }
+.selecteur-mac .selecteur-panneau .item-box { padding: 9px; border-radius: 30px; }
+.selecteur-mac .switcher-arrow,
+.selecteur-mac .switcher-arrow:highlighted { color: transparent; border-color: transparent; }
+.selecteur-nom { font-weight: 500; font-size: 1.05em; }

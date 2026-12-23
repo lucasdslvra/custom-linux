@@ -5,7 +5,7 @@ Complète le [thème Cupertino](../../themes/cupertino/README.md) là où un th�
 | Fichier | Ce qu'il fait |
 | --- | --- |
 | `apparence.js` | Le bouton « Style sombre » de GNOME change tout le thème : barre, menus, dock, icônes et applis |
-| `flou.js` | Verre flouté sous la barre, le dock, les menus et la vue d'ensemble |
+| `flou.js` | Verre flouté sous la barre, le dock, les menus, le sélecteur `Alt` + `Tab` et la vue d'ensemble |
 | `images.js` | Photographie l'écran en petit et le floute une seule fois |
 | `verre.js` | Dessine le morceau d'image flouté sous un élément, avec la teinte et l'arrondi du thème |
 | `opacite.js` | En économie d'énergie, remplace le verre par des fonds presque opaques. Laisse la main à Blur my Shell si elle est active |
@@ -17,7 +17,7 @@ Complète le [thème Cupertino](../../themes/cupertino/README.md) là où un th�
 Le flou n'est jamais recalculé en continu :
 
 - la barre, le dock et la vue d'ensemble montrent le fond d'écran, flouté une fois puis gardé en mémoire. Il est refait si le fond ou les écrans changent ;
-- un menu montre ce qu'il y avait derrière lui à son ouverture. L'image est libérée à sa fermeture.
+- un menu ou le sélecteur `Alt` + `Tab` montre ce qu'il y avait derrière lui à son ouverture. L'image est libérée à sa fermeture.
 
 Essai dans GNOME 51 sans carte graphique, avec une fenêtre qui bouge sans arrêt (temps de calcul par image) :
 
