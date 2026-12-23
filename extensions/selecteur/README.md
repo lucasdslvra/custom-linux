@@ -17,6 +17,7 @@ Garde `Alt` enfoncé après `Alt` + `Tab`, puis :
 
 Relâche `Alt` pour aller sur l'appli choisie. La souris marche aussi : survole pour choisir, clique pour ouvrir.
 Un `Alt` + `Tab` rapide revient à l'appli d'avant sans rien afficher. `Super` + `Tab` fait la même chose.
+Le sélecteur marche aussi dans la vue d'ensemble, par exemple juste après l'ouverture de la session.
 
 ## Installer
 

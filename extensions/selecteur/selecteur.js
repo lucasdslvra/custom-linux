@@ -14,6 +14,7 @@ const TAILLE_MIN = 32;
 const PAS = 8;             // les icônes rétrécissent de 8 en 8 pixels
 const LARGEUR_MAX = .94;   // part de l'écran que la rangée peut occuper
 const OPACITE_MASQUEE = 110;
+const DELAI = 40;          // ms avant l'affichage, contre 150 dans GNOME
 
 export const Selecteur = GObject.registerClass(
 class SelecteurMac extends AppSwitcherPopup {
@@ -29,6 +30,19 @@ class SelecteurMac extends AppSwitcherPopup {
         this._switcherList.add_child(this._nom);
         this._items.forEach(icone => icone.label.hide());
         this._switcherList._setIconSize = () => this._dimensionner(taille);
+    }
+
+    show(...parametres) {
+        const ouvert = super.show(...parametres);
+        // GNOME attend 150 ms, pour ne rien montrer lors d'un Alt + Tab rapide. C'est trop long.
+        if (ouvert && this._initialDelayTimeoutId) {
+            GLib.source_remove(this._initialDelayTimeoutId);
+            this._initialDelayTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, DELAI, () => {
+                this._showImmediately();
+                return GLib.SOURCE_REMOVE;
+            });
+        }
+        return ouvert;
     }
 
     // La plus grande taille qui fait tenir toutes les icônes sur l'écran.
@@ -119,5 +133,6 @@ class SelecteurMac extends AppSwitcherPopup {
         if (this._currentWindow < 0)
             icone.cachedWindows = icone.cachedWindows.filter(f => ouvertes.includes(f));
         super._finish(date);
+        Main.overview.hide();
     }
 });

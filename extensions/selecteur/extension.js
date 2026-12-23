@@ -36,15 +36,17 @@ export default class extends Extension {
     }
 
     _prendre(noms) {
-        this._brancher(noms, (_affichage, _fenetre, _evenement, raccourci) => this._ouvrir(raccourci));
+        // Aussi dans la vue d'ensemble, où GNOME ignore Alt + Tab : une session s'ouvre dessus.
+        this._brancher(noms, Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
+            (_affichage, _fenetre, _evenement, raccourci) => this._ouvrir(raccourci));
     }
 
     _rendre(noms) {
-        this._brancher(noms, Main.wm._startSwitcher.bind(Main.wm));
+        this._brancher(noms, Shell.ActionMode.NORMAL, Main.wm._startSwitcher.bind(Main.wm));
     }
 
-    _brancher(noms, action) {
-        noms.forEach(nom => Main.wm.setCustomKeybindingHandler(nom, Shell.ActionMode.NORMAL, action));
+    _brancher(noms, modes, action) {
+        noms.forEach(nom => Main.wm.setCustomKeybindingHandler(nom, modes, action));
     }
 
     _ouvrir(raccourci) {
