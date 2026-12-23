@@ -32,8 +32,10 @@ Pour la barre du haut et les menus, il faut l'extension User Themes :
 
     sudo dnf install gnome-shell-extension-user-theme
 
-et, pour le verre flouté des menus et du dock, l'extension
-[Blur my Shell](https://extensions.gnome.org/extension/3193/blur-my-shell/), version 80 ou plus.
+Le verre flouté de la barre, des menus et du dock vient de l'[extension Cupertino](../../extensions/cupertino/README.md),
+installée par `./install.sh`. Blur my Shell n'est plus utile. Si elle est active, elle garde la main ; pour la couper :
+
+    gnome-extensions disable blur-my-shell@aunetx
 
 Pour voir les applis en arrière-plan à côté de la pomme, il faut l'extension AppIndicator :
 
@@ -65,8 +67,9 @@ Ensuite : `./build.sh && ./install.sh` (`build.sh` demande `sudo dnf install sas
 
 ## Aller plus loin
 
-- **Régler le verre** : change les valeurs en haut de `flou.sh`, puis `./flou.sh sombre` (ou `clair`).
-- **Barre du haut** : plus sombre ou plus claire avec `BARRE`, en haut de `flou.sh`.
+- **Régler le verre** : teinte des menus, du dock et de la vue d'ensemble avec `$verre-menu`, `$verre-dock` et `$verre-vue`, en haut de `src/gnome-shell.scss`. Force du flou avec `FORCE`, dans `extensions/cupertino/images.js`.
+- **Barre du haut** : plus sombre ou plus claire avec `$verre-barre`, au même endroit.
+- **Garder Blur my Shell** : `./flou.sh sombre` (ou `clair`) lui donne le même style.
 - **VS Code et ses dérivés** : `./editeurs.py` active leur barre de titre native. `./editeurs.py annuler` remet leur barre d'origine.
 - **Spotify (Flatpak)** : `./spotify.sh` remplace sa barre bleue par celle du thème, en le lançant avec X11. `./spotify.sh annuler` revient en arrière.
 - **Barre de titre** : son épaisseur est `min-height`, sous `default-decoration` dans `src/gtk-3.0.scss` et `src/gtk-4.0.css`.

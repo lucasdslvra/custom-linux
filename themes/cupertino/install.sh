@@ -51,21 +51,16 @@ gsettings set org.gnome.desktop.interface color-scheme "$SCHEME"
 gsettings set org.gnome.desktop.interface gtk-theme "$THEME"
 gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:'
 
-# 4. Verre et flou de la barre, des menus et du dock.
-BLUR="blur-my-shell@aunetx"
-if gnome-extensions info "$BLUR" >/dev/null 2>&1; then
-  ./flou.sh "$N"
-  gnome-extensions enable "$BLUR" 2>/dev/null || true
-else
-  echo "Pour le flou des menus et du dock, installe l'extension Blur my Shell (version 80 ou plus)"
-  echo "  https://extensions.gnome.org/extension/3193/blur-my-shell/"
-  echo "puis relance ./install.sh $N"
+# 4. Le flou de la barre, des menus et du dock vient de l'extension Cupertino (étape 6).
+if gnome-extensions list --enabled 2>/dev/null | grep -qx "blur-my-shell@aunetx"; then
+  echo "Blur my Shell est active : elle garde la main sur le flou, mais consomme bien plus."
+  echo "Pour passer au flou du thème : gnome-extensions disable blur-my-shell@aunetx"
 fi
 
 # 5. Icônes des applis en arrière-plan, à côté de la pomme.
 ./barre.sh
 
-# 6. Extension Cupertino : bouton clair / sombre, économie d'énergie, boutons des applis Electron.
+# 6. Extension Cupertino : flou, bouton clair / sombre, économie d'énergie, boutons des applis Electron.
 ../../outils/extension.sh installer cupertino
 
 # 7. Barre de titre native dans VS Code et ses dérivés.

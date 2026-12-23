@@ -818,6 +818,37 @@ StEntry StLabel.hint-text {
   color: rgba(0, 0, 0, 0.5);
 }
 
+/* ---------- Verre flouté ---------- */
+.popup-menu-content.cupertino-verre {
+  background-color: transparent;
+  box-shadow: none;
+  -verre-teinte: rgba(247, 247, 252, 0.66);
+  -verre-saturation: 1.6;
+  -verre-deformation: 14;
+}
+
+.cupertino-ombre {
+  background-color: rgba(0, 0, 0, 0.01);
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.22);
+}
+
+#dash .dash-background.cupertino-verre, #dashtodockContainer #dash .dash-background.cupertino-verre {
+  background-color: transparent;
+  -verre-teinte: rgba(247, 247, 252, 0.3);
+  -verre-saturation: 1.4;
+  -verre-deformation: 18;
+}
+
+#panel.cupertino-verre {
+  background-color: transparent;
+  -verre-teinte: rgba(0, 0, 0, 0.5);
+}
+
+#overviewGroup.cupertino-verre {
+  background-color: transparent;
+  -verre-teinte: rgba(0, 0, 0, 0.4);
+}
+
 /* ---------- Sans flou (économie d'énergie) ---------- */
 .cupertino-opaque .popup-menu-content, .cupertino-opaque .notification-banner, .cupertino-opaque .switcher-list, .cupertino-opaque .osd-window,
 .cupertino-opaque .dash-label, .cupertino-opaque .window-caption {
