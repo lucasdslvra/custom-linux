@@ -8,6 +8,11 @@ import {Barre} from './barre.js';
 import {Source} from './source.js';
 
 export default class extends Extension {
+    // Le widget Agenda de widgets-bureau reprend cette liste, pour ne pas lire les calendriers deux fois.
+    get source() {
+        return this._source;
+    }
+
     enable() {
         this._reglages = this.getSettings();
         this._source = new Source(this.dir);
