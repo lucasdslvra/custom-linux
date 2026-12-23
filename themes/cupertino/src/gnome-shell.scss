@@ -11,7 +11,12 @@ $accent:        if($dark, #0a84ff, #007aff);
 $red:           if($dark, #ff453a, #ff3b30);
 $text:          if($dark, #ffffff, #1d1d1f);
 $text-dim:      if($dark, rgba(255,255,255,.55), rgba(0,0,0,.50));
-// Fond des menus sans l'extension de flou. Avec elle, c'est flou.sh qui règle le verre.
+// Verre flouté de l'extension Cupertino (flou.js) : la teinte posée sur l'image floutée.
+$verre-menu:    if($dark, rgba(28,28,33,.62), rgba(247,247,252,.66));
+$verre-dock:    if($dark, rgba(28,28,33,.28), rgba(247,247,252,.30));
+$verre-barre:   rgba(0,0,0,.50);
+$verre-vue:     if($dark, rgba(0,0,0,.25), rgba(0,0,0,.40)); // vue d'ensemble
+// Fond des menus sans flou.
 $glass:         if($dark, rgba(38,38,42,.88), rgba(246,246,248,.90));
 $dock:          if($dark, rgba(60,60,66,.45), rgba(255,255,255,.32));
 // Mêmes fonds quand le flou est coupé (économie d'énergie) : presque opaques.
@@ -421,8 +426,25 @@ StEntry {
 .run-dialog .run-dialog-description,
 .dialog-list .dialog-list-item-description { color: $text-dim; }
 
+/* ---------- Verre flouté ---------- */
+// L'extension Cupertino ajoute cette classe aux éléments sous lesquels elle dessine le verre :
+// il ne faut donc pas de fond ici. -verre-deformation : effet de lentille au bord, en pixels.
+.popup-menu-content.cupertino-verre {
+  background-color: transparent;
+  box-shadow: none;
+  -verre-teinte: $verre-menu; -verre-saturation: 1.6; -verre-deformation: 14;
+}
+// L'ombre est posée sur le parent du menu, donc sous le verre : sinon elle l'assombrirait.
+.cupertino-ombre { background-color: rgba(0,0,0,.01); box-shadow: $shadow; }
+#dash .dash-background.cupertino-verre, #dashtodockContainer #dash .dash-background.cupertino-verre {
+  background-color: transparent;
+  -verre-teinte: $verre-dock; -verre-saturation: 1.4; -verre-deformation: 18;
+}
+#panel.cupertino-verre { background-color: transparent; -verre-teinte: $verre-barre; }
+#overviewGroup.cupertino-verre { background-color: transparent; -verre-teinte: $verre-vue; }
+
 /* ---------- Sans flou (économie d'énergie) ---------- */
-// L'extension Cupertino ajoute cette classe quand Blur my Shell est coupée.
+// L'extension Cupertino ajoute cette classe en économie d'énergie.
 .cupertino-opaque {
   .popup-menu-content, .notification-banner, .switcher-list, .osd-window,
   .dash-label, .window-caption { background-color: $solid; }

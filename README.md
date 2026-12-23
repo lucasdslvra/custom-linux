@@ -40,7 +40,7 @@ Garde ce dossier : les extensions installées pointent vers lui. Si tu le dépla
    sudo dnf install gnome-shell-extension-user-theme gnome-shell-extension-appindicator 7zip
    ```
 
-2. Ajoute l'extension [Blur my Shell](https://extensions.gnome.org/extension/3193/blur-my-shell/), version 80 ou plus.
+2. Si tu utilises Blur my Shell, coupe-la : le thème a son propre flou, bien plus léger.
 3. Ferme ta session et reconnecte-toi.
 4. Lance l'installation :
 

@@ -1,0 +1,227 @@
+// Le flou de la barre, du dock, des menus et de la vue d'ensemble, sans travail en continu :
+//  - barre, dock et vue d'ensemble montrent le fond d'écran, flouté une fois et gardé en mémoire ;
+//  - un menu montre ce qu'il y avait derrière lui quand il s'est ouvert.
+import Clutter from 'gi://Clutter';
+import GLib from 'gi://GLib';
+import St from 'gi://St';
+
+import {InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {BackgroundManager} from 'resource:///org/gnome/shell/ui/background.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {PopupMenu} from 'resource:///org/gnome/shell/ui/popupMenu.js';
+
+import {oublierPipeline, photographier} from './images.js';
+import {oublierModele, Verre} from './verre.js';
+
+const CLASSE = 'cupertino-verre'; // le thème enlève alors le fond de l'élément
+const OMBRE = 'cupertino-ombre';
+const NOM = 'cupertino-verre';
+const CHARGEMENT = 150; // ms, le temps que GNOME place le nouveau fond d'écran
+const FONDU = 1200;     // ms, un peu plus que le fondu de GNOME entre deux fonds d'écran
+
+export class Flou {
+    constructor() {
+        this._fonds = [];           // image floutée du fond d'écran, une par écran
+        this._elements = new Set(); // tout ce qui a un verre en ce moment
+        this._menus = new Map();    // contenu des menus affichés → menu
+        this._injections = new InjectionManager();
+
+        Main.layoutManager.connectObject('monitors-changed', () => this._suivreFonds(), this);
+        Main.layoutManager.uiGroup.connectObject('child-added', (_g, acteur) => {
+            if (estUnDock(acteur))
+                this._vitrerFonds();
+        }, this);
+        Main.overview.connectObject(
+            'showing', () => this._activerBarre(), 'hidden', () => this._activerBarre(), this);
+
+        const flou = this;
+        this._injections.overrideMethod(PopupMenu.prototype, 'open', ouvrir => function (...parametres) {
+            if (!this.isOpen && !this.isEmpty())
+                flou._vitrerMenu(this);
+            return ouvrir.call(this, ...parametres);
+        });
+        this._suivreFonds();
+    }
+
+    destroy() {
+        this._injections.clear();
+        Main.layoutManager.disconnectObject(this);
+        Main.layoutManager.uiGroup.disconnectObject(this);
+        Main.overview.disconnectObject(this);
+        this._oublierFonds();
+        [...this._menus.values()].forEach(m => this._rangerMenu(m));
+        [...this._elements].forEach(e => this._devitrer(e));
+        oublierPipeline();
+        oublierModele();
+    }
+
+    // ---------- Fond d'écran ----------
+
+    _suivreFonds() {
+        this._oublierFonds();
+        // Notre propre copie du fond d'écran : GNOME cache la sienne dans la vue d'ensemble.
+        // Elle partage la même image en mémoire et reste cachée, sauf pendant la photo.
+        this._groupe = new Clutter.Actor({opacity: 0});
+        Main.layoutManager.uiGroup.insert_child_at_index(this._groupe, 0);
+        this._gestionnaires = Main.layoutManager.monitors.map((_m, monitorIndex) => {
+            const gestionnaire = new BackgroundManager({container: this._groupe, monitorIndex});
+            gestionnaire.connect('loaded', () => this._bientot(CHARGEMENT));
+            gestionnaire.connect('changed', () => {
+                this._suivreDiaporama(gestionnaire);
+                this._bientot(FONDU);
+            });
+            this._suivreDiaporama(gestionnaire);
+            return gestionnaire;
+        });
+    }
+
+    // Certains fonds changent peu à peu au fil de la journée, sans prévenir autrement.
+    _suivreDiaporama({backgroundActor}) {
+        const {background} = backgroundActor.content;
+        background.connectObject('changed', () => this._bientot(FONDU), backgroundActor);
+    }
+
+    _oublierFonds() {
+        if (this._minuterie)
+            GLib.source_remove(this._minuterie);
+        this._minuterie = 0;
+        this._gestionnaires?.forEach(g => g.destroy());
+        this._gestionnaires = null;
+        this._groupe?.destroy();
+        this._groupe = null;
+    }
+
+    _bientot(delai) {
+        this._groupe.show();
+        if (this._minuterie)
+            return;
+        this._minuterie = GLib.timeout_add(GLib.PRIORITY_DEFAULT_IDLE, delai, () => {
+            this._minuterie = 0;
+            this._photographierFonds();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _photographierFonds() {
+        const parent = this._groupe.get_parent();
+        // Au premier plan juste le temps de la photo : rien n'est affiché à l'écran entre-temps.
+        parent.set_child_above_sibling(this._groupe, null);
+        this._groupe.opacity = 255;
+        try {
+            this._fonds = Main.layoutManager.monitors.map(m => photographier(m));
+        } catch (e) {
+            console.warn(`Cupertino, flou : ${e}`);
+        } finally {
+            this._groupe.opacity = 0;
+            parent.set_child_below_sibling(this._groupe, null);
+            this._groupe.hide();
+        }
+        this._vitrerFonds();
+    }
+
+    // ---------- Éléments posés sur le fond d'écran ----------
+
+    _vitrerFonds() {
+        if (!this._fonds.length)
+            return;
+        const principal = Main.layoutManager.primaryIndex;
+        this._vitrer(Main.panel, [this._fonds[principal]]);
+        this._vitrer(Main.layoutManager.overviewGroup, this._fonds);
+        for (const dock of Main.layoutManager.uiGroup.get_children().filter(estUnDock)) {
+            const fond = trouver(dock, a => a.has_style_class_name?.('dash-background'));
+            if (fond)
+                this._vitrer(fond, [this._fonds[dock.monitorIndex ?? dock._monitorIndex] ?? this._fonds[principal]]);
+        }
+        this._activerBarre();
+    }
+
+    // Dans la vue d'ensemble, la barre est transparente.
+    _activerBarre() {
+        Main.panel.get_effect(NOM)?.set_enabled(!Main.overview.visible);
+    }
+
+    _vitrer(element, images) {
+        let verre = element.get_effect(NOM);
+        if (!verre) {
+            verre = new Verre();
+            element.add_effect_with_name(NOM, verre);
+            element.add_style_class_name(CLASSE);
+            element.connectObject('destroy', () => this._elements.delete(element), this);
+            this._elements.add(element);
+        }
+        verre.poser(images);
+    }
+
+    _devitrer(element) {
+        element.disconnectObject(this);
+        element.remove_effect_by_name(NOM);
+        element.remove_style_class_name(CLASSE);
+        this._elements.delete(element);
+    }
+
+    // ---------- Menus ----------
+
+    _vitrerMenu(menu) {
+        const {box: boite, actor: acteur} = menu;
+        // Un menu qui se ferme ne doit pas rester sur la photo du suivant.
+        const caches = [...this._menus.keys()].map(b => [b, b.opacity]);
+        caches.forEach(([b]) => (b.opacity = 0));
+        try {
+            this._vitrer(boite, [photographier(ecranDe(menu.sourceActor))]);
+        } catch (e) {
+            // Sans verre, le menu garde le fond du thème.
+            console.warn(`Cupertino, flou : ${e}`);
+            return;
+        } finally {
+            caches.forEach(([b, opacite]) => (b.opacity = opacite));
+        }
+        // Le thème donne à chaque menu son arrondi : l'ombre prend le même.
+        const rayon = boite.get_theme_node().get_border_radius(St.Corner.TOPLEFT) / echelle();
+        const cadre = boite.get_parent();
+        cadre.add_style_class_name(OMBRE);
+        cadre.style = `border-radius: ${rayon}px;`;
+        this._menus.set(boite, menu);
+        acteur.disconnectObject(this);
+        acteur.connectObject(
+            'hide', () => this._rangerMenu(menu),
+            'destroy', () => this._menus.delete(boite), this);
+    }
+
+    // Menu fermé : on libère son image.
+    _rangerMenu({box: boite, actor: acteur}) {
+        this._menus.delete(boite);
+        acteur.disconnectObject(this);
+        const cadre = boite.get_parent();
+        cadre.remove_style_class_name(OMBRE);
+        cadre.style = null;
+        this._devitrer(boite);
+    }
+}
+
+function echelle() {
+    return St.ThemeContext.get_for_stage(global.stage).scale_factor;
+}
+
+function estUnDock(acteur) {
+    return acteur.name === 'dashtodockContainer';
+}
+
+function trouver(acteur, condition) {
+    if (condition(acteur))
+        return acteur;
+    for (const enfant of acteur.get_children()) {
+        const resultat = trouver(enfant, condition);
+        if (resultat)
+            return resultat;
+    }
+    return null;
+}
+
+function ecranDe(acteur) {
+    const {monitors, primaryMonitor, currentMonitor, dummyCursor} = Main.layoutManager;
+    if (!acteur?.mapped)
+        return currentMonitor ?? primaryMonitor;
+    // Un clic droit place dummyCursor juste avant d'ouvrir le menu : sa place à l'écran n'est pas encore à jour.
+    const [x, y] = acteur === dummyCursor ? acteur.get_position() : acteur.get_transformed_position();
+    return monitors.find(m => x >= m.x && x < m.x + m.width && y >= m.y && y < m.y + m.height) ?? primaryMonitor;
+}
