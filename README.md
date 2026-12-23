@@ -10,12 +10,15 @@ Mon Fedora personnalisé : mon thème GNOME et mes extensions, rangés au même 
 | --- | --- | --- |
 | **Cupertino** (thème) | Donne à GNOME le style de macOS Tahoe : verre flouté, fenêtres arrondies, icônes, curseurs et polices | [themes/cupertino](themes/cupertino/README.md) |
 | **Extensions** | Mes extensions GNOME Shell : `batterie-thinkpad` limite la charge de la batterie et montre son usure, `capture` copie le texte d'une image, relève une couleur et épingle une capture, `cupertino` complète le thème, `dynamic-island` réunit la musique, le volume, la charge et les minuteurs dans une pastille autour de l'heure, `ecrans-son` change la disposition des écrans et la sortie audio, `espaces` rouvre un groupe d'applis, chacune à sa place, `fenetres-en-grille` place les fenêtres depuis le bouton vert, `github` montre tes PR, les tests qui échouent et tes notifications, `moniteur` surveille les composants du PC, `panneau-dev` montre et arrête les serveurs locaux et les conteneurs, `presse-papiers` garde l'historique des copies, `projets-recents` ouvre un projet dans son éditeur avec un terminal, `recherche` ouvre applis, projets et fichiers façon Spotlight, `rendez-vous` montre ta prochaine réunion et la rejoint d'un clic, `spotify` affiche la musique en cours, `thinkpad-morse` fait clignoter le logo ThinkPad en morse | [extensions](extensions/README.md) |
+| **Coup d'œil** | `Espace` sur un fichier dans Fichiers pour le voir sans l'ouvrir, y compris les dossiers, les archives et le Markdown | [applis/coup-d-oeil](applis/coup-d-oeil/README.md) |
 | **Outils** | Créer, installer et retirer une extension | [voir plus bas](#outils) |
 
 ```
 custom-linux/
 ├── themes/
 │   └── cupertino/          le thème, ses sources et ses scripts
+├── applis/                 des ajouts aux applis de GNOME, comme Fichiers
+│   └── coup-d-oeil/        l'aperçu avec Espace
 ├── extensions/             une extension par dossier
 └── outils/
     ├── extension.sh        créer, installer ou retirer une extension
@@ -63,6 +66,14 @@ Le [guide du thème](themes/cupertino/README.md) explique chaque script, les ré
 `NOM` est le nom du dossier dans `extensions/`. La première fois, ferme ta session et reconnecte-toi :
 l'extension démarre toute seule.
 
+## Installer Coup d'œil
+
+```bash
+./applis/coup-d-oeil/install.sh
+```
+
+Pas besoin de fermer ta session. Le [guide de Coup d'œil](applis/coup-d-oeil/README.md) liste ses touches et ses limites.
+
 ## Outils
 
 | Commande | Effet |
@@ -75,4 +86,5 @@ l'extension démarre toute seule.
 ## Ajouter quelque chose
 
 - **Une extension :** `./outils/extension.sh creer NOM ...`, puis une ligne dans le tableau de [extensions/README.md](extensions/README.md).
+- **Un ajout à une appli :** un dossier dans `applis/` avec son propre `README.md`, puis une ligne dans le tableau Contenu.
 - **Un thème :** un dossier dans `themes/` avec son propre `README.md`, puis une ligne dans le tableau Contenu.
