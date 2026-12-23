@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.airdrop" path="/org/gnome/shell/extensions/airdrop/">
+    <key name="recevoir" type="b">
+      <default>false</default>
+      <summary>Ce PC est visible dans LocalSend et peut recevoir des fichiers</summary>
+    </key>
+  </schema>
+</schemalist>

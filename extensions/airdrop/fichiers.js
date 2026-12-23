@@ -108,3 +108,14 @@ export class Choix {
             Gio.DBusCallFlags.NONE, -1, null, null);
     }
 }
+
+export function montrerDansFichiers(uris) {
+    Gio.DBus.session.call('org.freedesktop.FileManager1', '/org/freedesktop/FileManager1', 'org.freedesktop.FileManager1',
+        'ShowItems', new GLib.Variant('(ass)', [uris, '']), null, Gio.DBusCallFlags.NONE, -1, null, (bus, resultat) => {
+            try {
+                bus.call_finish(resultat);
+            } catch (e) {
+                Main.notifyError('Impossible d’ouvrir Fichiers', e.message);
+            }
+        });
+}

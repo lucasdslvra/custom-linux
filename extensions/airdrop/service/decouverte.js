@@ -2,10 +2,11 @@
 // Ce PC s'annonce sur le réseau, chaque appareil répond à son petit serveur, puis est vérifié en retour.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import GLibUnix from 'gi://GLibUnix';
 
-import {empreinte, enOctets, executer, Liaison} from './reseau.js';
+import {empreinte, enOctets, enTexte, executer, Liaison} from './reseau.js';
 
-const PORT = 53317;
+export const PORT = 53317;
 const GROUPE = '224.0.0.167';
 const PERIODE = 3;
 // Sans nouvelles pendant ce temps, l'appareil est rappelé.
@@ -15,13 +16,13 @@ const SIMULTANES = 48;
 // Réseaux internes au PC : aucun téléphone n'y est.
 const INTERNES = /^(lo|docker|podman|br-|virbr|veth|vnet|cni|flannel|tun|tap|wg|tailscale|zt)/;
 
-const propre = (texte, longueur) => String(texte ?? '').replace(/\p{C}/gu, ' ').trim().slice(0, longueur);
+export const propre = (texte, longueur) => String(texte ?? '').replace(/\p{C}/gu, ' ').trim().slice(0, longueur);
 
 async function adresses() {
     try {
         const cartes = JSON.parse(await executer(['ip', '-j', '-4', 'address', 'show', 'up']));
         return cartes.filter(c => !INTERNES.test(c.ifname))
-            .flatMap(c => c.addr_info.filter(a => a.scope === 'global').map(a => a.local));
+            .flatMap(c => c.addr_info.filter(a => a.scope === 'global').map(a => ({carte: c.ifname, ip: a.local})));
     } catch (e) {
         printerr(`Cartes réseau illisibles : ${e.message}`);
         return [];
@@ -37,6 +38,7 @@ export class Decouverte {
         this._surBalayage = surBalayage;
         this._appareils = new Map();
         this._appels = new Set();
+        this._minuterie = this._oreille = this._attente = 0;
     }
 
     trouver(id) {
@@ -46,6 +48,11 @@ export class Decouverte {
     demarrer() {
         if (this._minuterie)
             return;
+        // Ceux de la dernière ouverture ont pu partir depuis.
+        if (this._appareils.size) {
+            this._appareils.clear();
+            this._prevenir();
+        }
         this._annoncer();
         this._minuterie = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, PERIODE, () => {
             this._annoncer();
@@ -60,10 +67,83 @@ export class Decouverte {
         this._minuterie = 0;
     }
 
+    // Reste à l'écoute des appareils qui ouvrent LocalSend, et leur répond : ce PC apparaît alors chez eux.
+    ecouter() {
+        if (this._reseau)
+            return;
+        this._reseau = Gio.NetworkMonitor.get_default();
+        // Changer de Wi-Fi fait perdre l'abonnement au groupe.
+        this._changement = this._reseau.connect('network-changed', () => {
+            if (this._attente)
+                GLib.source_remove(this._attente);
+            this._attente = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 2, () => {
+                this._attente = 0;
+                this._abonner();
+                return GLib.SOURCE_REMOVE;
+            });
+        });
+        this._abonner();
+    }
+
+    neplusEcouter() {
+        if (!this._reseau)
+            return;
+        this._reseau.disconnect(this._changement);
+        this._reseau = null;
+        if (this._attente)
+            GLib.source_remove(this._attente);
+        this._attente = 0;
+        this._fermerOreille();
+    }
+
+    _fermerOreille() {
+        if (this._oreille)
+            GLib.source_remove(this._oreille);
+        this._oreille = 0;
+        this._prise?.close();
+        this._prise = null;
+    }
+
+    async _abonner() {
+        const cartes = await adresses();
+        if (!this._reseau)
+            return;
+        this._fermerOreille();
+        try {
+            this._prise = Gio.Socket.new(Gio.SocketFamily.IPV4, Gio.SocketType.DATAGRAM, Gio.SocketProtocol.UDP);
+            this._prise.blocking = false;
+            // Le port est partagé avec l'appli LocalSend, si elle est aussi ouverte sur ce PC.
+            this._prise.bind(Gio.InetSocketAddress.new_from_string('0.0.0.0', PORT), true);
+            for (const carte of new Set(cartes.map(c => c.carte)))
+                this._prise.join_multicast_group(Gio.InetAddress.new_from_string(GROUPE), false, carte);
+            this._oreille = GLibUnix.fd_add_full(GLib.PRIORITY_DEFAULT, this._prise.get_fd(), GLib.IOCondition.IN, () => {
+                this._entendre();
+                return GLib.SOURCE_CONTINUE;
+            });
+        } catch (e) {
+            printerr(`Écoute impossible : ${e.message}`);
+        }
+        this._annoncer();
+    }
+
+    _entendre() {
+        try {
+            const [octets, adresse] = this._prise.receive_bytes_from(4096, 0, null);
+            const {fingerprint, port, protocol} = JSON.parse(enTexte(octets.toArray()));
+            if (fingerprint !== this._infos.fingerprint && Number.isInteger(port) && port > 0 && port < 65536) {
+                this._appeler({
+                    ip: adresse.get_address().to_string(), port, protocole: protocol === 'http' ? 'http' : 'https',
+                });
+            }
+        } catch {
+            // Paquet illisible.
+        }
+    }
+
     async _annoncer() {
         const cible = Gio.InetSocketAddress.new_from_string(GROUPE, PORT);
         const annonce = enOctets(JSON.stringify({...this._infos, announce: true}));
-        for (const ip of await adresses()) {
+        for (const {ip} of await adresses()) {
             try {
                 const prise = Gio.Socket.new(Gio.SocketFamily.IPV4, Gio.SocketType.DATAGRAM, Gio.SocketProtocol.UDP);
                 // L'adresse choisit la carte réseau : Wi-Fi et câble reçoivent chacun l'annonce.
@@ -76,7 +156,7 @@ export class Decouverte {
         }
     }
 
-    // Un appareil a répondu à l'annonce. Ce qu'il dit n'est pas prouvé : on le rappelle avant de le montrer.
+    // Un appareil s'est présenté. Ce qu'il dit n'est pas prouvé : on le rappelle avant de le montrer.
     repondu(ip, {fingerprint, port, protocol}) {
         const connu = this._appareils.get(fingerprint);
         if (connu && connu.ip === ip && connu.port === port) {
@@ -149,7 +229,7 @@ export class Decouverte {
             return;
         this._balaye = true;
         this._surBalayage(true);
-        const cibles = (await adresses()).flatMap(ip => {
+        const cibles = (await adresses()).flatMap(({ip}) => {
             const debut = ip.slice(0, ip.lastIndexOf('.'));
             return Array.from({length: 254}, (_, i) => `${debut}.${i + 1}`).filter(voisin => voisin !== ip);
         });

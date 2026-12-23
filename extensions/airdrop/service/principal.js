@@ -5,22 +5,23 @@ import GioUnix from 'gi://GioUnix';
 import GLib from 'gi://GLib';
 import Soup from 'gi://Soup?version=3.0';
 
-import {Decouverte} from './decouverte.js';
+import {Decouverte, PORT} from './decouverte.js';
 import {Envoi} from './envoi.js';
+import {Reception} from './reception.js';
 import {empreinte, enTexte, lireIdentite} from './reseau.js';
 
 Gio._promisify(Gio.DataInputStream.prototype, 'read_line_async', 'read_line_finish_utf8');
 
 const boucle = new GLib.MainLoop(null, false);
 const NOM = GLib.get_host_name().replace(/\.(local|localdomain|home|lan)$/, '');
-let decouverte, envoi = null, seul = false;
+let decouverte, reception, envoi = null, visible = false, seul = false;
 
 function dire(message) {
     if (!seul)
         print(JSON.stringify(message));
 }
 
-// GNOME a arrêté l'extension pendant un envoi, par exemple au verrouillage : le résultat arrive d'ici.
+// GNOME a arrêté l'extension pendant un transfert, par exemple au verrouillage : le résultat arrive d'ici.
 function notifier(titre) {
     try {
         Gio.DBus.session.call_sync('org.freedesktop.Notifications', '/org/freedesktop/Notifications',
@@ -32,43 +33,113 @@ function notifier(titre) {
     }
 }
 
+// Le contenu d'une demande tient largement là-dedans ; au-delà, on coupe avant de remplir la mémoire.
+const DEMANDE_MAX = 8 * 1024 * 1024;
+
+const adresseDe = message => message.get_remote_address()?.get_address().to_string();
+
 function ouvrirServeur(certificat) {
     const serveur = new Soup.Server();
     serveur.set_tls_certificate(certificat);
-    const route = (chemin, action) => serveur.add_handler(`/api/localsend/v2/${chemin}`, (_s, message, _c, requete) => {
-        const ip = message.get_remote_address()?.get_address().to_string();
-        let reponse = {}, code = 200;
+    // action renvoie la réponse, un code, ou null quand elle répondra plus tard.
+    const route = (chemin, action) => {
+        serveur.add_early_handler(`/api/localsend/v2/${chemin}`, (_s, message) => {
+            let taille = 0;
+            message.connect('got-chunk', (_m, morceau) => {
+                taille += morceau.get_size();
+                if (taille > DEMANDE_MAX)
+                    message.get_socket()?.close();
+            });
+        });
+        serveur.add_handler(`/api/localsend/v2/${chemin}`, (_s, message, _c, requete) => {
+            const lire = () => JSON.parse(enTexte(message.get_request_body().flatten().toArray()));
+            let reponse;
+            try {
+                reponse = action({ip: adresseDe(message), requete: requete ?? {}, lire, message});
+            } catch {
+                reponse = 400;
+            }
+            if (reponse === null) {
+                message.pause();
+                return;
+            }
+            message.set_status(typeof reponse === 'number' ? reponse : 200, null);
+            if (typeof reponse === 'object')
+                message.set_response('application/json', Soup.MemoryUse.COPY, JSON.stringify(reponse));
+        });
+    };
+    // LocalSend cherche les appareils sur son port habituel. S'il est pris, l'annonce donne l'autre.
+    const ecouter = port => {
+        const options = Soup.ServerListenOptions.HTTPS | Soup.ServerListenOptions.IPV4_ONLY;
+        serveur.disconnect();
         try {
-            reponse = action(ip, requete ?? {}, message) ?? {};
+            serveur.listen_all(port, options);
         } catch {
-            code = 400;
+            serveur.listen_all(0, options);
         }
-        message.set_status(code, null);
-        message.set_response('application/json', Soup.MemoryUse.COPY, JSON.stringify(reponse));
-    });
-    serveur.listen_all(0, Soup.ServerListenOptions.HTTPS | Soup.ServerListenOptions.IPV4_ONLY);
-    return {serveur, route, port: serveur.get_uris()[0].get_port()};
+        return serveur.get_uris()[0].get_port();
+    };
+    return {serveur, route, ecouter};
+}
+
+function quitterSiFini() {
+    // La dernière réponse doit encore partir.
+    if (seul && !envoi && !reception.occupe)
+        GLib.timeout_add(GLib.PRIORITY_DEFAULT, 200, () => boucle.quit());
 }
 
 async function demarrer() {
     const certificat = await lireIdentite();
-    const {serveur, route, port} = ouvrirServeur(certificat);
+    const {serveur, route, ecouter} = ouvrirServeur(certificat);
     const infos = {
         alias: NOM, version: '2.1', deviceModel: 'Linux', deviceType: 'desktop',
-        fingerprint: empreinte(certificat), port, protocol: 'https', download: false,
+        fingerprint: empreinte(certificat), port: ecouter(0), protocol: 'https', download: false,
     };
     decouverte = new Decouverte(certificat, infos,
         appareils => dire({type: 'appareils', appareils}),
         enCours => dire({type: 'balayage', enCours}));
-    route('register', (ip, _r, message) => {
-        decouverte.repondu(ip, JSON.parse(enTexte(message.get_request_body().flatten().toArray())));
+    reception = new Reception(certificat, etat => {
+        dire({type: 'reception', ...etat});
+        if (seul && etat.etat === 'recu')
+            notifier(`${etat.chemins.length > 1 ? `${etat.chemins.length} fichiers reçus` : 'Fichier reçu'} de ${etat.nom}`);
+        else if (seul && etat.etat === 'echec' && etat.message)
+            notifier(`Réception interrompue : ${etat.message}`);
+    }, () => quitterSiFini());
+    route('register', ({ip, lire}) => {
+        decouverte.repondu(ip, lire());
         return infos;
     });
-    route('cancel', (ip, requete) => envoi?.annuleParAppareil(ip, requete.sessionId));
+    route('info', () => infos);
+    route('cancel', ({ip, requete}) => {
+        envoi?.annuleParAppareil(ip, requete.sessionId);
+        reception.annuleParAppareil(ip, requete.sessionId);
+        return {};
+    });
+    route('prepare-upload', ({ip, lire, message}) => visible && !seul ? reception.demander(ip, lire(), message) : 403);
+    const upload = '/api/localsend/v2/upload';
+    serveur.add_early_handler(upload, (_s, message, _c, requete) => {
+        if (!reception.commencer(adresseDe(message), requete ?? {}, message))
+            message.set_status(403, null);
+    });
+    serveur.add_handler(upload, (_s, message, _c, requete) =>
+        message.set_status(reception.finir(requete ?? {}, message), null));
     dire({type: 'pret', nom: NOM});
 
     const ordres = {
         chercher: () => decouverte.demarrer(),
+        repos: () => decouverte.arreter(),
+        recevoir: ({actif}) => {
+            if (actif === visible)
+                return;
+            visible = actif;
+            infos.port = ecouter(actif ? PORT : 0);
+            if (actif)
+                decouverte.ecouter();
+            else
+                decouverte.neplusEcouter();
+        },
+        decider: ({accord}) => reception.decider(accord),
+        annulerReception: () => reception.annuler(),
         balayer: () => decouverte.balayer(),
         annuler: () => envoi?.annuler(),
         envoyer: ({id, uris, code}) => {
@@ -89,8 +160,7 @@ async function demarrer() {
             envoi = suivi;
             suivi.lancer(uris, code).finally(() => {
                 envoi = null;
-                if (seul)
-                    boucle.quit();
+                quitterSiFini();
             });
         },
     };
@@ -102,11 +172,13 @@ async function demarrer() {
         const ordre = JSON.parse(ligne);
         ordres[ordre.type](ordre);
     }
-    // L'extension est partie : on finit l'envoi en cours, puis on s'arrête.
+    // L'extension est partie : on finit le transfert en cours, puis on s'arrête.
     seul = true;
     decouverte.arreter();
-    if (!envoi)
-        boucle.quit();
+    decouverte.neplusEcouter();
+    // Plus personne ne peut répondre à une demande.
+    reception.decider(false);
+    quitterSiFini();
     return serveur;
 }
 
