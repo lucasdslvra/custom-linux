@@ -19,6 +19,7 @@ const CLASSE = 'cupertino-verre'; // le thème enlève alors le fond de l'élém
 const OMBRE = 'cupertino-ombre';
 const NOM = 'cupertino-verre';
 const CHARGEMENT = 150; // ms, le temps que GNOME place le nouveau fond d'écran
+const RODAGE = 1500;    // ms, le temps que la première fenêtre s'affiche
 const FONDU = 1200;     // ms, un peu plus que le fondu de GNOME entre deux fonds d'écran
 
 export class Flou {
@@ -54,9 +55,14 @@ export class Flou {
             return montrer.call(this);
         });
         this._suivreFonds();
+        this._roder();
     }
 
     destroy() {
+        global.display.disconnectObject(this);
+        if (this._rodage)
+            GLib.source_remove(this._rodage);
+        this._rodage = 0;
         this._injections.clear();
         Main.layoutManager.disconnectObject(this);
         Main.layoutManager.uiGroup.disconnectObject(this);
@@ -67,6 +73,31 @@ export class Flou {
         [...this._elements].forEach(e => this._devitrer(e));
         oublierPipeline();
         oublierModele();
+    }
+
+    // La première photo avec des fenêtres est bien plus lente que les suivantes : on la fait
+    // d'avance et on la jette, pour que le premier menu s'ouvre tout de suite.
+    _roder() {
+        if (!global.get_window_actors().length) {
+            global.display.connectObject('window-created', () => {
+                global.display.disconnectObject(this);
+                this._programmerRodage();
+            }, this);
+            return;
+        }
+        this._programmerRodage();
+    }
+
+    _programmerRodage() {
+        this._rodage = GLib.timeout_add(GLib.PRIORITY_LOW, RODAGE, () => {
+            this._rodage = 0;
+            try {
+                photographier(Main.layoutManager.primaryMonitor);
+            } catch (e) {
+                console.warn(`Cupertino, flou : ${e}`);
+            }
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     // ---------- Fond d'écran ----------
