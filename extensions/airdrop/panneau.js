@@ -4,6 +4,8 @@ import GObject from 'gi://GObject';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 
+import {Switch} from 'resource:///org/gnome/shell/ui/popupMenu.js';
+
 import {decrire, fichiersCopies, taille} from './fichiers.js';
 
 const VERTICAL = Clutter.Orientation.VERTICAL;
@@ -115,6 +117,7 @@ class Panneau extends St.BoxLayout {
         entete.add_child(textes);
         this.add_child(entete);
 
+        this._creerReception();
         this._creerFichiers();
         this._creerCode();
 
@@ -142,6 +145,67 @@ class Panneau extends St.BoxLayout {
             hscrollbar_policy: St.PolicyType.NEVER, vscrollbar_policy: St.PolicyType.AUTOMATIC,
         });
         this.add_child(this._defilement);
+        this._creerInterrupteur();
+    }
+
+    // Ce qu'un appareil envoie à ce PC.
+    _creerReception() {
+        this._recue = new St.BoxLayout({orientation: VERTICAL, style_class: 'ad-carte ad-recue', x_expand: true});
+        this._recueTitre = paragraphe('ad-nom');
+        this._recueDetail = texte('ad-detail');
+        this._piste = new St.Widget({style_class: 'ad-piste', x_expand: true});
+        this._jauge = new St.Widget({style_class: 'ad-jauge'});
+        this._piste.add_child(this._jauge);
+        this._piste.connect('notify::width', () => this._remplirJauge());
+        const ligne = new St.BoxLayout({style_class: 'ad-choix', x_expand: true});
+        ligne.layout_manager.homogeneous = true;
+        this._refuser = boutonTexte('Refuser', () => this._suivi.decider(false));
+        this._accepter = boutonTexte('Accepter', () => this._suivi.decider(true));
+        this._accepter.add_style_class_name('ad-bouton-bleu');
+        this._arreter = boutonTexte('Annuler', () => this._suivi.annulerReception());
+        for (const b of [this._refuser, this._accepter, this._arreter]) {
+            b.x_expand = true;
+            ligne.add_child(b);
+        }
+        for (const element of [this._recueTitre, this._recueDetail, this._piste, ligne])
+            this._recue.add_child(element);
+        this.add_child(this._recue);
+    }
+
+    _remplirJauge() {
+        this._jauge.width = Math.round(this._piste.width * (this._suivi?.reception?.part ?? 0));
+    }
+
+    _montrerReception(reception) {
+        this._recue.visible = !!reception;
+        if (!reception)
+            return;
+        const {etat, nom, noms, nombre, total, part} = reception;
+        const demande = etat === 'demande';
+        const quoi = nombre > 1 ? `${nombre} fichiers` : 'un fichier';
+        this._recueTitre.text = demande ? `${nom} veut t’envoyer ${quoi}` : `Réception de ${nom} : ${Math.floor(part * 100)} %`;
+        this._recueDetail.text = `${taille(total)} · ${noms.join(', ')}`;
+        this._refuser.visible = this._accepter.visible = demande;
+        this._arreter.visible = this._piste.visible = !demande;
+        this._remplirJauge();
+    }
+
+    _creerInterrupteur() {
+        this._interrupteur = new Switch(false);
+        this._interrupteur.reactive = false; // le clic est pris par toute la ligne
+        this._interrupteur.y_align = CENTRE;
+        const contenu = new St.BoxLayout({x_expand: true, style_class: 'ad-recevoir-contenu'});
+        const textes = new St.BoxLayout({orientation: VERTICAL, x_expand: true, y_align: CENTRE});
+        textes.add_child(texte('ad-nom', {text: 'Recevoir'}));
+        this._recevoirDetail = texte('ad-detail');
+        textes.add_child(this._recevoirDetail);
+        contenu.add_child(textes);
+        contenu.add_child(this._interrupteur);
+        this._recevoir = new St.Button({
+            style_class: 'ad-recevoir', child: contenu, can_focus: true, x_expand: true, accessible_name: 'Recevoir',
+        });
+        this._recevoir.connect('clicked', () => (this._suivi.recevoir = !this._suivi.recevoir));
+        this.add_child(this._recevoir);
     }
 
     _creerFichiers() {
@@ -242,6 +306,10 @@ class Panneau extends St.BoxLayout {
             return;
         }
 
+        this._montrerReception(this._suivi.reception);
+        const {recevoir} = this._suivi;
+        this._interrupteur.state = recevoir;
+        this._recevoirDetail.text = recevoir ? 'Ce PC est visible dans LocalSend' : 'Ce PC n’accepte aucun fichier';
         this._visible.text = nom ? `Ce PC s’appelle « ${nom} »` : 'Recherche…';
         this._carte.visible = fichiers.length > 0;
         this._sources.visible = !fichiers.length;

@@ -43,3 +43,15 @@
 .ad-cadre { width: 74px; height: 74px; }
 .ad-rond { icon-size: 30px; padding: 16px; border-radius: 99px; color: #ffffff; background-color: #0a84ff; }
 .ad-bulle-nom { font-weight: 600; font-size: 0.95em; text-align: center; }
+
+/* Réception */
+.ad-recue { margin-bottom: 12px; padding: 12px; spacing: 7px; }
+.ad-choix { spacing: 8px; padding-top: 3px; }
+.ad-bouton-bleu { color: #ffffff; background-color: #0a84ff; }
+.ad-bouton-bleu:hover, .ad-bouton-bleu:focus { background-color: #409cff; }
+.ad-bouton-bleu:active { background-color: #0071e3; }
+.ad-piste { height: 6px; border-radius: 3px; background-color: rgba(127, 127, 127, 0.30); }
+.ad-jauge { height: 6px; border-radius: 3px; background-color: #0a84ff; }
+.ad-recevoir { margin: 12px 14px 0 14px; padding: 9px 12px; border-radius: 14px; background-color: rgba(127, 127, 127, 0.14); }
+.ad-recevoir:hover, .ad-recevoir:focus { background-color: rgba(127, 127, 127, 0.24); }
+.ad-recevoir-contenu { spacing: 11px; }

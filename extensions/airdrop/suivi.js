@@ -8,16 +8,41 @@ const decodeur = new TextDecoder();
 const FINIS = ['fini', 'echec'];
 
 export class Suivi {
-    // surChangement(), surFin(envoi)
-    constructor(chemin, surChangement, surFin) {
+    // surChangement(), surFin(envoi), surReception(reception)
+    constructor(chemin, reglages, surChangement, surFin, surReception) {
         this._programme = `${chemin}/service/principal.js`;
         this._surChangement = surChangement;
         this._surFin = surFin;
+        this._surReception = surReception;
+        this._reglages = reglages;
+        this._relance = 0;
         this._ouvert = false;
         this._vider();
         this.fichiers = [];
         // {id, appareil, uris, etat, part, message, faux} ; reste affiché jusqu'à la prochaine ouverture.
         this.envoi = null;
+        // {etat: 'demande' ou 'reception', nom, noms, nombre, total, part}
+        this.reception = null;
+        this._ecouteReglage = reglages.connect('changed::recevoir', () => this._appliquerRecevoir());
+        if (this.recevoir)
+            this._demarrer();
+    }
+
+    get recevoir() {
+        return this._reglages.get_boolean('recevoir');
+    }
+
+    set recevoir(actif) {
+        this._reglages.set_boolean('recevoir', actif);
+    }
+
+    _appliquerRecevoir() {
+        if (!this._processus)
+            this._demarrer();
+        else
+            this._dire({type: 'recevoir', actif: this.recevoir});
+        this._reposer();
+        this._surChangement();
     }
 
     _vider() {
@@ -38,6 +63,7 @@ export class Suivi {
             this.envoi = null;
         if (!this._processus)
             this._demarrer();
+        this._dire({type: 'chercher'});
         this._surChangement();
     }
 
@@ -46,14 +72,19 @@ export class Suivi {
         this._reposer();
     }
 
-    // Rien à faire : le programme s'arrête, et ce PC n'est plus visible des autres appareils.
+    // Rien à faire : le programme s'arrête, ou se contente d'écouter si ce PC peut recevoir.
     _reposer() {
-        if (!this._ouvert && !this.occupe)
+        if (this._ouvert || this.occupe)
+            return;
+        if (this.recevoir || this.reception)
+            this._dire({type: 'repos'});
+        else
             this._arreter();
     }
 
     _demarrer() {
         this._vider();
+        this._oublierRelance();
         try {
             this._processus = Gio.Subprocess.new(['gjs', '-m', this._programme],
                 Gio.SubprocessFlags.STDIN_PIPE | Gio.SubprocessFlags.STDOUT_PIPE);
@@ -62,7 +93,13 @@ export class Suivi {
             return;
         }
         this._ecouter(this._processus);
-        this._dire({type: 'chercher'});
+        this._dire({type: 'recevoir', actif: this.recevoir});
+    }
+
+    _oublierRelance() {
+        if (this._relance)
+            GLib.source_remove(this._relance);
+        this._relance = 0;
     }
 
     async _ecouter(processus) {
@@ -87,11 +124,24 @@ export class Suivi {
         this.panne ??= 'La recherche s’est arrêtée. Referme et rouvre ce panneau.';
         if (this.occupe)
             this._avancer({etat: 'echec', message: 'Envoi interrompu'});
+        if (this.reception)
+            this._avancerReception({etat: 'echec', nom: this.reception.nom, message: 'Réception interrompue'});
+        if (this.recevoir) {
+            this._oublierRelance();
+            this._relance = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 30, () => {
+                this._relance = 0;
+                if (!this._processus)
+                    this._demarrer();
+                if (this._ouvert)
+                    this._dire({type: 'chercher'});
+                return GLib.SOURCE_REMOVE;
+            });
+        }
         this._surChangement();
     }
 
     _arreter() {
-        // L'entrée fermée, le programme finit l'envoi en cours puis s'arrête.
+        // L'entrée fermée, le programme finit le transfert en cours puis s'arrête.
         this._processus?.get_stdin_pipe().close_async(GLib.PRIORITY_DEFAULT, null, null);
         this._processus = null;
     }
@@ -115,7 +165,29 @@ export class Suivi {
             this.panne = message.message;
         else if (message.type === 'envoi' && this.envoi)
             this._avancer(message);
+        else if (message.type === 'reception')
+            this._avancerReception(message);
         this._surChangement();
+    }
+
+    _avancerReception(message) {
+        if (message.etat === 'demande')
+            this.reception = {...message, part: 0};
+        else if (message.etat === 'reception')
+            Object.assign(this.reception, {etat: 'reception', part: message.part});
+        else if (message.etat !== 'texte')
+            this.reception = null;
+        this._surReception(message);
+        this._reposer();
+    }
+
+    decider(accord) {
+        if (this.reception?.etat === 'demande')
+            this._dire({type: 'decider', accord});
+    }
+
+    annulerReception() {
+        this._dire({type: 'annulerReception'});
     }
 
     _avancer({etat, part = 0, message = '', nombre = 0, faux = false}) {
@@ -168,7 +240,9 @@ export class Suivi {
 
     destroy() {
         this._ouvert = false;
-        this._surChangement = this._surFin = () => {};
+        this._oublierRelance();
+        this._reglages.disconnect(this._ecouteReglage);
+        this._surChangement = this._surFin = this._surReception = () => {};
         this._arreter();
     }
 }

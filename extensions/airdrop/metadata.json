@@ -1,7 +1,8 @@
 {
   "uuid": "airdrop@lucasdslvra.github.io",
   "name": "AirDrop",
-  "description": "Envoie des fichiers à ton téléphone depuis la barre, avec LocalSend.",
+  "description": "Envoie des fichiers à ton téléphone et en reçoit, avec LocalSend.",
   "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.airdrop",
   "url": "https://github.com/lucasdslvra/custom-linux"
 }
