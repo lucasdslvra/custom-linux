@@ -1,0 +1,8 @@
+{
+  "uuid": "widgets-bureau@lucasdslvra.github.io",
+  "name": "Widgets de bureau",
+  "description": "Pose la météo, l'agenda et les batteries sur le fond d'écran, dans le style de macOS.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.widgets-bureau",
+  "url": "https://github.com/lucasdslvra/custom-linux"
+}
