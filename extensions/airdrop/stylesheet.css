@@ -1,0 +1,45 @@
+/* Gris transparents et texte hérité du thème : le panneau suit le mode clair ou sombre. */
+
+/* Barre du haut */
+.ad-barre { spacing: 5px; }
+.ad-icone-barre { icon-size: 16px; }
+
+/* Panneau */
+.ad-menu { padding: 0; }
+.ad-panneau { width: 360px; padding-bottom: 14px; }
+.ad-tete { padding: 14px 20px 12px 20px; spacing: 11px; }
+.ad-logo { icon-size: 26px; color: #0a84ff; }
+.ad-nom { font-weight: 600; }
+.ad-detail { font-size: 0.9em; }
+
+/* Fichiers */
+.ad-carte { margin: 0 14px; padding: 10px 12px; spacing: 11px; border-radius: 14px; background-color: rgba(127, 127, 127, 0.14); }
+.ad-icone-fichier { icon-size: 22px; }
+.ad-sources { margin: 0 14px; spacing: 8px; }
+.ad-note { margin: 8px 20px 0 20px; font-size: 0.9em; }
+.ad-bouton { padding: 8px 13px; border-radius: 99px; font-weight: 600; font-size: 0.95em; background-color: rgba(127, 127, 127, 0.20); }
+.ad-bouton:hover, .ad-bouton:focus { background-color: rgba(127, 127, 127, 0.36); }
+.ad-bouton:active { background-color: rgba(127, 127, 127, 0.50); }
+.ad-bouton-rond { padding: 7px; }
+.ad-icone { icon-size: 14px; }
+
+/* Code demandé par l'appareil */
+.ad-code { margin-top: 12px; spacing: 7px; }
+.ad-code > .ad-detail { margin: 0 20px; }
+.ad-champ { padding: 7px 12px; border-radius: 99px; }
+
+/* Aucun appareil */
+.ad-radar { padding: 26px 24px 8px 24px; spacing: 14px; }
+.ad-ondes { icon-size: 72px; color: #0a84ff; }
+.ad-aide { font-size: 0.95em; text-align: center; }
+
+/* Appareils */
+.ad-defilement { max-height: 330px; }
+.ad-grille { padding: 14px 10px 0 10px; }
+.ad-bulle { padding: 8px 4px; border-radius: 14px; }
+.ad-bulle:hover, .ad-bulle:focus { background-color: rgba(127, 127, 127, 0.16); }
+.ad-bulle:active { background-color: rgba(127, 127, 127, 0.28); }
+.ad-bulle-contenu { width: 104px; spacing: 3px; }
+.ad-cadre { width: 74px; height: 74px; }
+.ad-rond { icon-size: 30px; padding: 16px; border-radius: 99px; color: #ffffff; background-color: #0a84ff; }
+.ad-bulle-nom { font-weight: 600; font-size: 0.95em; text-align: center; }
