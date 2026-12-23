@@ -55,7 +55,8 @@ Avec beaucoup d'applis ouvertes, les icônes rétrécissent pour toutes tenir su
 
 - Une appli qui demande une confirmation avant de quitter reste dans la rangée : relâche `Alt` dessus pour lui répondre.
 - Une appli qui continue en arrière-plan après `Q`, comme Discord, disparaît de la rangée mais n'est pas arrêtée.
-- Dans les réglages de GNOME, `Alt` + `Tab` doit rester sur « Changer d'application », comme au départ.
+- Si `Alt` + `Tab` est réglé sur « Changer de fenêtre » dans GNOME, le sélecteur prend aussi sa place.
+  Avec un autre raccourci, « Changer de fenêtre » garde le sélecteur de GNOME.
 
 ## Retirer
 
