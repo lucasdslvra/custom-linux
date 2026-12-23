@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.widgets-bureau" path="/org/gnome/shell/extensions/widgets-bureau/">
+    <key name="meteo" type="b">
+      <default>true</default>
+      <summary>Afficher la météo</summary>
+    </key>
+    <key name="agenda" type="b">
+      <default>true</default>
+      <summary>Afficher l'agenda</summary>
+    </key>
+    <key name="batterie" type="b">
+      <default>true</default>
+      <summary>Afficher les batteries</summary>
+    </key>
+    <key name="lieu" type="(sdd)">
+      <default>('', 0.0, 0.0)</default>
+      <summary>Ville de la météo : nom, latitude, longitude</summary>
+    </key>
+    <key name="positions" type="a{s(ii)}">
+      <default>{}</default>
+      <summary>Place de chaque widget déplacé, depuis le coin en haut à gauche de l'écran principal</summary>
+    </key>
+  </schema>
+</schemalist>

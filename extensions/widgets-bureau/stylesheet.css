@@ -1,0 +1,45 @@
+/* GNOME fait passer ce fichier devant le thème : les couleurs claires et sombres sont donc toutes ici. */
+.wb-carte { border-radius: 22px; padding: 14px; color: #ffffff; }
+.wb-verre { background-color: rgba(38, 38, 42, 0.88); }
+.wb-verre.wb-clair { color: #1d1d1f; background-color: rgba(246, 246, 248, 0.9); }
+/* L'extension Cupertino dessine le verre sous la carte, avec ces teintes : pas de fond ici. */
+.wb-verre.cupertino-verre {
+  background-color: transparent;
+  -verre-teinte: rgba(28, 28, 33, 0.5);
+  -verre-saturation: 1.6;
+  -verre-deformation: 14;
+}
+.wb-verre.wb-clair.cupertino-verre { background-color: transparent; -verre-teinte: rgba(247, 247, 252, 0.6); }
+
+.wb-petit { font-size: 11px; font-feature-settings: "tnum"; }
+
+/* ---------- Météo : la couleur du ciel, en mode clair comme en mode sombre ---------- */
+.wb-meteo {
+  background-gradient-direction: vertical;
+  background-gradient-start: #2f7fd6;
+  background-gradient-end: #6db3f2;
+}
+.wb-meteo.wb-gris { background-gradient-start: #55677d; background-gradient-end: #8496aa; }
+.wb-meteo.wb-nuit { background-gradient-start: #0b1433; background-gradient-end: #34487e; }
+.wb-meteo.wb-nuit.wb-gris { background-gradient-start: #1b2230; background-gradient-end: #434f63; }
+.wb-ville { font-size: 14px; font-weight: 600; }
+.wb-degres { font-size: 38px; font-weight: 300; }
+.wb-resume { spacing: 2px; }
+.wb-heure { spacing: 3px; }
+
+/* ---------- Agenda ---------- */
+.wb-jour { font-size: 11px; font-weight: 700; color: #ff453a; }
+.wb-date { font-size: 30px; font-weight: 400; }
+.wb-evenement { spacing: 7px; padding-top: 5px; }
+.wb-trait { width: 4px; border-radius: 2px; background-color: #0a84ff; }
+.wb-titre { font-size: 12px; font-weight: 600; }
+
+/* ---------- Batteries ---------- */
+.wb-anneaux { spacing: 6px; }
+.wb-anneau { width: 46px; height: 46px; margin: 0 7px; }
+.wb-anneau.wb-grand { width: 90px; height: 90px; }
+.wb-valeur { spacing: 3px; }
+.wb-valeur.wb-grand { padding-top: 6px; }
+.wb-niveau { font-size: 11px; font-weight: 600; font-feature-settings: "tnum"; }
+.wb-niveau.wb-grand { font-size: 20px; }
+.wb-eclair { color: #30d158; }

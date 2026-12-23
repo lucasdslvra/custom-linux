@@ -21,6 +21,7 @@ Une extension par dossier. Chaque dossier contient son propre `README.md`.
 | [selecteur](selecteur/README.md) | Remplace `Alt` + `Tab` par une rangée de grandes icônes, comme sur Mac, avec `Q` pour quitter une appli et `H` pour la masquer | 49 à 51 |
 | [spotify](spotify/README.md) | Affiche le titre en cours à côté de l'heure, et un panneau avec pochette, boutons et barre de lecture | 49 à 51 |
 | [thinkpad-morse](thinkpad-morse/README.md) | Fait clignoter le logo ThinkPad en morse avec ton message, avec vitesse, répétitions et messages enregistrés | 47 à 51 |
+| [widgets-bureau](widgets-bureau/README.md) | Pose la météo, l'agenda et les batteries sur le fond d'écran, à déplacer où tu veux | 49 à 51 |
 
 ## Place dans la barre du haut
 

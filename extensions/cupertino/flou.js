@@ -1,5 +1,5 @@
 // Le flou de la barre, du dock, des menus et de la vue d'ensemble, sans travail en continu :
-//  - barre, dock et vue d'ensemble montrent le fond d'écran, flouté une fois et gardé en mémoire ;
+//  - barre, dock, widgets de bureau et vue d'ensemble montrent le fond d'écran, flouté une fois et gardé en mémoire ;
 //  - un menu ou le sélecteur Alt + Tab montre ce qu'il y avait derrière lui quand il s'est ouvert.
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
@@ -33,6 +33,11 @@ export class Flou {
             if (estUnDock(acteur))
                 this._vitrerFonds();
         }, this);
+        // Les widgets de bureau arrivent et partent quand on veut.
+        Main.layoutManager._backgroundGroup.connectObject('child-added', (_g, acteur) => {
+            if (estUnWidget(acteur))
+                this._vitrerFonds();
+        }, this);
         Main.overview.connectObject(
             'showing', () => this._activerBarre(), 'hidden', () => this._activerBarre(), this);
 
@@ -55,6 +60,7 @@ export class Flou {
         this._injections.clear();
         Main.layoutManager.disconnectObject(this);
         Main.layoutManager.uiGroup.disconnectObject(this);
+        Main.layoutManager._backgroundGroup.disconnectObject(this);
         Main.overview.disconnectObject(this);
         this._oublierFonds();
         [...this._menus.values()].forEach(m => this._rangerMenu(m));
@@ -135,6 +141,8 @@ export class Flou {
         const principal = Main.layoutManager.primaryIndex;
         this._vitrer(Main.panel, [this._fonds[principal]]);
         this._vitrer(Main.layoutManager.overviewGroup, this._fonds);
+        for (const widget of Main.layoutManager._backgroundGroup.get_children().filter(estUnWidget))
+            this._vitrer(widget, [this._fonds[principal]]);
         for (const dock of Main.layoutManager.uiGroup.get_children().filter(estUnDock)) {
             const fond = trouver(dock, a => a.has_style_class_name?.('dash-background'));
             if (fond)
@@ -232,6 +240,11 @@ function echelle() {
 
 function estUnDock(acteur) {
     return acteur.name === 'dashtodockContainer';
+}
+
+// Carte de l'extension widgets-bureau.
+function estUnWidget(acteur) {
+    return Boolean(acteur.has_style_class_name?.('wb-verre'));
 }
 
 function trouver(acteur, condition) {
