@@ -3,6 +3,7 @@
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
+import Meta from 'gi://Meta';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 
@@ -82,6 +83,11 @@ class SelecteurMac extends AppSwitcherPopup {
             this._masquer(this._items[this._selectedIndex]);
             return Clutter.EVENT_STOP;
         }
+        // Alt + Tab peut être réglé sur « Changer de fenêtre » : ici, il change quand même d'appli.
+        if (action === Meta.KeyBindingAction.SWITCH_WINDOWS)
+            action = Meta.KeyBindingAction.SWITCH_APPLICATIONS;
+        else if (action === Meta.KeyBindingAction.SWITCH_WINDOWS_BACKWARD)
+            action = Meta.KeyBindingAction.SWITCH_APPLICATIONS_BACKWARD;
         return super._keyPressHandler(touche, action);
     }
 
