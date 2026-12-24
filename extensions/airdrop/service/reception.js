@@ -35,6 +35,11 @@ function morceaux(nom) {
     return sains.length ? sains : ['Fichier'];
 }
 
+export function dossierTelechargements() {
+    return GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD) ??
+        GLib.build_filenamev([GLib.get_home_dir(), 'Téléchargements']);
+}
+
 function placeLibre(dossier, nom) {
     const [, debut, fin] = nom.match(/^(.*?)(\.[^.]+)?$/su);
     for (let i = 1; ; i++) {
@@ -124,8 +129,7 @@ export class Reception {
             return;
         }
         try {
-            const dossier = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD) ??
-                GLib.build_filenamev([GLib.get_home_dir(), 'Téléchargements']);
+            const dossier = dossierTelechargements();
             GLib.mkdir_with_parents(dossier, 0o755);
             session.dossier = Gio.File.new_for_path(dossier);
             const place = session.dossier.query_filesystem_info('filesystem::free', null)
@@ -289,7 +293,7 @@ export class Reception {
     }
 
     // Demandé depuis ce PC : l'appareil est prévenu.
-    async annuler() {
+    async annulerReception() {
         const session = this._session;
         if (!session)
             return;
