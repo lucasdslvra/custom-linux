@@ -19,9 +19,9 @@ export class Suivi {
         this._ouvert = false;
         this._vider();
         this.fichiers = [];
-        // {id, appareil, uris, etat, part, message, faux} ; reste affiché jusqu'à la prochaine ouverture.
+        // {id, appareil, uris, etat, part, message, faux, chiffres} ; reste affiché jusqu'à la prochaine ouverture.
         this.envoi = null;
-        // {etat: 'demande' ou 'reception', nom, noms, nombre, total, part}
+        // {etat: 'demande' ou 'reception', nom, noms, nombre, total, part, chiffres}
         this.reception = null;
         this._ecouteReglage = reglages.connect('changed::recevoir', () => this._appliquerRecevoir());
         if (this.recevoir)
@@ -48,6 +48,7 @@ export class Suivi {
     _vider() {
         this.nom = null;
         this.panne = null;
+        this.aide = '';
         this.appareils = [];
         this.balayage = false;
         this.balaye = false;
@@ -159,6 +160,8 @@ export class Suivi {
             this.nom = message.nom;
         else if (message.type === 'appareils')
             this.appareils = message.appareils;
+        else if (message.type === 'quickshare')
+            this.aide = message.aide;
         else if (message.type === 'balayage')
             this.balayage = message.enCours;
         else if (message.type === 'panne')
@@ -190,8 +193,8 @@ export class Suivi {
         this._dire({type: 'annulerReception'});
     }
 
-    _avancer({etat, part = 0, message = '', nombre = 0, faux = false}) {
-        Object.assign(this.envoi, {etat, part, message, nombre, faux});
+    _avancer({etat, part = 0, message = '', nombre = 0, faux = false, chiffres = ''}) {
+        Object.assign(this.envoi, {etat, part, message, nombre, faux, chiffres});
         if (etat === 'fini')
             this.fichiers = [];
         if (FINIS.includes(etat) || etat === 'code')

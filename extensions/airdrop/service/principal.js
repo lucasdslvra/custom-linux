@@ -7,6 +7,7 @@ import Soup from 'gi://Soup?version=3.0';
 
 import {Decouverte, PORT} from './decouverte.js';
 import {Envoi} from './envoi.js';
+import {QuickShare} from './quickshare.js';
 import {Reception} from './reception.js';
 import {empreinte, enTexte, lireIdentite} from './reseau.js';
 
@@ -14,7 +15,7 @@ Gio._promisify(Gio.DataInputStream.prototype, 'read_line_async', 'read_line_fini
 
 const boucle = new GLib.MainLoop(null, false);
 const NOM = GLib.get_host_name().replace(/\.(local|localdomain|home|lan)$/, '');
-let decouverte, reception, envoi = null, visible = false, seul = false;
+let decouverte, reception, quickshare, envoi = null, visible = false, seul = false;
 
 function dire(message) {
     if (!seul)
@@ -84,7 +85,7 @@ function ouvrirServeur(certificat) {
 
 function quitterSiFini() {
     // La dernière réponse doit encore partir.
-    if (seul && !envoi && !reception.occupe)
+    if (seul && !envoi && !reception.occupe && !quickshare.occupe)
         GLib.timeout_add(GLib.PRIORITY_DEFAULT, 200, () => boucle.quit());
 }
 
@@ -95,16 +96,38 @@ async function demarrer() {
         alias: NOM, version: '2.1', deviceModel: 'Linux', deviceType: 'desktop',
         fingerprint: empreinte(certificat), port: ecouter(0), protocol: 'https', download: false,
     };
+    const montrerAppareils = () => dire({type: 'appareils', appareils: [...proches, ...quickshare.appareils]});
+    let proches = [];
     decouverte = new Decouverte(certificat, infos,
-        appareils => dire({type: 'appareils', appareils}),
+        appareils => {
+            proches = appareils;
+            montrerAppareils();
+        },
         enCours => dire({type: 'balayage', enCours}));
-    reception = new Reception(certificat, etat => {
+    const surReception = etat => {
         dire({type: 'reception', ...etat});
         if (seul && etat.etat === 'recu')
             notifier(`${etat.chemins.length > 1 ? `${etat.chemins.length} fichiers reçus` : 'Fichier reçu'} de ${etat.nom}`);
         else if (seul && etat.etat === 'echec' && etat.message)
             notifier(`Réception interrompue : ${etat.message}`);
-    }, () => quitterSiFini());
+    };
+    const surEnvoi = (appareil, etat) => {
+        dire({type: 'envoi', ...etat});
+        if (seul && etat.etat === 'fini')
+            notifier(`Envoi terminé vers ${appareil.nom}`);
+        else if (seul && (etat.etat === 'echec' || etat.etat === 'code'))
+            notifier(`Envoi impossible vers ${appareil.nom}${etat.message ? ` : ${etat.message}` : ''}`);
+    };
+    reception = new Reception(certificat, surReception, () => quitterSiFini());
+    quickshare = new QuickShare(NOM, {
+        surAppareils: montrerAppareils,
+        surEnvoi,
+        surReception,
+        surAide: aide => dire({type: 'quickshare', aide}),
+        surFin: () => quitterSiFini(),
+        // Une seule réception à la fois, tous téléphones confondus.
+        dejaPris: () => reception.occupe,
+    });
     route('register', ({ip, lire}) => {
         decouverte.repondu(ip, lire());
         return infos;
@@ -115,7 +138,11 @@ async function demarrer() {
         reception.annuleParAppareil(ip, requete.sessionId);
         return {};
     });
-    route('prepare-upload', ({ip, lire, message}) => visible && !seul ? reception.demander(ip, lire(), message) : 403);
+    route('prepare-upload', ({ip, lire, message}) => {
+        if (!visible || seul)
+            return 403;
+        return quickshare.recoit ? 409 : reception.demander(ip, lire(), message);
+    });
     const upload = '/api/localsend/v2/upload';
     serveur.add_early_handler(upload, (_s, message, _c, requete) => {
         if (!reception.commencer(adresseDe(message), requete ?? {}, message))
@@ -126,37 +153,38 @@ async function demarrer() {
     dire({type: 'pret', nom: NOM});
 
     const ordres = {
-        chercher: () => decouverte.demarrer(),
-        repos: () => decouverte.arreter(),
+        chercher: () => {
+            decouverte.demarrer();
+            quickshare.chercher();
+        },
+        repos: () => {
+            decouverte.arreter();
+            quickshare.arreter();
+        },
         recevoir: ({actif}) => {
             if (actif === visible)
                 return;
             visible = actif;
+            quickshare.recevoir(actif);
             infos.port = ecouter(actif ? PORT : 0);
             if (actif)
                 decouverte.ecouter();
             else
                 decouverte.neplusEcouter();
         },
-        decider: ({accord}) => reception.decider(accord),
-        annulerReception: () => reception.annuler(),
+        decider: ({accord}) => (quickshare.recoit ? quickshare : reception).decider(accord),
+        annulerReception: () => (quickshare.recoit ? quickshare : reception).annulerReception(),
         balayer: () => decouverte.balayer(),
-        annuler: () => envoi?.annuler(),
+        annuler: () => (envoi ?? quickshare).annuler(),
         envoyer: ({id, uris, code}) => {
-            const appareil = decouverte.trouver(id);
-            if (envoi)
+            if (envoi || quickshare.envoie || quickshare.envoyer(id, uris))
                 return;
+            const appareil = decouverte.trouver(id);
             if (!appareil) {
                 dire({type: 'envoi', etat: 'echec', message: 'Appareil introuvable'});
                 return;
             }
-            const suivi = new Envoi(certificat, infos, appareil, etat => {
-                dire({type: 'envoi', ...etat});
-                if (seul && etat.etat === 'fini')
-                    notifier(`Envoi terminé vers ${appareil.nom}`);
-                else if (seul && (etat.etat === 'echec' || etat.etat === 'code'))
-                    notifier(`Envoi impossible vers ${appareil.nom}${etat.message ? ` : ${etat.message}` : ''}`);
-            });
+            const suivi = new Envoi(certificat, infos, appareil, etat => surEnvoi(appareil, etat));
             envoi = suivi;
             suivi.lancer(uris, code).finally(() => {
                 envoi = null;
@@ -178,6 +206,7 @@ async function demarrer() {
     decouverte.neplusEcouter();
     // Plus personne ne peut répondre à une demande.
     reception.decider(false);
+    quickshare.fermer();
     quitterSiFini();
     return serveur;
 }

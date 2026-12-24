@@ -4,7 +4,7 @@ Une extension par dossier. Chaque dossier contient son propre `README.md`.
 
 | Extension | À quoi ça sert | Versions de GNOME |
 | --- | --- | --- |
-| [airdrop](airdrop/README.md) | Envoie des fichiers à ton téléphone depuis la barre et reçoit les siens, par le Wi-Fi, avec LocalSend | 49 à 51 |
+| [airdrop](airdrop/README.md) | Envoie des fichiers à ton téléphone depuis la barre et reçoit les siens, par le Wi-Fi, avec Quick Share (Samsung, Android) ou LocalSend | 49 à 51 |
 | [batterie-thinkpad](batterie-thinkpad/README.md) | Limite la charge de la batterie, la charge à fond une seule fois, et montre son usure et sa puissance en watts | 49 à 51 |
 | [capture](capture/README.md) | Copie le texte d'une image, relève une couleur avec une loupe et épingle une capture au-dessus des fenêtres | 49 à 51 |
 | [cupertino](cupertino/README.md) | Complète le thème : bouton clair / sombre, opacité en économie d'énergie, boutons rouge, jaune et vert | 49 à 51 |

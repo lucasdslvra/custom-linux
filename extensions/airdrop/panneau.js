@@ -43,7 +43,8 @@ class Bulle extends St.Button {
         super._init({style_class: 'ad-bulle', can_focus: true});
         this._icone = icone;
         const contenu = new St.BoxLayout({
-            orientation: VERTICAL, style_class: 'ad-bulle-contenu', y_align: Clutter.ActorAlign.START,
+            orientation: VERTICAL, style_class: 'ad-bulle-contenu',
+            y_expand: true, y_align: Clutter.ActorAlign.START,
         });
         const cadre = new St.Widget({
             layout_manager: new Clutter.BinLayout(), style_class: 'ad-cadre', x_align: CENTRE,
@@ -64,12 +65,17 @@ class Bulle extends St.Button {
         this.connect('clicked', () => surClic(this._appareil));
     }
 
+    // Sans largeur donnée, un nom sur deux lignes serait compté pour une seule.
+    vfunc_get_preferred_height(largeur) {
+        return super.vfunc_get_preferred_height(largeur < 0 ? this.get_preferred_width(-1)[1] : largeur);
+    }
+
     montrer(appareil, envoi) {
         this._appareil = appareil;
         this._nom.text = appareil.nom.length > NOM_MAX ? `${appareil.nom.slice(0, NOM_MAX - 1)}…` : appareil.nom;
-        const {etat, part, message} = envoi ?? {};
+        const {etat, part, message, chiffres} = envoi ?? {};
         this._etat.text = {
-            attente: 'En attente…', envoi: `Envoi ${Math.floor(part * 100)} %`,
+            attente: chiffres ? `Code ${chiffres}` : 'En attente…', envoi: `Envoi ${Math.floor(part * 100)} %`,
             code: 'Code demandé', fini: 'Envoyé', echec: message,
         }[etat] ?? (appareil.chiffre ? appareil.modele : 'Non chiffré');
         this._etat.visible = !!this._etat.text;
@@ -145,6 +151,8 @@ class Panneau extends St.BoxLayout {
             hscrollbar_policy: St.PolicyType.NEVER, vscrollbar_policy: St.PolicyType.AUTOMATIC,
         });
         this.add_child(this._defilement);
+        this._note = paragraphe('ad-note');
+        this.add_child(this._note);
         this._creerInterrupteur();
     }
 
@@ -180,11 +188,11 @@ class Panneau extends St.BoxLayout {
         this._recue.visible = !!reception;
         if (!reception)
             return;
-        const {etat, nom, noms, nombre, total, part} = reception;
+        const {etat, nom, noms, nombre, total, part, chiffres} = reception;
         const demande = etat === 'demande';
         const quoi = nombre > 1 ? `${nombre} fichiers` : 'un fichier';
         this._recueTitre.text = demande ? `${nom} veut t’envoyer ${quoi}` : `Réception de ${nom} : ${Math.floor(part * 100)} %`;
-        this._recueDetail.text = `${taille(total)} · ${noms.join(', ')}`;
+        this._recueDetail.text = `${demande && chiffres ? `Code ${chiffres} · ` : ''}${taille(total)} · ${noms.join(', ')}`;
         this._refuser.visible = this._accepter.visible = demande;
         this._arreter.visible = this._piste.visible = !demande;
         this._remplirJauge();
@@ -298,7 +306,7 @@ class Panneau extends St.BoxLayout {
     }
 
     montrer() {
-        const {fichiers, envoi, occupe, appareils, panne, nom, balayage, balaye} = this._suivi;
+        const {fichiers, envoi, occupe, appareils, panne, nom, balayage, balaye, aide} = this._suivi;
         const attendu = this._attendu && appareils.find(a => a.id === this._attendu);
         if (attendu) {
             this._attendu = null;
@@ -309,7 +317,7 @@ class Panneau extends St.BoxLayout {
         this._montrerReception(this._suivi.reception);
         const {recevoir} = this._suivi;
         this._interrupteur.state = recevoir;
-        this._recevoirDetail.text = recevoir ? 'Ce PC est visible dans LocalSend' : 'Ce PC n’accepte aucun fichier';
+        this._recevoirDetail.text = recevoir ? 'Visible dans Quick Share et LocalSend' : 'Ce PC n’accepte aucun fichier';
         this._visible.text = nom ? `Ce PC s’appelle « ${nom} »` : 'Recherche…';
         this._carte.visible = fichiers.length > 0;
         this._sources.visible = !fichiers.length;
@@ -338,8 +346,10 @@ class Panneau extends St.BoxLayout {
         this._radar.visible = !appareils.length && !demande;
         this._ondes.visible = !panne;
         this._aide.text = panne ?? (balayage ? 'Recherche adresse par adresse…'
-            : balaye ? 'Aucun appareil trouvé. Vérifie que le téléphone est sur le même Wi-Fi, avec LocalSend ouvert.'
-                : 'Ouvre LocalSend sur ton téléphone, sur le même Wi-Fi que ce PC.');
+            : balaye ? 'Aucun appareil trouvé. Vérifie que le téléphone est sur le même Wi-Fi, visible dans Quick Share ou avec LocalSend ouvert.'
+                : 'Sur le même Wi-Fi que ce PC, rends ton téléphone visible par tous dans Quick Share, ou ouvre LocalSend.');
+        this._note.text = aide;
+        this._note.visible = !panne && !!aide;
         this._chercher.visible = !panne && !balayage && !!nom;
     }
 

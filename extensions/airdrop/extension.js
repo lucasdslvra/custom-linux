@@ -105,12 +105,12 @@ export default class extends Extension {
         }
     }
 
-    _prevenirReception({etat, nom, noms, nombre, total, chemins, manquants, texte, message}) {
+    _prevenirReception({etat, nom, noms, nombre, total, chemins, manquants, texte, message, chiffres}) {
         if (etat !== 'reception')
             this._demande?.destroy(FERMEE);
         if (etat === 'demande' && !this._bouton.menu.isOpen) {
             this._demande = this._notifier(`${nom} veut t’envoyer ${nombre > 1 ? `${nombre} fichiers` : 'un fichier'}`,
-                `${taille(total)} · ${noms.join(', ')}`, MessageTray.Urgency.CRITICAL);
+                `${chiffres ? `Code ${chiffres} · ` : ''}${taille(total)} · ${noms.join(', ')}`, MessageTray.Urgency.CRITICAL);
             this._demande.addAction('Refuser', () => this._suivi?.decider(false));
             this._demande.addAction('Accepter', () => this._suivi?.decider(true));
             this._demande.connect('destroy', (_n, raison) => {
